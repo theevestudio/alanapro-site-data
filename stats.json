@@ -1,38 +1,38 @@
 {
-  "updated": "2026-11-01",
-  "period": "2026-10-02 to 2026-10-31",
+  "updated": "2026-12-01",
+  "period": "2026-11-01 to 2026-11-30",
   "note": "Stats: last 30 days across connected accounts. Engagement rate is Instagram engagement ÷ reach.",
   "clients": {
     "Rainbow Reef Dive Center": {
-      "followers": 32368,
-      "views": 42831,
-      "engagements": 1430,
-      "engagementRate": 5.6,
-      "growth": 165,
+      "followers": 32525,
+      "views": 50945,
+      "engagements": 1554,
+      "engagementRate": 6.4,
+      "growth": 181,
       "video": "https://raw.githubusercontent.com/theevestudio/alanapro-site-data/main/reels/rainbow-reef.mp4"
     },
     "Shell World": {
-      "followers": 10992,
-      "views": 36093,
-      "engagements": 947,
-      "engagementRate": 4.6,
-      "growth": 78,
+      "followers": 11101,
+      "views": 22724,
+      "engagements": 1053,
+      "engagementRate": 16.8,
+      "growth": 106,
       "video": "https://raw.githubusercontent.com/theevestudio/alanapro-site-data/main/reels/shell-world.mp4"
     },
     "Kahu Tribe": {
-      "followers": 2370,
-      "views": 29925,
-      "engagements": 1685,
-      "engagementRate": 14.3,
-      "growth": 25,
+      "followers": 2470,
+      "views": 33435,
+      "engagements": 1473,
+      "engagementRate": 15.6,
+      "growth": 89,
       "video": "https://raw.githubusercontent.com/theevestudio/alanapro-site-data/main/reels/how-many-uses.mp4"
     },
     "Island Community Church": {
-      "followers": 2795,
-      "views": 26745,
-      "engagements": 2630,
-      "engagementRate": 32.5,
-      "growth": 46,
+      "followers": 2839,
+      "views": 22451,
+      "engagements": 1471,
+      "engagementRate": 16.4,
+      "growth": 49,
       "video": "https://raw.githubusercontent.com/theevestudio/alanapro-site-data/main/reels/icc.mp4"
     }
   }
