@@ -13,7 +13,7 @@ Files whose content has not changed are left alone, so git only sees real update
 Files for clients whose key was removed are deleted.
 
 Usage: python3 scripts/portal_sync.py raw.json
-       python3 scripts/portal_sync.py --new-key "Business Name"   -> prints e.g. SHELLWORLD-7PgdIl8NIu8l
+       python3 scripts/portal_sync.py --new-key "Business Name"   -> prints e.g. EXAMPLECLIENT-xxxxxxxxxxxx
        python3 scripts/portal_sync.py --portal-id KEY              -> prints the Portal_ID a reset request carries
        python3 scripts/portal_sync.py --store-plan <planner artifact URL> plan.json <Plans Key>
            -> saves the read-only plan (from scripts/plan_export.mjs) so portals show it, plus a plan-only copy
@@ -25,7 +25,7 @@ Plan-only links (https://alanapro.com/portal#PLAN-…) open just one month's pla
 other months, so Malia can share a plan with a client's whole team. Each plan gets its own key (derived from the
 Plans Key), stored in planshare/.
 raw.json may also carry "plans_key" (from Malia's Portal Link page in Notion) to include those plans.
-Portal links look like https://alanapro.com/portal#SHELLWORLD-7PgdIl8NIu8l
+Portal links look like https://alanapro.com/portal#EXAMPLECLIENT-xxxxxxxxxxxx
 """
 import base64, hashlib, hmac, json, os, re, sys
 from datetime import datetime, timezone
