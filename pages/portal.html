@@ -83,6 +83,65 @@
   #app-portal-ov h1,#app-portal-ov h2,#app-portal-ov h3,#app-portal-ov p{margin:0; text-transform:none !important; letter-spacing:normal}
   #app-portal-ov h1{font-size:clamp(30px,6vw,46px); font-weight:900 !important; line-height:1.05; color:#fff !important; margin-top:10px}
   #app-portal-ov a{text-decoration:none}
+  /* Ad results report (same look as Malia's Ad results report page) */
+  #app-portal-ov .ar-full{position:fixed;inset:0;z-index:2147483000;background:#141416;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top,0px)}
+  #app-portal-ov .ar-in{max-width:900px;margin:0 auto;padding:0 18px 80px}
+  #app-portal-ov .ar-in.ar-wide{max-width:1280px}
+  #app-portal-ov .ar-top{position:sticky;top:0;background:#141416;padding:14px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;z-index:2}
+  #app-portal-ov .ar-top>div{display:flex;flex-wrap:wrap;gap:8px}
+  #app-portal-ov .ar-b{font-size:15px;font-weight:700;color:#fff;background:transparent;border:1px solid #55565e;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}
+  #app-portal-ov .ar-b.p{background:var(--pink);border-color:var(--pink);color:#000}
+  #app-portal-ov .ar-b:disabled{opacity:.55;cursor:default}
+  #app-portal-ov :is(.ar-b,.ar-form input,.ar-form select,.ar-form textarea):focus-visible{outline:3px solid #ff7fbf;outline-offset:2px}
+  #app-portal-ov .ar-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+  #app-portal-ov .ar-form{background:#1f1f23;border-radius:16px;padding:20px}
+  #app-portal-ov .ar-form fieldset{border:0;margin:0 0 22px;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #app-portal-ov .ar-form legend{font-weight:800;font-size:18px;padding:0;margin-bottom:8px;color:#fff}
+  #app-portal-ov .ar-form label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:14px;color:#c4c5ca}
+  #app-portal-ov .ar-form label.w{grid-column:1/-1}
+  #app-portal-ov .ar-form :is(input,select,textarea){width:100%;margin:0;background:#000;border:1px solid #55565e;border-radius:8px;padding:9px 10px;min-height:44px;font-size:16px;color:#fff;color-scheme:dark}
+  #app-portal-ov .ar-hint{font-size:14px;color:#c4c5ca;line-height:1.5}
+  #app-portal-ov .ar-warn{background:#2d2e32;color:#fff;border-radius:8px;padding:10px 12px;font-size:15px;margin-bottom:12px !important}
+  #app-portal-ov .ar-you{background:#2d2e32;border-radius:12px;padding:20px;margin-top:20px;font-size:16px;line-height:1.5}
+  #app-portal-ov .ar-you h2{font-size:20px;font-weight:800 !important;color:#fff !important;margin-bottom:10px}
+  #app-portal-ov .ar-you ul{margin:0;padding-left:20px} #app-portal-ov .ar-you li{margin-bottom:8px}
+  #app-portal-ov [hidden]{display:none !important}
+  #app-portal-ov .ar{--arw:72%;background:#000;border:1px solid #46474d;color:#fff;font-size:16px;line-height:1.5}
+  #app-portal-ov .ar,#app-portal-ov .ar *{font-family:Archivo,"Helvetica Neue",Arial,sans-serif !important}
+  #app-portal-ov .ar h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:800 !important;color:#fff !important}
+  #app-portal-ov .ar p{font-size:inherit;color:inherit}
+  #app-portal-ov .ar-rh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:22px 24px}
+  #app-portal-ov .ar-rh b{font-size:22px;font-weight:800;display:block;line-height:1.2}
+  #app-portal-ov .ar-rh span{color:#c4c5ca;font-size:15px}
+  #app-portal-ov .ar-hero{background:#fd0182;color:#000;padding:26px 24px 30px}
+  #app-portal-ov .ar-hero.plain{background:#fff}
+  #app-portal-ov .ar .ar-hero h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0 0 10px;max-width:22ch;color:#000 !important}
+  #app-portal-ov .ar-hero p{font-size:17px;max-width:60ch;font-weight:500}
+  #app-portal-ov .ar-eq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 16px;margin-top:24px}
+  #app-portal-ov .ar-eq div{display:flex;flex-direction:column}
+  #app-portal-ov .ar-eq b{font-size:clamp(28px,4vw,46px);line-height:1.05;font-weight:800}
+  #app-portal-ov .ar-eq small{font-size:14px;font-weight:600}
+  #app-portal-ov .ar-eq i{font-style:normal;font-size:clamp(24px,3vw,38px);line-height:1.2;font-weight:500}
+  #app-portal-ov .ar-sec{padding:24px}
+  #app-portal-ov .ar-bar{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;font-size:15px}
+  #app-portal-ov .ar-bar div{height:40px;display:flex;align-items:center}
+  #app-portal-ov .ar-bar u{display:block;height:100%;text-decoration:none;flex:none}
+  #app-portal-ov .ar-bar b{padding-left:10px;font-size:19px;white-space:nowrap}
+  #app-portal-ov .ar-steps{display:flex;flex-wrap:wrap;gap:18px 34px}
+  #app-portal-ov .ar-steps b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+  #app-portal-ov .ar-steps span{font-size:15px;color:#c4c5ca;display:block}
+  #app-portal-ov .ar-steps em{font-style:normal;font-size:15px;color:#ff7fbf;font-weight:600}
+  #app-portal-ov .ar-m{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.2fr) 120px;gap:4px 20px;padding:14px 0;border-top:1px solid #46474d;align-items:center}
+  #app-portal-ov .ar-m strong{display:block} #app-portal-ov .ar-m span{font-size:15px;color:#c4c5ca}
+  #app-portal-ov .ar-m>b{font-size:26px;font-weight:800;text-align:right;white-space:nowrap}
+  #app-portal-ov .ar-m .c{font-size:14px;color:#ff7fbf}
+  #app-portal-ov .ar .ar-foot{font-size:13px;color:#c4c5ca;padding:0 24px 24px}
+  #app-portal-ov .ar-next{white-space:pre-wrap;max-width:65ch;overflow-wrap:anywhere}
+  @media (max-width:900px){#app-portal-ov .ar-grid{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:620px){
+    #app-portal-ov .ar:not(.shot) .ar-m{grid-template-columns:minmax(0,1fr) auto} #app-portal-ov .ar:not(.shot) .ar-m .x{grid-column:1/-1;grid-row:2}
+    #app-portal-ov .ar:not(.shot){--arw:52%} #app-portal-ov .ar:not(.shot) .ar-bar{grid-template-columns:86px minmax(0,1fr)} #app-portal-ov .ar:not(.shot) :is(.ar-sec,.ar-rh,.ar-hero){padding-inline:18px}
+  }
 </style>
 <div class="wrap" id="app-portal-root" aria-live="polite"><div class="msg">Loading your portal…</div></div>
 <script>
@@ -472,6 +531,279 @@
     v.appendChild(p); overlayRoot().appendChild(v); ok.focus();
   }
 
+  // ---------- Ad results reports ----------
+  // Malia creates them from her own link. Each one is encrypted with her key before it is sent, and the hourly sync
+  // only accepts reports made with that key (scripts/portal_sync.py --apply-report). Clients get their own, read-only.
+  // The math, wording and look come from her Ad results report page. Keep them the same.
+  var AR=(function(){
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+    const F=['camp','from','to','goal','spend','imp','reach','clicks','res','rev','p3','thru','cust','aov','margin','bench','fee','next','cmp'];
+    const NUM=['spend','imp','reach','clicks','res','rev','p3','thru','cust','aov','margin','bench','fee'];
+    const BM={leads:{v:27.39,t:'typical US Facebook lead ad'},traffic:{v:.60,t:'typical US Facebook traffic ad'}},CTRB={leads:2.70,traffic:1.93};
+    const n=(o,k)=>{const v=String(o[k]??'').replace(/[$,%\s]/g,'');if(v==='')return null;const x=Number(v);return isFinite(x)&&x>=0?x:null};
+    const div=(a,b)=>a==null||!b?null:a/b;
+const usd=v=>(v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',Math.abs(v)<100&&v%1||Math.abs(v)<1&&v?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:Math.abs(v)<1000&&v%1?2:0,minimumFractionDigits:Math.abs(v)<1000&&v%1?2:0});
+const int=v=>v.toLocaleString('en-US',{maximumFractionDigits:0}),pc=v=>(v*100).toFixed(v<.1?2:1)+'%',x2=v=>v.toFixed(2);
+function calc(o){
+ const g=o.goal,d={g};for(const k of NUM)d[k]=n(o,k);
+ if(g==='sales')d.money=d.rev;else if(g==='leads')d.money=d.cust!=null&&d.aov!=null?d.cust*d.aov:null;else d.money=null;
+ if(!['leads','sales'].includes(g))d.res=null;
+ if(g!=='leads')d.cust=null;
+ d.m=d.margin!=null&&d.margin>0&&d.margin<=100?d.margin/100:null;
+ d.cpm=d.imp?d.spend==null?null:d.spend/d.imp*1000:null;d.freq=div(d.imp,d.reach);d.ctr=div(d.clicks,d.imp);d.cpc=div(d.spend,d.clicks);
+ d.cpr=div(d.spend,d.res);d.cvr=div(d.res,d.clicks);d.close=div(d.cust,d.res);d.cac=div(d.spend,d.cust);
+ d.roas=div(d.money,d.spend);d.be=d.m?1/d.m:null;d.kept=d.money!=null&&d.m?d.money*d.m:null;d.profit=d.kept!=null&&d.spend!=null?d.kept-d.spend:null;
+ d.hook=div(d.p3,d.imp);d.hold=div(d.thru,d.p3);d.cpt=div(d.spend,d.thru);
+ d.sale=g==='sales'?div(d.rev,d.res):d.aov;
+ d.maxc=d.sale!=null&&d.m?d.sale*d.m:null;d.maxl=d.maxc!=null&&d.close!=null?d.maxc*d.close:null;
+ const b=BM[g];d.b=d.bench??(b?b.v:null);d.bt=d.bench!=null?'comparison figure':b?b.t:'';d.wsb=d.bench==null&&!!b;
+ return d}
+const word=g=>g==='sales'?'sale':'lead';
+function verdict(d){
+ if(d.spend==null||!d.spend)return{t:0,h:'Add the amount spent to start',p:'Every result is measured against what the ads cost.'};
+ if(d.roas!=null){
+  const eq=[[usd(d.money),d.g==='sales'?'sales from the ads':'sales from ad leads'],'÷',[usd(d.spend),'spent on ads'],'=',[x2(d.roas),'ROAS']];
+  const per='Every $1 spent brought back '+usd(Math.round(d.roas*100)/100)+' in sales.';
+  const cnt=d.g==='sales'?d.res:d.cust,few=cnt!=null&&cnt<5?' That is only '+int(cnt)+' '+(cnt===1?'sale':'sales')+', so treat it as an early read.':'';
+  if(!d.money)return{t:0,h:'No sales from these ads yet',p:usd(d.spend)+' was spent and no sales have been counted so far.',eq};
+  if(d.profit==null)return{t:d.roas>=1?1:0,h:d.roas>=1?'The ads brought in more than they cost':'The ads have not paid for themselves yet',p:per+(d.roas>=1?' That is before the cost of what was sold.':'')+few,eq};
+  if(Math.abs(d.profit)<.005)return{t:0,h:'The ads broke even',p:per+' After product costs, that covers the ad spend exactly.'+few,eq};
+  return d.profit>0?{t:1,h:'The ads made '+usd(Math.round(d.profit))+' in profit',p:per+' After product costs and ad spend, '+usd(Math.round(d.profit))+' was left.'+few,eq}
+  :{t:0,h:'The ads have not paid for themselves yet',p:per+' At a '+d.margin+'% margin they need to bring back '+usd(Math.round(d.be*100)/100)+' to break even.'+few,eq}}
+ if(d.g==='sales'||d.g==='leads'){
+  if(d.res===0)return{t:0,h:'No '+word(d.g)+'s from these ads yet',p:usd(d.spend)+' was spent and none have been counted so far.'};
+  if(d.cpr==null)return{t:0,h:'Add the number of '+word(d.g)+'s',p:'That is what shows whether the ad is doing its job.'};
+  const eq=[[usd(d.spend),'spent on ads'],'÷',[int(d.res),word(d.g)+'s'],'=',[usd(d.cpr),'per '+word(d.g)]];
+  let p=int(d.res)+' '+word(d.g)+(d.res===1?'':'s')+' came in at '+usd(d.cpr)+' each.',t=0;
+  if(d.b!=null){t=d.cpr<=d.b?1:0;p+=' The '+d.bt+' is '+usd(d.b)+'.'}
+  if(d.res<10){p+=' With under 10 so far, this can still change a lot.';t=0}
+  return{t,h:d.b!=null&&d.res>=10?(d.cpr<=d.b?'Leads cost less than usual':'Leads cost more than usual'):int(d.res)+' '+word(d.g)+(d.res===1?'':'s')+' so far',p,eq}}
+ if(d.g==='traffic'&&d.cpc!=null){const ok=d.cpc<=d.b;return{t:ok?1:0,h:ok?'Clicks cost less than usual':'Clicks cost more than usual',p:int(d.clicks)+' link clicks at '+usd(d.cpc)+' each. The '+d.bt+' is '+usd(d.b)+'.',eq:[[usd(d.spend),'spent on ads'],'÷',[int(d.clicks),'link clicks'],'=',[usd(d.cpc),'per click']]}}
+ if(d.g==='video'&&d.cpt!=null)return{t:1,h:int(d.thru)+' full watches',p:'A full watch means the video played to the end, or for at least 15 seconds.',eq:[[usd(d.spend),'spent on ads'],'÷',[int(d.thru),'ThruPlays'],'=',[usd(d.cpt),'per full watch']]};
+ if(d.g==='aware'&&d.cpm!=null)return{t:1,h:d.reach?'The ads reached '+int(d.reach)+' accounts':'The ads were shown '+int(d.imp)+' times',p:d.freq?'Each account saw them about '+d.freq.toFixed(1)+' times.':'',eq:[[usd(d.spend),'spent on ads'],'÷',[int(d.imp),'times shown'],'× 1,000 =',[usd(d.cpm),'per 1,000 views']]};
+ return{t:0,h:'Add a few more numbers',p:'The result for this goal needs '+(d.g==='traffic'?'link clicks.':d.g==='video'?'ThruPlays.':'impressions.')}}
+function metrics(d){const M=[],a=(k,l,why,eq,v,c)=>{if(d[k]!=null)M.push({k,l,why,eq:eq(),v:v(d[k]),c})};const w=word(d.g),R=int;
+ a('roas','Return on ad spend (ROAS)','Sales for every $1 of ads',()=>usd(d.money)+' ÷ '+usd(d.spend),x2,d.be?'Break-even is '+x2(d.be):'');
+ a('cpr','Cost per '+w,'What each '+w+' cost',()=>usd(d.spend)+' ÷ '+R(d.res),usd,d.g==='leads'?cap(d.bt)+': '+usd(d.b):'');
+ a('cac','Cost per customer','Ad cost to win one customer',()=>usd(d.spend)+' ÷ '+R(d.cust),usd,d.maxc!=null?'Profit per sale before ads: '+usd(d.maxc):'');
+ a('close','Close rate','Leads that became customers',()=>R(d.cust)+' ÷ '+R(d.res),pc);
+ a('cvr','Conversion rate','Clicks that turned into '+w+'s',()=>R(d.res)+' ÷ '+R(d.clicks),pc);
+ a('ctr','Click-through rate','Views that led to a click',()=>R(d.clicks)+' ÷ '+R(d.imp),pc,CTRB[d.g]?'Typical US Facebook ad: '+CTRB[d.g].toFixed(2)+'%':'');
+ a('cpc','Cost per click','What each link click cost',()=>usd(d.spend)+' ÷ '+R(d.clicks),usd,d.g==='traffic'?cap(d.bt)+': '+usd(d.b):'');
+ a('cpm','Cost per 1,000 views','What it costs to be seen',()=>usd(d.spend)+' ÷ '+R(d.imp)+' × 1,000',usd);
+ a('freq','Frequency','Times each account saw the ad',()=>R(d.imp)+' ÷ '+R(d.reach),x2);
+ a('hook','Hook rate','Views that stayed past 3 seconds',()=>R(d.p3)+' ÷ '+R(d.imp),pc);
+ a('hold','Hold rate','Of those, watched to the end or 15 seconds',()=>R(d.thru)+' ÷ '+R(d.p3),pc);
+ a('cpt','Cost per full watch','Spend for each ThruPlay',()=>usd(d.spend)+' ÷ '+R(d.thru),usd);
+ return M}
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const day=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''};
+const span=o=>[day(o.from),day(o.to)].filter(Boolean).join(' to ');
+const LOW=['cpr','cac','cpc','cpm','cpt'],HIGH=['roas','close','cvr','ctr','hook','hold'];
+function delta(k,a,b){if(a==null||!b)return'';const p=(a-b)/b;if(Math.abs(p)<.005)return'Same as last time';const good=LOW.includes(k)?p<0:HIGH.includes(k)?p>0:null;return(p>0?'Up ':'Down ')+Math.abs(p*100).toFixed(0)+'% from '+(k==='roas'||k==='freq'?x2(b):LOW.includes(k)?usd(b):pc(b))+(good==null?'':good?', better':', worse')}
+function problems(d,S){const w=[],gt=(a,b,s)=>{if(d[a]!=null&&d[b]!=null&&d[a]>d[b])w.push(s)};
+ gt('reach','imp','Reach is higher than impressions. Check for swapped numbers.');gt('clicks','imp','Link clicks are higher than impressions. Check those two.');gt('p3','imp','3-second plays are higher than impressions. Check those two.');gt('thru','p3','ThruPlays are higher than 3-second plays. Very short videos can do this; otherwise check them.');gt('cust','res','More customers than leads. Check those two.');
+ for(const k of NUM)if(String(S[k]||'').trim()&&n(S,k)==null)w.push('"'+S[k]+'" is not a number I can use, so it was skipped.');
+ if(d.margin!=null&&d.m==null)w.push('Profit margin should be between 1 and 100.');if(S.from&&S.to&&S.from>S.to)w.push('The end date is before the start date.');return w}
+function advice(d){const A=[];
+ if(d.roas!=null&&d.roas<(d.be||1))A.push('Not at break-even yet. Change one thing at a time: the offer, the first 3 seconds, or the page people land on.');
+ if(d.ctr!=null&&CTRB[d.g]&&d.ctr*100<CTRB[d.g]*.8)A.push('Click-through is well under the typical '+CTRB[d.g].toFixed(2)+'%. Test a new hook or opening shot.');
+ else if(d.cvr!=null&&d.cvr<.02)A.push('People click but few follow through. Look at the landing page, form or offer before changing the ad.');
+ if(d.freq!=null&&d.freq>3)A.push('Accounts have seen this '+d.freq.toFixed(1)+' times on average. Bring in fresh videos if the click rate is dropping.');
+ if(d.profit>0&&(d.res==null||d.res>=10))A.push('It is profitable. Raise the budget about 20% every few days and watch the cost.');
+ if(d.g==='leads'&&d.cust==null)A.push('Ask the client how many leads became customers. That turns this into a sales result.');
+ if(d.money!=null&&!d.m)A.push('Ask the client for their profit margin, so you can say whether the ads made money.');
+ return A}
+function foot(d,M,prev,S){const s=[];if(S.goal==='leads'&&d.money!=null)s.push('Sales are leads that became customers × the average sale, as given by the business.');
+ s.push('Spend, views, clicks and '+(S.goal==='sales'?'sales':'other ad results')+' are the ones Meta counts for these ads. Calls and walk-ins that nobody tracked are not included.');
+ if((CTRB[S.goal]&&d.ctr!=null)||d.wsb&&(d.cpr!=null||d.cpc!=null))s.push('Typical figures: WordStream 2026 US Facebook medians.');
+ if(prev)s.push('Changes compare with '+esc(prev.camp||'the last report')+(span(prev)?', '+esc(span(prev)):'')+'.');return s.join(' ')}
+
+    const blank=()=>Object.assign(Object.fromEntries(F.map(k=>[k,''])),{goal:'leads'});
+    const full=r=>Object.assign(blank(),r);
+    const title=r=>r.camp||'Ad results';
+    // the report itself. all = that client's other reports, for "compare with"
+    function html(r,business,all){
+      const S=full(r),d=calc(S),v=verdict(d),M=metrics(d),prev=S.cmp?(all||[]).find(x=>x.id===S.cmp&&x.id!==S.id):null,pd=prev?calc(full(prev)):null;
+      const steps=[['reach','accounts reached'],['clicks','link clicks'],['res',S.goal==='sales'?'sales':'leads'],['cust','customers']].filter(s=>d[s[0]]!=null);
+      const pct={clicks:d.ctr!=null?pc(d.ctr)+' of views':'',res:d.cvr!=null?pc(d.cvr)+' of clicks':'',cust:d.close!=null?pc(d.close)+' of leads':''};
+      const mx=Math.max(d.money||0,d.spend||0);
+      const bar=(l,x,c)=>`<div class="ar-bar"><span>${l}</span><div><u style="width:calc(${(x/mx).toFixed(4)} * var(--arw));background:${c}"></u><b>${usd(x)}</b></div></div>`;
+      return `<div class="ar-rh"><div><b>${esc(business||'')}</b><span>${esc(title(S))}</span></div><span>${esc(span(S))}</span></div>
+ <div class="ar-hero${v.t?'':' plain'}"><h2>${esc(v.h)}</h2><p>${esc(v.p)}</p>${v.eq?'<div class="ar-eq">'+v.eq.map(e=>Array.isArray(e)?`<div><b>${e[0]}</b><small>${e[1]}</small></div>`:`<i>${e}</i>`).join('')+'</div>':''}</div>
+ ${d.money!=null&&d.spend?`<div class="ar-sec"><h2>Money in, money out</h2>${bar('Ad spend',d.spend,'#fff')}${bar('Sales',d.money,'#FD0182')}${d.kept!=null?bar('Left after product costs',d.kept,'#ff7fbf'):''}</div>`:''}
+ ${steps.length>1?`<div class="ar-sec"><h2>From seeing it to acting on it</h2><div class="ar-steps">${steps.map(s=>`<div><b>${int(d[s[0]])}</b><span>${s[1]}</span><em>${pct[s[0]]||''}</em></div>`).join('')}</div></div>`:''}
+ ${M.length?`<div class="ar-sec"><h2>The math</h2>${M.map(m=>`<div class="ar-m"><div><strong>${m.l}</strong><span>${m.why}</span></div><div class="x">${m.eq}${m.c?`<div class="c">${esc(m.c)}</div>`:''}${pd?`<div class="c">${delta(m.k,d[m.k],pd[m.k])}</div>`:''}</div><b>${m.v}</b></div>`).join('')}</div>`:''}
+ ${S.next.trim()?`<div class="ar-sec"><h2>What happens next</h2><p class="ar-next">${esc(S.next)}</p></div>`:''}
+ <p class="ar-foot">${foot(d,M,prev,S)}</p>`;
+    }
+    function privateNotes(r){
+      const S=full(r),d=calc(S),Y=[];
+      if(d.be&&d.money!=null)Y.push('Break-even ROAS is 1 ÷ '+(d.m).toFixed(2)+' = '+x2(d.be)+'.');
+      if(d.maxl!=null)Y.push('The most a lead can cost before the ads lose money is '+usd(d.sale)+' × '+d.margin+'% × '+pc(d.close)+' = '+usd(d.maxl)+'.');
+      if(d.profit!=null&&d.fee!=null)Y.push('After your '+usd(d.fee)+' fee too, the client is '+(d.profit-d.fee>=0?'ahead by ':'behind by ')+usd(Math.abs(d.profit-d.fee))+'. Be ready for that question.');
+      const L=Y.concat(advice(d));
+      return '<h2>Only you see this</h2>'+(L.length?'<ul>'+L.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':'<p>Nothing to flag from these numbers.</p>');
+    }
+
+    // Reports Malia just made, kept on this device until the hourly sync has them.
+    const LOCAL='alanapro-ad-reports',DRAFT='alanapro-ad-report-draft';
+    const get=(k,z)=>{try{return JSON.parse(localStorage.getItem(k))||z}catch(e){return z}};
+    const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+    function list(d){
+      let out=(d.reports||[]).slice();
+      if(ADMIN&&d.cid){
+        const L=get(LOCAL,{});let ch=false;
+        for(const id in L){const r=L[id],i=out.findIndex(x=>x.id===id);if(r.cid!==d.cid)continue;
+          if(i>=0&&out[i].ts>=r.ts||r.deleted&&i<0){delete L[id];ch=true;continue}
+          if(i>=0)out.splice(i,1);
+          if(!r.deleted)out.push(Object.assign({},r,{waiting:1}))}
+        if(ch)put(LOCAL,L);
+      }
+      return out.sort((a,b)=>String(b.to||b.from||'').localeCompare(String(a.to||a.from||''))||b.ts-a.ts);
+    }
+    const isPreview=()=>/squarespace\.com$/i.test(location.hostname)||window.top!==window;
+    async function sendReport(r,client){
+      const iv=crypto.getRandomValues(new Uint8Array(12)),enc=new TextEncoder();
+      const key=await crypto.subtle.importKey('raw',await sha('alanapro-portal-enc:'+KEY),'AES-GCM',false,['encrypt']);
+      const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('alanapro-ad-report-v1')},key,enc.encode(JSON.stringify(r))));
+      const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);
+      const who=client.business||client.name||'';
+      const entries=[['_subject','Ad report: '+who+(r.deleted?' (delete)':'')],['_captcha','false'],['_template','table'],['_cc',['alana.productions.co','gmail.com'].join('@')],
+        ['Business',who],['Report_ID',r.id],['Report',btoa(String.fromCharCode(...all))]];
+      const L=get(LOCAL,{});L[r.id]=r;put(LOCAL,L);
+      try{await postEntries(entries);return true}catch(e){enqueue('ar:'+r.id,1,entries);return false}
+    }
+
+    function sheet(label,wide){
+      if(!document.getElementById('ar-font')){const l=document.createElement('link');l.id='ar-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap';document.head.appendChild(l)}
+      const v=el('div','ar-full'),w=el('div','ar-in'+(wide?' ar-wide':'')),top=el('div','ar-top'),acts=el('div'),y=window.scrollY,from=document.activeElement;
+      v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',label);
+      const back=btn('← Back to portal');add(top,back,acts);w.appendChild(top);v.appendChild(w);overlayRoot().appendChild(v);document.documentElement.style.overflow='hidden';
+      const onKey=e=>{if(e.key==='Escape')close()};
+      function close(){v.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',onKey);window.scrollTo(0,y);if(from&&from.isConnected)from.focus()}
+      back.addEventListener('click',close);document.addEventListener('keydown',onKey);back.focus();
+      return {w,acts,close};
+    }
+    function btn(t,pink){const b=el('button','ar-b'+(pink?' p':''),t);b.type='button';return b}
+    const LIBS=[['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H'],['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk']];
+    let libs=null;
+    const loadLibs=()=>libs||(libs=Promise.all(LIBS.map(([u,i])=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.integrity=i;s.crossOrigin='anonymous';s.onload=ok;s.onerror=no;document.head.appendChild(s)}))).catch(e=>{libs=null;throw e}));
+    function pdfButton(node,r,who){
+      const b=btn('Save PDF');
+      b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Preparing…';
+        try{await loadLibs();await document.fonts.ready;
+          const k=await html2canvas(node,{backgroundColor:'#000000',scale:2,windowWidth:1240,onclone:(doc,c)=>{c.classList.add('shot');c.style.width='860px';c.style.border='0'}});
+          const w=612,h=k.height/k.width*w,p=new jspdf.jsPDF({unit:'pt',format:[w,h],orientation:h>=w?'p':'l'});p.addImage(k.toDataURL('image/jpeg',.93),'JPEG',0,0,w,h);
+          p.save((who+' ad results '+(r.to||'')).replace(/[^\w -]/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.pdf');b.textContent='Save PDF';
+        }catch(e){b.textContent="Didn't save. Try again"}
+        b.disabled=false});
+      return b;
+    }
+    function open(r,d){
+      const who=d.business||d.name||'',s=sheet('Ad results: '+title(r));
+      const node=el('article','ar');node.innerHTML=html(r,who,list(d));
+      s.acts.appendChild(pdfButton(node,r,who));
+      if(ADMIN&&d.cid){
+        const ed=btn('Edit');ed.addEventListener('click',()=>{s.close();edit(d,r)});
+        const del=btn('Delete');let sure=false;
+        del.addEventListener('click',async()=>{
+          if(isPreview()){del.textContent='Preview only';return}
+          if(!sure){sure=true;del.textContent='Delete for good?';return}
+          del.disabled=true;await sendReport({id:r.id,cid:d.cid,ts:Date.now(),deleted:true},d);s.close();redraw();toast('Deleted. Gone from their portal within about an hour')});
+        add(s.acts,ed,del);
+      }
+      s.w.appendChild(node);
+      if(ADMIN&&d.cid){const y=el('aside','ar-you');y.innerHTML=privateNotes(r);s.w.appendChild(y)}
+    }
+    function redraw(){renderAdmin();signOut()}
+
+    const FORM=`<fieldset><legend>The ad</legend>
+<label class="w">Client<select name="cid"></select></label>
+<label class="w">Campaign name<input name="camp" maxlength="100"></label>
+<label>From<input name="from" type="date"></label><label>To<input name="to" type="date"></label>
+<label class="w">What was the ad for?<select name="goal"><option value="leads">Calls, DMs or leads</option><option value="sales">Online sales or bookings</option><option value="traffic">Website visits</option><option value="aware">Being seen locally</option><option value="video">Video views</option></select></label></fieldset>
+<fieldset><legend>From Ads Manager</legend>
+<label>Amount spent ($)<input name="spend" inputmode="decimal"></label><label>Impressions<input name="imp" inputmode="numeric"></label>
+<label>Reach<input name="reach" inputmode="numeric"></label><label>Link clicks<input name="clicks" inputmode="numeric"></label>
+<label data-g="leads sales"><span class="resl">Leads</span><input name="res" inputmode="numeric"></label>
+<label data-g="sales">Purchase conversion value ($)<input name="rev" inputmode="decimal"></label>
+<label>3-second video plays<input name="p3" inputmode="numeric"></label><label>ThruPlays<input name="thru" inputmode="numeric"></label></fieldset>
+<fieldset data-g="leads sales"><legend>From the client</legend>
+<label data-g="leads">Leads that became customers<input name="cust" inputmode="numeric"></label><label data-g="leads">Average sale ($)<input name="aov" inputmode="decimal"></label>
+<label class="w">Profit margin before ad costs (%)<input name="margin" inputmode="decimal"></label></fieldset>
+<fieldset><legend>Optional</legend>
+<label class="w" data-g="leads traffic">Typical cost to compare with ($)<input name="bench" inputmode="decimal"></label>
+<label class="w">Your monthly fee ($), never shown to the client<input name="fee" inputmode="decimal"></label>
+<label class="w">What happens next (shown to the client)<textarea name="next" rows="3" maxlength="600"></textarea></label>
+<label class="w cmpw">Compare with an earlier report<select name="cmp"></select></label></fieldset>
+<p class="ar-hint">Leave anything blank that you don't have. The report skips it.</p>`;
+    // r = the report being changed, or null for a new one
+    function edit(d,r){
+      const clients=ADMIN.clients.filter(c=>c.cid&&c.portal),s=sheet(r?'Edit ad report':'Create ad report',true);
+      const draft=r?null:get(DRAFT,null);
+      let S=full(r||draft||{}),cid=r?d.cid:(draft&&clients.some(c=>c.cid===draft.cid)?draft.cid:d.portal?d.cid:'');
+      if(draft&&draft.cid&&d.portal&&draft.cid!==d.cid){ // she switched client since: the numbers belong to the old one
+        S=blank();cid=d.cid;put(DRAFT,null)}
+      const client=()=>clients.find(c=>c.cid===cid);
+      const h=el('h1',null,r?'Edit ad report':'Create ad report');s.w.appendChild(h);
+      const g=el('div','ar-grid'),f=el('form','ar-form'),right=el('div'),warn=el('div'),node=el('article','ar'),you=el('aside','ar-you');
+      f.autocomplete='off';f.innerHTML=FORM;add(right,warn,node,you);add(g,f,right);s.w.appendChild(g);
+      const q=k=>f.elements[k];
+      if(!cid){const o=el('option',null,'Choose a client');o.value='';q('cid').appendChild(o)}
+      clients.forEach(c=>{const o=el('option',null,c.business||c.name);o.value=c.cid;q('cid').appendChild(o)});
+      if(r)q('cid').disabled=true;
+      const save=btn(r?'Save changes':"Add to client's portal",true),msg=el('span','ar-hint');msg.setAttribute('role','status');
+      if(!r){const over=btn('Start over');over.addEventListener('click',()=>{S=blank();put(DRAFT,null);fill();draw();q('camp').focus()});s.acts.appendChild(over)}
+      s.acts.prepend(msg);msg.style.alignSelf='center';s.acts.appendChild(save);
+      function cmpOptions(){const L=(cid?list(client()):[]).filter(x=>!r||x.id!==r.id);f.querySelector('.cmpw').hidden=!L.length;
+        q('cmp').innerHTML='<option value="">None</option>'+L.map(x=>`<option value="${esc(x.id)}">${esc([title(x),span(x)].filter(Boolean).join(', '))}</option>`).join('');
+        if(!L.some(x=>x.id===S.cmp))S.cmp=''}
+      function fill(){q('cid').value=cid;cmpOptions();for(const k of F)q(k).value=S[k]??''}
+      function draw(){
+        for(const e of f.querySelectorAll('[data-g]'))e.hidden=!e.dataset.g.split(' ').includes(S.goal);
+        f.querySelector('.resl').textContent=S.goal==='sales'?'Purchases or bookings':'Leads';
+        q('bench').placeholder=BM[S.goal]?BM[S.goal].v.toFixed(2)+' (US median)':'';
+        const c=client();node.innerHTML=html(S,c?c.business||c.name:'Choose a client',c?list(c):[]);
+        warn.innerHTML=problems(calc(S),S).map(t=>`<p class="ar-warn">${esc(t)}</p>`).join('');you.innerHTML=privateNotes(S);
+      }
+      f.addEventListener('submit',e=>e.preventDefault());
+      f.addEventListener('input',e=>{const k=e.target.name;if(k==='cid'){cid=e.target.value;S.cmp='';cmpOptions()}else if(F.includes(k))S[k]=e.target.value;
+        msg.textContent='';if(!r)put(DRAFT,Object.assign({cid},S));draw()});
+      save.addEventListener('click',async()=>{
+        if(isPreview()){msg.textContent='Preview only: this works on alanapro.com';return}
+        if(!cid){msg.textContent='Choose a client first';q('cid').focus();return}
+        const v=verdict(calc(S));
+        if(/^Add /.test(v.h)){msg.textContent=v.h+' first';return}
+        if(!S.from||!S.to){msg.textContent='Add the dates first';q(S.from?'to':'from').focus();return}
+        save.disabled=true;save.textContent='Saving…';
+        const keep={};for(const k of F)if(String(S[k]).trim()&&!(f.elements[k].closest('[data-g][hidden]')))keep[k]=String(S[k]).trim();
+        const c=client(),out=Object.assign({id:r?r.id:hex(crypto.getRandomValues(new Uint8Array(8))),cid,ts:Date.now()},keep);
+        const sent=await sendReport(out,c);
+        if(!r)put(DRAFT,null);
+        try{localStorage.setItem(PICK,c.business||c.name)}catch(e){}
+        s.close();redraw();
+        const at=document.getElementById('app-portal-ads');if(at)at.scrollIntoView({block:'center'});
+        toast(sent?'Report saved for '+(c.business||c.name):'Saved here. It will send on its own');
+      });
+      fill();draw();
+    }
+    // the section on the portal page
+    function section(sec,d,reps){
+      const c=el('div','card');c.id='app-portal-ads';
+      if(!reps.length)c.appendChild(el('div','empty','No ad reports yet. This section is hidden from the client until you add one.'));
+      const line=r=>{const b=el('button','row'),l=el('div');b.type='button';b.style.cssText='width:100%;border-width:1px 0 0;border-style:solid;border-color:#e6e6ea;background:#fff;text-align:left;cursor:pointer;font:inherit';
+        const right=el('div');right.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end';
+        if(ADMIN)right.appendChild(!r.waiting?el('span','pill p-paid','In their portal'):Date.now()-r.ts<3*36e5?el('span','pill p-part','Shows for them within the hour'):el('span','pill p-due','Not in their portal yet. Open, Edit, Save'));
+        right.appendChild(el('span','go','Open →'));
+        add(l,el('div','t',title(r)),el('div','s',[span(r),verdict(calc(full(r))).h].filter(Boolean).join(' · ')));add(b,l,right);b.addEventListener('click',()=>open(r,d));return b};
+      reps.slice(0,3).forEach(r=>c.appendChild(line(r)));
+      if(reps.length>3){const dt=el('details'),sm=el('summary');sm.appendChild(el('span','t','Earlier reports ('+(reps.length-3)+')'));dt.appendChild(sm);reps.slice(3).forEach(r=>dt.appendChild(line(r)));c.appendChild(dt)}
+      sec.appendChild(c);
+    }
+    return {list,section,edit};
+  })();
+
   function render(d){
     if(d.admin){ ADMIN=d; return renderAdmin(); }
     ADMIN=null; renderClient(d);
@@ -525,6 +857,10 @@
     if(plans.length>2){ var dt=el("details"); var sm=el("summary"); add(sm,el("span","t","Past months ("+(plans.length-2)+")")); dt.appendChild(sm);
       plans.slice(2).forEach(function(p){ dt.appendChild(planRow(p,false)); }); c2.appendChild(dt); }
     s2.appendChild(c2);
+
+    // Ad results: clients see it once they have a report; Malia always sees it
+    var reps=AR.list(d);
+    if(ADMIN&&d.portal||reps.length){ var sr=section((3+N)+" · AD RESULTS"); AR.section(sr,d,reps); N++; }
 
     // 3. Invoices
     var s3=section((3+N)+" · INVOICES"); var c3=el("div","card");
@@ -613,7 +949,9 @@
     var sel=el("select"); sel.id="app-portal-pick"; sel.style.cssText="font-size:17px;padding:13px 14px;border-radius:12px;border:none;background:#fff;color:#1a1a1a;min-height:48px";
     list.forEach(function(c){ var o=el("option",null,c.business||c.name); o.value=c.business||c.name; if(c===cur) o.selected=true; sel.appendChild(o); });
     sel.addEventListener("change",function(){ try{ localStorage.setItem(PICK,sel.value); }catch(e){} renderAdmin(); signOut(); window.scrollTo(0,0); });
-    add(bar,lb,sel); root.insertBefore(bar,root.firstChild);
+    add(bar,lb,sel);
+    if(list.some(function(c){ return c.portal; })){ var mk=el("button","btn","+ Create ad report"); mk.type="button"; mk.style.cssText="border:none;cursor:pointer;margin-top:4px"; mk.addEventListener("click",function(){ AR.edit(cur,null); }); bar.appendChild(mk); }
+    root.insertBefore(bar,root.firstChild);
   }
 
   var SAVE="alanapro-portal-key";
