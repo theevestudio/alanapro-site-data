@@ -117,6 +117,15 @@
   #aph .all td b{color:var(--pink)}
   #aph .all-extra{margin-top:16px; font-size:14px; color:var(--muted)}
 
+  /* ---------- PAGE GLOW-UP CALL ---------- */
+  #aph .glow{padding:0 0 20px}
+  #aph .glow-box{background:var(--pink); border-radius:32px; padding:clamp(28px,4vw,56px); display:grid; grid-template-columns:1.4fr auto; gap:24px 48px; align-items:center}
+  #aph .glow h2{font-size:clamp(30px,4.2vw,52px)}
+  #aph .glow p{font-size:18px; margin-top:14px; max-width:52ch; color:#fff}
+  #aph .glow .btn{background:#fff; color:var(--ink) !important}
+  #aph .glow .btn:hover{background:var(--night); color:#fff !important}
+  @media (max-width:900px){ #aph .glow-box{grid-template-columns:1fr} }
+
   /* ---------- MEET MALIA ---------- */
   #aph .meet{padding:100px 0}
   #aph .meet .wrap{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center}
@@ -316,6 +325,19 @@
         </table>
         <p class="all-extra">Every plan includes the Rella client membership ($45/mo) so you can see your calendar and approve videos from your phone. Filmed something yourself? I'll edit it for $50 a reel. One-time projects: a single filmed and edited reel is $250, event coverage starts at $650.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE GLOW-UP CALL -->
+<section class="glow" aria-label="Page Glow-Up Call">
+  <div class="wrap">
+    <div class="glow-box">
+      <div>
+        <h2>Not ready for a monthly package?</h2>
+        <p>Book a Page Glow-Up Call. We spend 45 minutes on your Instagram and you leave with a short list of what to fix first. It's $155, and it comes off your first month if you sign up within 30 days.</p>
+      </div>
+      <a class="btn" href="/glow-up-call">See how it works</a>
     </div>
   </div>
 </section>
