@@ -294,12 +294,12 @@
       f.reset(); $("gu-pick").hidden = true;
       if (r.status === "held") {
         $("gu-ct").textContent = "Your time is on hold";
-        $("gu-cm").textContent = when + ", Florida time. Pay the $155 now to keep it. Use the same email, and once I see your payment I’ll send your calendar invite with the video link.";
+        $("gu-cm").textContent = when + ", Florida time. Pay the $155 now to keep it. Use the same email, and once I see your payment I’ll send your calendar invite with the video link. When it lands, tap Yes to accept it.";
         $("gu-pay").href = PAY; $("gu-pay").hidden = !PAY;
         if (!PAY) $("gu-cm").innerHTML = $("gu-cm").textContent.replace("Pay the $155 now to keep it.", "I’ll email you how to pay.");
       } else {
         $("gu-ct").textContent = "You’re booked";
-        $("gu-cm").textContent = when + ", Florida time. Check your email for the calendar invite with your video link.";
+        $("gu-cm").textContent = when + ", Florida time. I just emailed you a calendar invite with your video link. Open it and tap Yes to accept.";
       }
       $("gu-cal").focus({ preventScroll: true }); $("gu-cal").scrollIntoView({ block: "start" });
     }).catch(function(){ if (me === run) $("gu-em").innerHTML = "I couldn’t tell if that went through. Check your email before trying again, or write to " + MAIL + "."; })

@@ -19,8 +19,9 @@ var DAYS_AHEAD = 21;     // how far ahead people can book
 var GAP_MINUTES = 15;    // breathing room around everything on your calendar
 var CALLS = {
   paid: { name: 'Page Glow-Up Call', minutes: 45, price: '$155' },
-  free: { name: 'Package Chat', minutes: 15, price: '' }
+  free: { name: 'Free Package Call', minutes: 15, price: '' }
 };
+var LABEL = '97305138-f921-4e6e-bbd4-50291a4a80b6';   // the pink Cherry Blossom label on your calendar. '' for no color
 /* ---------------------------------------- */
 
 var TZ = 'America/New_York', CAL = 'primary', STEP = 30, MAX_HOLDS = 6, MAX_NEW_PER_DAY = 12;
@@ -75,6 +76,7 @@ function doPost(e) {
     };
     if (!paid) invite_(ev, who.email, key);
     ev = Calendar.Events.insert(ev, CAL, { conferenceDataVersion: 1, sendUpdates: paid ? 'none' : 'all' });
+    color_(ev.id);
     tellMalia_(call, who, start, paid, paid ? ScriptApp.getService().getUrl() + '?review=' + encodeURIComponent(ev.id) + '&key=' + key : '');
     return json_({ ok: true, status: paid ? 'held' : 'booked' });
   } catch (err) {
@@ -108,9 +110,16 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
 function at_(day, time) { return Utilities.parseDate(day + ' ' + time, TZ, 'yyyy-MM-dd HH:mm'); }
 function mins_(t) { var a = t.split(':'); return a[0] * 60 + +a[1]; }
 
+/** Colors the event. Separate from the booking, so a deleted label can never lose a call. */
+function color_(id) {
+  if (!LABEL) return;
+  try { Calendar.Events.patch({ eventLabelId: LABEL }, CAL, id, { eventLabelVersion: 1, sendUpdates: 'none' }); }
+  catch (err) { console.error(err); }
+}
+
 function invite_(ev, email, key) {
   ev.attendees = [{ email: email }];
-  ev.description = 'Join with the video link in this invite. Need to change the time? Reply to this email.';
+  ev.description = 'Please tap Yes on this invite so I know you’re coming. Join with the video link in it when it’s time. Need to change the time? Reply to this email.';
   ev.conferenceData = { createRequest: { requestId: key, conferenceSolutionKey: { type: 'hangoutsMeet' } } };
 }
 
