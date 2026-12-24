@@ -100,6 +100,29 @@
 .gu .gu-paid a.gu-go:hover{background:#0b0b0d;color:#fff}
 .gu .gu-free a.gu-go{background:#fff;color:#0b0b0d}
 .gu .gu-free a.gu-go:hover{background:var(--p);color:#fff}
+/* booking */
+.gu .gu-cal{background:#fff;color:#0b0b0d;border-radius:26px;padding:clamp(24px,4cqw,38px) clamp(18px,3.5cqw,34px);margin-top:20px;scroll-margin-top:90px}
+.gu [hidden]{display:none!important}
+.gu .gu-cal h3{font-size:24px}
+.gu .gu-cal button{font:700 16px/1.2 Montserrat,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#0b0b0d;background:#fff;border:2px solid #d9d9de;border-radius:14px;padding:13px 10px;min-height:48px;cursor:pointer}
+.gu .gu-cal button:hover{border-color:var(--p)}
+.gu .gu-cal button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.gu .gu-cal :focus-visible{outline:3px solid #0b0b0d;outline-offset:3px}
+.gu .gu-days{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 14px;margin:14px -4px 6px}
+.gu .gu-days button{flex:0 0 104px}
+.gu .gu-days b{display:block;font-size:18px;line-height:1.3;white-space:nowrap}
+.gu .gu-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:0 0 26px}
+.gu .gu-f{display:grid;gap:16px;border-top:1px solid #d9d9de;padding-top:24px}
+.gu .gu-f label{display:block;font-weight:700;font-size:15px;margin:0}
+.gu .gu-f input{display:block;width:100%;margin-top:6px;font:500 16px/1.3 Montserrat,Arial,sans-serif;color:#0b0b0d;background:#fff;border:2px solid #b9bac1;border-radius:12px;padding:13px 14px;height:auto}
+.gu .gu-f .gu-hp{position:absolute;left:-9999px}
+.gu .gu-cal button.gu-send{background:var(--p);border-color:var(--p);color:#fff;font-weight:800;font-size:18px;border-radius:99px;padding:17px 28px;justify-self:start}
+.gu .gu-cal button.gu-send:hover{background:#0b0b0d;border-color:#0b0b0d}
+.gu .gu-cal button:disabled{opacity:.6;cursor:wait}
+.gu .gu-cal .gu-msg{font-weight:700;margin-top:12px}
+.gu .gu-cal .gu-msg a{color:#c4005f}
+.gu .gu-cal .gu-pay{margin-top:18px}
+@container (min-width:620px){.gu .gu-f{grid-template-columns:1fr 1fr}.gu .gu-f .gu-full{grid-column:1/-1}}
 /* me */
 .gu .gu-me{background:#fff;color:#0b0b0d;display:grid;gap:36px;align-items:center}
 .gu .gu-me img{aspect-ratio:10/11;object-fit:cover;object-position:50% 20%;width:100%;max-width:440px;height:auto;border-radius:26px;display:block}
@@ -148,7 +171,7 @@
 <section class="gu-how">
 <h2>How it works</h2>
 <ol>
-<li><h3>Pick a time</h3><p>Choose a day that works for you, pay online and send me your Instagram handle.</p></li>
+<li><h3>Pick a time</h3><p>Choose an open time on my calendar, send me your Instagram handle and pay online.</p></li>
 <li><h3>I check your page</h3><p>I go through it before we talk, so we don’t spend your 45 minutes getting to know it.</p></li>
 <li><h3>We talk it through</h3><p>I tell you what’s working, what I’d change and why. Ask me anything.</p></li>
 <li><h3>You get your list</h3><p>I send a short list of what to fix first, in order. Do it yourself or have me do it.</p></li>
@@ -163,8 +186,27 @@
 <section class="gu-book" id="gu-book">
 <h2>Which call do you need?</h2>
 <div class="gu-two">
-<div class="gu-paid"><h3>Page Glow-Up Call</h3><p class="gu-pr">$155</p><p class="gu-min">45 minutes</p><ul><li>We go through your page together</li><li>A short list of what I’d fix first</li><li>Comes off your first month if you sign within 30 days</li></ul><a class="gu-go" data-book="paid" href="#gu-book">Book my glow-up</a></div>
-<div class="gu-free"><h3>Package chat</h3><p class="gu-pr">Free</p><p class="gu-min">15 minutes</p><ul><li>For owners thinking about a monthly package</li><li>Tell me about your business and what you need</li><li>I’ll tell you which package fits</li></ul><a class="gu-go" data-book="free" href="#gu-book">Book a free chat</a></div>
+<div class="gu-paid"><h3>Page Glow-Up Call</h3><p class="gu-pr">$155</p><p class="gu-min">45 minutes</p><ul><li>We go through your page together</li><li>A short list of what I’d fix first</li><li>Comes off your first month if you sign within 30 days</li></ul><a class="gu-go" data-book="paid" href="#gu-cal">Book my glow-up</a></div>
+<div class="gu-free"><h3>Package chat</h3><p class="gu-pr">Free</p><p class="gu-min">15 minutes</p><ul><li>For owners thinking about a monthly package</li><li>Tell me about your business and what you need</li><li>I’ll tell you which package fits</li></ul><a class="gu-go" data-book="free" href="#gu-cal">Book a free chat</a></div>
+</div>
+<div class="gu-cal" id="gu-cal" tabindex="-1" hidden>
+<h3 id="gu-ct"></h3>
+<p class="gu-msg" id="gu-cm" role="status"></p>
+<div id="gu-pick">
+<div class="gu-days" id="gu-days" role="group" aria-label="Day"></div>
+<div class="gu-times" id="gu-times" role="group" aria-label="Time"></div>
+<form class="gu-f" id="gu-form" hidden>
+<label>Your name<input id="gu-name" name="name" autocomplete="name" maxlength="60" required></label>
+<label>Email<input id="gu-email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+<label>Instagram handle<input id="gu-ig" name="ig" maxlength="60" placeholder="@yourbusiness" required></label>
+<label>How did you find me?<input id="gu-found" name="found" maxlength="120"></label>
+<label class="gu-full">What do you want more of?<input id="gu-want" name="want" maxlength="300" placeholder="Bookings, walk-ins, calls..."></label>
+<label class="gu-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="gu-send gu-full" id="gu-send" type="submit"></button>
+<p class="gu-msg gu-full" id="gu-em" role="alert"></p>
+</form>
+</div>
+<a class="gu-go gu-pay" id="gu-pay" hidden target="_blank" rel="noopener">Pay $155</a>
 </div>
 </section>
 
@@ -181,12 +223,87 @@
 
 <script>
 (function(){
-  /* BOOKING LINKS: paste the two Acuity direct links here. Do not put this page live while either one is empty. */
-  var LINKS = { paid: "", free: "" };
+  /* PASTE THESE TWO: the web app address from script.google.com, and the $155 Pay Link from Squarespace.
+     Don't put this page live while either one is empty. The booking tool itself is in booking/Code.gs. */
+  var API = "";
+  var PAY = "";
   var root = document.querySelector(".gu");
-  root.querySelectorAll("[data-book]").forEach(function(a){ var u = LINKS[a.getAttribute("data-book")]; if (u) a.href = u; });
   /* remove Squarespace section padding so the page sits flush under the header */
   var cw = root.closest(".content-wrapper"); if (cw) { cw.style.paddingTop = "0"; cw.style.paddingBottom = "0"; cw.style.maxWidth = "none"; }
   var sec = root.closest(".page-section"); if (sec) { sec.style.backgroundColor = "#141416"; var bg = sec.querySelector(".section-background"); if (bg) bg.style.background = "#141416"; }
+
+  function $(id){ return document.getElementById(id); }
+  function call(type, body){
+    if (!API) return Promise.reject(new Error("not set up"));
+    /* a plain text body keeps this a simple request, which Google's web apps accept from other sites */
+    return fetch(body ? API : API + "?type=" + type, body ? { method: "POST", body: JSON.stringify(body) } : {}).then(function(r){ return r.json(); });
+  }
+  var MAIL = '<a href="mailto:malia@alanapro.com">malia@alanapro.com</a>';
+  var NAMES = { paid: "Page Glow-Up Call, 45 minutes", free: "Package chat, 15 minutes" };
+  var type, day, time, run = 0;
+  function fmt(d, o){ o.timeZone = "UTC"; return new Date(d + "T12:00:00Z").toLocaleDateString("en-US", o); }
+  function clock(t){ var a = t.split(":"), h = +a[0]; return (h % 12 || 12) + ":" + a[1] + (h < 12 ? " AM" : " PM"); }
+  function chips(box, list, label, pick){
+    box.textContent = "";
+    list.forEach(function(x){
+      var b = document.createElement("button"); b.type = "button"; b.innerHTML = label(x); b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function(){ [].forEach.call(box.children, function(c){ c.setAttribute("aria-pressed", String(c === b)); }); pick(x); });
+      box.appendChild(b);
+    });
+  }
+  function load(note){
+    var me = ++run; day = time = null;
+    $("gu-pick").hidden = true; $("gu-form").hidden = true; $("gu-pay").hidden = true; $("gu-em").textContent = "";
+    $("gu-ct").textContent = NAMES[type]; $("gu-cm").textContent = "Checking my calendar...";
+    call(type).then(function(r){
+      if (me !== run) return;
+      if (!r.ok) throw new Error(r.error);
+      if (!r.days.length) { $("gu-cm").innerHTML = "I’m fully booked for the next few weeks. Email " + MAIL + " and we’ll find a time."; return; }
+      $("gu-cm").textContent = (note ? note + " " : "") + "Pick a day and time. Times are Florida time (Eastern).";
+      $("gu-pick").hidden = false;
+      chips($("gu-days"), r.days, function(x){ return fmt(x.d, { weekday: "short" }) + "<b>" + fmt(x.d, { month: "short", day: "numeric" }) + "</b>"; }, showDay);
+      $("gu-days").firstChild.click(); $("gu-days").scrollLeft = 0;
+    }).catch(function(){ if (me === run) $("gu-cm").innerHTML = "My calendar didn’t load. Email " + MAIL + " and I’ll book you in."; });
+  }
+  function showDay(x){
+    day = x.d; time = null; $("gu-form").hidden = true;
+    chips($("gu-times"), x.t, clock, function(t){
+      time = t; $("gu-form").hidden = false; $("gu-em").textContent = "";
+      $("gu-send").textContent = (type === "paid" ? "Hold " : "Book ") + fmt(day, { weekday: "short", month: "short", day: "numeric" }) + " at " + clock(t);
+    });
+  }
+  root.querySelectorAll("[data-book]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault(); type = a.getAttribute("data-book"); $("gu-cal").hidden = false; load();
+      $("gu-cal").focus({ preventScroll: true }); $("gu-cal").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    });
+  });
+  var ERR = {
+    details: "Please check your name and email.",
+    already: "You already have this call booked. Check your email, or write to " + MAIL + " to change it.",
+    full: "I can’t take more bookings online right now. Email " + MAIL + " and I’ll book you in."
+  };
+  $("gu-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = e.target, me = run, was = type, when = fmt(day, { weekday: "long", month: "long", day: "numeric" }) + " at " + clock(time), body = { type: type, d: day, t: time };
+    ["name", "email", "ig", "want", "found", "website"].forEach(function(n){ body[n] = f.elements[n].value; });
+    var btn = $("gu-send"), label = btn.textContent; btn.disabled = true; btn.textContent = "One second..."; $("gu-em").textContent = "";
+    call(was, body).then(function(r){
+      if (me !== run) return;
+      if (!r.ok) { if (r.error === "taken") return load("Someone just took that time."); $("gu-em").innerHTML = ERR[r.error] || "That didn’t go through. Please try again, or email " + MAIL + "."; return; }
+      f.reset(); $("gu-pick").hidden = true;
+      if (r.status === "held") {
+        $("gu-ct").textContent = "Your time is on hold";
+        $("gu-cm").textContent = when + ", Florida time. Pay the $155 now to keep it. Use the same email, and once I see your payment I’ll send your calendar invite with the video link.";
+        $("gu-pay").href = PAY; $("gu-pay").hidden = !PAY;
+        if (!PAY) $("gu-cm").innerHTML = $("gu-cm").textContent.replace("Pay the $155 now to keep it.", "I’ll email you how to pay.");
+      } else {
+        $("gu-ct").textContent = "You’re booked";
+        $("gu-cm").textContent = when + ", Florida time. Check your email for the calendar invite with your video link.";
+      }
+      $("gu-cal").focus({ preventScroll: true }); $("gu-cal").scrollIntoView({ block: "start" });
+    }).catch(function(){ if (me === run) $("gu-em").innerHTML = "I couldn’t tell if that went through. Check your email before trying again, or write to " + MAIL + "."; })
+      .then(function(){ btn.disabled = false; if (me === run && btn.textContent === "One second...") btn.textContent = label; });
+  });
 })();
 </script>
