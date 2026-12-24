@@ -1,0 +1,1077 @@
+<!-- ALANA PRO — CLIENT PORTAL. Loaded by the snippet in the Squarespace Code Block on /portal.
+     Each client opens alanapro.com/portal#k=<their Portal Key>. The key never leaves their browser:
+     it finds and decrypts that client's file in /portal (synced from Notion). -->
+<div id="app-portal">
+<style>
+  #app-portal{
+    --pink:#fd0182; --blush:#ffe3f0; --night:#141416; --ink:#1a1a1a; --paper:#fff;
+    --mist:#b4b4bc; --muted:#6b6b76; --line:#e6e6ea; --field:#f4f4f7;
+    --display:"pragmatica","Pragmatica","Helvetica Neue",Arial,sans-serif;
+    position:relative; width:100vw; margin-left:calc(50% - 50vw); background:var(--night); color:#fff;
+    font-family:var(--display) !important; -webkit-font-smoothing:antialiased; min-height:70vh;
+  }
+  /* overlays (plans, popups) live outside #app-portal, so they need the same colors */
+  #app-portal-ov{
+    --pink:#fd0182; --blush:#ffe3f0; --night:#141416; --ink:#1a1a1a; --paper:#fff;
+    --mist:#b4b4bc; --muted:#6b6b76; --line:#e6e6ea; --field:#f4f4f7;
+    --display:"pragmatica","Pragmatica","Helvetica Neue",Arial,sans-serif;
+    color:#fff; -webkit-font-smoothing:antialiased;
+  }
+  :is(#app-portal,#app-portal-ov) *{box-sizing:border-box; font-family:var(--display) !important}
+  :is(#app-portal,#app-portal-ov) h1,:is(#app-portal,#app-portal-ov) h2,:is(#app-portal,#app-portal-ov) h3,:is(#app-portal,#app-portal-ov) p{margin:0; text-transform:none !important; letter-spacing:normal}
+  :is(#app-portal,#app-portal-ov) a{text-decoration:none}
+  :is(#app-portal,#app-portal-ov) a:focus-visible,:is(#app-portal,#app-portal-ov) summary:focus-visible{outline:3px solid var(--pink); outline-offset:2px}
+  :is(#app-portal,#app-portal-ov) .wrap{max-width:860px; margin:0 auto; padding:56px 20px 90px}
+  :is(#app-portal,#app-portal-ov) .kick{font-size:12px; font-weight:700; letter-spacing:2px; color:var(--mist)}
+  :is(#app-portal,#app-portal-ov) h1{font-size:clamp(34px,6vw,54px); font-weight:900 !important; line-height:1.02; color:#fff !important; margin-top:12px}
+  :is(#app-portal,#app-portal-ov) .hi{font-size:18px; color:#e3e3e8; margin-top:14px; line-height:1.55}
+  :is(#app-portal,#app-portal-ov) .help{font-size:14px; color:var(--mist); margin-top:8px}
+  :is(#app-portal,#app-portal-ov) .help a{color:#ff7fbf}
+  :is(#app-portal,#app-portal-ov) .sec{margin-top:44px}
+  :is(#app-portal,#app-portal-ov) .label{font-size:12px; font-weight:700; letter-spacing:2px; color:var(--mist); margin-bottom:12px}
+  :is(#app-portal,#app-portal-ov) .card{background:var(--paper); color:var(--ink); border-radius:20px; overflow:hidden}
+  :is(#app-portal,#app-portal-ov) .row{display:flex; justify-content:space-between; align-items:center; gap:14px; padding:17px 22px; border-top:1px solid var(--line); color:var(--ink)}
+  :is(#app-portal,#app-portal-ov) .row:first-child{border-top:none}
+  :is(#app-portal,#app-portal-ov) a.row:hover{background:var(--field)}
+  :is(#app-portal,#app-portal-ov) .row>div:first-child{min-width:0} :is(#app-portal,#app-portal-ov) .row .t{overflow-wrap:anywhere; font-size:16px; font-weight:700; color:var(--ink)}
+  :is(#app-portal,#app-portal-ov) .row .s{font-size:13px; color:var(--muted); margin-top:3px}
+  :is(#app-portal,#app-portal-ov) .go{font-size:14px; font-weight:700; color:#c4006a; white-space:nowrap}
+  :is(#app-portal,#app-portal-ov) .pill{font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px; white-space:nowrap}
+  :is(#app-portal,#app-portal-ov) .p-paid,:is(#app-portal,#app-portal-ov) .p-signed,:is(#app-portal,#app-portal-ov) .p-approved{background:#dcf0e2; color:#1d6b3a}
+  :is(#app-portal,#app-portal-ov) .p-sent{background:#dbe9f8; color:#1d4f86}
+  :is(#app-portal,#app-portal-ov) .p-due{background:#fde2e2; color:#9b1c1c}
+  :is(#app-portal,#app-portal-ov) .p-part{background:#fbf0d6; color:#7a4f00}
+  :is(#app-portal,#app-portal-ov) .p-new{background:var(--ink); color:#fff}
+  :is(#app-portal,#app-portal-ov) .approve{background:var(--blush); color:var(--ink); border-radius:20px; padding:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  :is(#app-portal,#app-portal-ov) .approve h2{font-size:22px; font-weight:900 !important; color:var(--ink) !important}
+  :is(#app-portal,#app-portal-ov) .approve p{font-size:15px; color:#4a4a52; margin-top:6px; line-height:1.5}
+  :is(#app-portal,#app-portal-ov) .btn{display:inline-block; background:var(--pink); color:#fff !important; font-weight:800; font-size:16px; padding:15px 24px; border-radius:12px; min-height:48px}
+  :is(#app-portal,#app-portal-ov) .btn:hover{background:#e00074}
+  :is(#app-portal,#app-portal-ov) .empty{padding:18px 22px; font-size:15px; color:var(--muted)}
+  :is(#app-portal,#app-portal-ov) details{border-top:1px solid var(--line)}
+  :is(#app-portal,#app-portal-ov) details:first-child{border-top:none}
+  :is(#app-portal,#app-portal-ov) summary{cursor:pointer; list-style:none; padding:17px 22px; display:flex; justify-content:space-between; align-items:center; gap:14px; color:var(--ink)}
+  :is(#app-portal,#app-portal-ov) summary::-webkit-details-marker{display:none}
+  :is(#app-portal,#app-portal-ov) summary .t::before{content:"▸ "; color:#c4006a}
+  :is(#app-portal,#app-portal-ov) details[open] summary .t::before{content:"▾ "}
+  :is(#app-portal,#app-portal-ov) .body{padding:0 22px 20px; font-size:15px; line-height:1.6; color:#33333a}
+  :is(#app-portal,#app-portal-ov) .body h3{font-size:13px; font-weight:800 !important; letter-spacing:1px; color:var(--muted) !important; margin:16px 0 4px; text-transform:uppercase !important}
+  :is(#app-portal,#app-portal-ov) .body p{white-space:pre-line}
+  :is(#app-portal,#app-portal-ov) .pay{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+  :is(#app-portal,#app-portal-ov) .pay div{border:1px solid #2c2c32; border-radius:12px; padding:12px 16px; font-size:14px; color:#e3e3e8}
+  :is(#app-portal,#app-portal-ov) .pay b{color:#fff}
+  :is(#app-portal,#app-portal-ov) .note{font-size:13px; color:var(--mist); margin-top:10px; line-height:1.5}
+  :is(#app-portal,#app-portal-ov) .msg{text-align:center; padding:100px 20px; font-size:17px; line-height:1.6; color:#e3e3e8}
+  :is(#app-portal,#app-portal-ov) .msg b{display:block; font-size:24px; color:#fff; margin-bottom:8px}
+  :is(#app-portal,#app-portal-ov) .paybtn{display:inline-block; background:var(--pink); color:#fff !important; font-weight:800; font-size:14px; padding:10px 16px; border-radius:10px; white-space:nowrap}
+  :is(#app-portal,#app-portal-ov) .share{border:1px solid #2c2c32; border-radius:20px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap}
+  :is(#app-portal,#app-portal-ov) .share b{font-size:17px; color:#fff}
+  :is(#app-portal,#app-portal-ov) .share p{font-size:14px; color:var(--mist); margin-top:4px}
+  :is(#app-portal,#app-portal-ov) .ghost{background:#fff; color:var(--ink); border:none; font-weight:800; font-size:15px; padding:13px 20px; border-radius:12px; cursor:pointer; min-height:46px}
+  :is(#app-portal,#app-portal-ov) .ghost:hover{background:var(--blush)}
+  :is(#app-portal,#app-portal-ov) .veil{position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:2147483000}
+  :is(#app-portal,#app-portal-ov) .pop{background:#fff; color:var(--ink); border-radius:20px; padding:26px; max-width:420px; width:100%}
+  :is(#app-portal,#app-portal-ov) .pop h2{font-size:21px; font-weight:900 !important; color:var(--ink) !important}
+  :is(#app-portal,#app-portal-ov) .pop p{font-size:15px; line-height:1.55; color:#33333a; margin-top:10px}
+  :is(#app-portal,#app-portal-ov) .pop .btn{border:none; cursor:pointer; width:100%; margin-top:18px}
+  @media (max-width:560px){
+    :is(#app-portal,#app-portal-ov) .approve .btn{width:100%; text-align:center}
+    :is(#app-portal,#app-portal-ov) .row{padding:15px 16px} :is(#app-portal,#app-portal-ov) summary{padding:15px 16px} :is(#app-portal,#app-portal-ov) .body{padding:0 16px 18px}
+  }
+  #app-portal-ov{font-family:"pragmatica","Pragmatica","Helvetica Neue",Arial,sans-serif !important; color:#fff; -webkit-font-smoothing:antialiased}
+  #app-portal-ov *{box-sizing:border-box; font-family:"pragmatica","Pragmatica","Helvetica Neue",Arial,sans-serif !important}
+  #app-portal-ov h1,#app-portal-ov h2,#app-portal-ov h3,#app-portal-ov p{margin:0; text-transform:none !important; letter-spacing:normal}
+  #app-portal-ov h1{font-size:clamp(30px,6vw,46px); font-weight:900 !important; line-height:1.05; color:#fff !important; margin-top:10px}
+  #app-portal-ov a{text-decoration:none}
+  /* Ad results report (same look as Malia's Ad results report page) */
+  #app-portal-ov .ar-full{position:fixed;inset:0;z-index:2147483000;background:#141416;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top,0px)}
+  #app-portal-ov .ar-in{max-width:900px;margin:0 auto;padding:0 18px 80px}
+  #app-portal-ov .ar-in.ar-wide{max-width:1280px}
+  #app-portal-ov .ar-top{position:sticky;top:0;background:#141416;padding:14px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;z-index:2}
+  #app-portal-ov .ar-top>div{display:flex;flex-wrap:wrap;gap:8px}
+  #app-portal-ov .ar-b{font-size:15px;font-weight:700;color:#fff;background:transparent;border:1px solid #55565e;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer}
+  #app-portal-ov .ar-b.p{background:var(--pink);border-color:var(--pink);color:#000}
+  #app-portal-ov .ar-b:disabled{opacity:.55;cursor:default}
+  #app-portal-ov :is(.ar-b,.ar-form input,.ar-form select,.ar-form textarea):focus-visible{outline:3px solid #ff7fbf;outline-offset:2px}
+  #app-portal-ov .ar-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+  #app-portal-ov .ar-form{background:#1f1f23;border-radius:16px;padding:20px}
+  #app-portal-ov .ar-form fieldset{border:0;margin:0 0 22px;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #app-portal-ov .ar-form legend{font-weight:800;font-size:18px;padding:0;margin-bottom:8px;color:#fff}
+  #app-portal-ov .ar-form label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:14px;color:#c4c5ca}
+  #app-portal-ov .ar-form label.w{grid-column:1/-1}
+  #app-portal-ov .ar-form :is(input,select,textarea){width:100%;margin:0;background:#000;border:1px solid #55565e;border-radius:8px;padding:9px 10px;min-height:44px;font-size:16px;color:#fff;color-scheme:dark}
+  #app-portal-ov .ar-hint{font-size:14px;color:#c4c5ca;line-height:1.5}
+  #app-portal-ov .ar-warn{background:#2d2e32;color:#fff;border-radius:8px;padding:10px 12px;font-size:15px;margin-bottom:12px !important}
+  #app-portal-ov .ar-you{background:#2d2e32;border-radius:12px;padding:20px;margin-top:20px;font-size:16px;line-height:1.5}
+  #app-portal-ov .ar-you h2{font-size:20px;font-weight:800 !important;color:#fff !important;margin-bottom:10px}
+  #app-portal-ov .ar-you ul{margin:0;padding-left:20px} #app-portal-ov .ar-you li{margin-bottom:8px}
+  #app-portal-ov [hidden]{display:none !important}
+  #app-portal-ov .ar{--arw:72%;background:#000;border:1px solid #46474d;color:#fff;font-size:16px;line-height:1.5}
+  #app-portal-ov .ar,#app-portal-ov .ar *{font-family:Archivo,"Helvetica Neue",Arial,sans-serif !important}
+  #app-portal-ov .ar h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:800 !important;color:#fff !important}
+  #app-portal-ov .ar p{font-size:inherit;color:inherit}
+  #app-portal-ov .ar-rh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:22px 24px}
+  #app-portal-ov .ar-rh b{font-size:22px;font-weight:800;display:block;line-height:1.2}
+  #app-portal-ov .ar-rh span{color:#c4c5ca;font-size:15px}
+  #app-portal-ov .ar-hero{background:#fd0182;color:#000;padding:26px 24px 30px}
+  #app-portal-ov .ar-hero.plain{background:#fff}
+  #app-portal-ov .ar .ar-hero h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0 0 10px;max-width:22ch;color:#000 !important}
+  #app-portal-ov .ar-hero p{font-size:17px;max-width:60ch;font-weight:500}
+  #app-portal-ov .ar-eq{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 16px;margin-top:24px}
+  #app-portal-ov .ar-eq div{display:flex;flex-direction:column}
+  #app-portal-ov .ar-eq b{font-size:clamp(28px,4vw,46px);line-height:1.05;font-weight:800}
+  #app-portal-ov .ar-eq small{font-size:14px;font-weight:600}
+  #app-portal-ov .ar-eq i{font-style:normal;font-size:clamp(24px,3vw,38px);line-height:1.2;font-weight:500}
+  #app-portal-ov .ar-sec{padding:24px}
+  #app-portal-ov .ar-bar{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;font-size:15px}
+  #app-portal-ov .ar-bar div{height:40px;display:flex;align-items:center}
+  #app-portal-ov .ar-bar u{display:block;height:100%;text-decoration:none;flex:none}
+  #app-portal-ov .ar-bar b{padding-left:10px;font-size:19px;white-space:nowrap}
+  #app-portal-ov .ar-steps{display:flex;flex-wrap:wrap;gap:18px 34px}
+  #app-portal-ov .ar-steps b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+  #app-portal-ov .ar-steps span{font-size:15px;color:#c4c5ca;display:block}
+  #app-portal-ov .ar-steps em{font-style:normal;font-size:15px;color:#ff7fbf;font-weight:600}
+  #app-portal-ov .ar-m{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.2fr) 120px;gap:4px 20px;padding:14px 0;border-top:1px solid #46474d;align-items:center}
+  #app-portal-ov .ar-m strong{display:block} #app-portal-ov .ar-m span{font-size:15px;color:#c4c5ca}
+  #app-portal-ov .ar-m>b{font-size:26px;font-weight:800;text-align:right;white-space:nowrap}
+  #app-portal-ov .ar-m .c{font-size:14px;color:#ff7fbf}
+  #app-portal-ov .ar .ar-foot{font-size:13px;color:#c4c5ca;padding:0 24px 24px}
+  #app-portal-ov .ar-next{white-space:pre-wrap;max-width:65ch;overflow-wrap:anywhere}
+  #app-portal-ov .ar-cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 34px}
+  #app-portal-ov .ar-cost b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800;margin:4px 0 8px}
+  #app-portal-ov .ar-learn .ar-sec{border-top:1px solid #46474d}
+  #app-portal-ov .ar-learn :is(p,li){max-width:65ch}
+  #app-portal-ov .ar-learn p+p{margin-top:12px}
+  #app-portal-ov .ar-learn :is(ul,ol){margin:0;padding-left:22px} #app-portal-ov .ar-learn li{margin-bottom:10px;padding-left:4px}
+  #app-portal-ov .ar-learn ol strong{display:block}
+  #app-portal-ov .ar-learn .ar-id{display:inline-block;font-size:20px;font-weight:800;color:#ff7fbf;user-select:all}
+  #app-portal-ov .ar-learn .ar-sec a{color:#ff7fbf}
+  #app-portal-ov .ar-learn .ar-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  #app-portal-ov .ar-learn .ar-go a{display:inline-flex;align-items:center;text-decoration:none;color:#fff} #app-portal-ov .ar-learn .ar-go a.p{color:#000}
+  @media (max-width:560px){#app-portal-ov .ar-cost{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:900px){#app-portal-ov .ar-grid{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:620px){
+    #app-portal-ov .ar:not(.shot) .ar-m{grid-template-columns:minmax(0,1fr) auto} #app-portal-ov .ar:not(.shot) .ar-m .x{grid-column:1/-1;grid-row:2}
+    #app-portal-ov .ar:not(.shot){--arw:52%} #app-portal-ov .ar:not(.shot) .ar-bar{grid-template-columns:86px minmax(0,1fr)} #app-portal-ov .ar:not(.shot) :is(.ar-sec,.ar-rh,.ar-hero){padding-inline:18px}
+  }
+</style>
+<div class="wrap" id="app-portal-root" aria-live="polite"><div class="msg">Loading your portal…</div></div>
+<script>
+(function(){
+  var root=document.getElementById("app-portal-root");
+  (function flush(){ var me=document.getElementById("app-portal");
+    var cw=me.closest(".content-wrapper"); if(cw){ cw.style.paddingTop="0"; cw.style.paddingBottom="0"; cw.style.maxWidth="none"; }
+    var sec=me.closest(".page-section"); if(sec){ sec.style.backgroundColor="#141416"; var bg=sec.querySelector(".section-background"); if(bg) bg.style.background="#141416"; } })();
+  var BASES=["RAW/portal/","https://cdn.jsdelivr.net/gh/theevestudio/alanapro-site-data@main/portal/"];
+  var PHONE="305-563-0713", EMAIL="malia@alanapro.com";
+  var CARD_LINK=window.APP_PORTAL_CARD_LINK||"https://www.alanapro.com/pay-link/f0d3c7f8-afc6-4865-abe1-89adc7aaed13"; // Squarespace card payment link. Used when an invoice has no Pay Link of its own.
+  var UNPAID={"Sent":1,"Overdue":1,"50% deposit":1};
+  var CARD_FEE=0.03; // 3% card fee added at checkout
+  function withFee(n){ return Math.round(n*(1+CARD_FEE)*100)/100; }
+  var KEY="", LAST=null, EMAIL_ON_FILE="", ADMIN=null;
+
+  function el(tag,cls,text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
+  function add(p){for(var i=1;i<arguments.length;i++){ if(arguments[i]) p.appendChild(arguments[i]); } return p;}
+  function msg(title,body){root.innerHTML=""; var m=el("div","msg"); add(m,el("b",null,title),document.createTextNode(body)); root.appendChild(m);}
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");}
+  function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));}
+  function unb64(s){var b=atob(s),a=new Uint8Array(b.length); for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a;}
+  function date(d,withYear){ if(!d) return ""; var p=d.slice(0,10).split("-"); var dt=new Date(+p[0],+p[1]-1,+p[2]);
+    return dt.toLocaleDateString("en-US",withYear?{month:"short",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"}); }
+  function month(d){ if(!d) return ""; var p=d.slice(0,10).split("-"); return new Date(+p[0],+p[1]-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"}); }
+  function money(n){ return n==null?"":"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2}); }
+  function pill(status,kind){ var s=(status||"").toLowerCase(), c="p-sent";
+    if(s==="paid"||s==="signed"||s==="approved"||s==="client approve") c="p-paid";
+    else if(s==="overdue"||s==="expired") c="p-due";
+    else if(s.indexOf("deposit")>-1) c="p-part";
+    var label=status==="Sent"?(kind==="contract"?"Awaiting signature":kind==="invoice"?"Awaiting payment":"Sent"):status; return el("span","pill "+c,label); }
+  function section(label){ var s=el("section","sec"); add(s,el("h2","label",label)); root.appendChild(s); return s; }
+  // pop-ups live directly on <body>, so Squarespace's header and page sections can't cover or clip them
+  function overlayRoot(){ var r=document.getElementById("app-portal-ov"); if(!r){ r=document.createElement("div"); r.id="app-portal-ov"; document.body.appendChild(r); } return r; }
+  function planRow(p,newest){
+    var t=p.title||month(p.month)+" plan", sub=month(p.month);
+    if(p.plan){
+      var b=el("button","row"); b.type="button"; b.style.cssText="width:100%;border:none;background:#fff;text-align:left;cursor:pointer;font:inherit";
+      var l=el("div"); add(l,el("div","t",t),el("div","s",sub+" · "+p.plan.total+" posts"));
+      add(b,l,newest?el("span","pill p-new","NEWEST"):el("span","go","Open →"));
+      b.addEventListener("click",function(){ openPlan(p); }); return b;
+    }
+    if(p.edit) return linkRow(p.edit,t,sub+" · open in planner",el("span","go","Planner →"));
+    return row(t,sub+" · being finalized",el("span","pill p-sent","Coming soon"));
+  }
+  function openPlan(p){
+    var P=p.plan, v=el("div"); v.setAttribute("role","dialog"); v.setAttribute("aria-modal","true"); v.setAttribute("aria-label",P.title||"Content plan");
+    v.style.cssText="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:#141416;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top,0px)";
+    var w=el("div"); w.style.cssText="max-width:860px;margin:0 auto;padding:18px 18px 80px";
+    var top=el("div"); top.style.cssText="position:sticky;top:0;background:#141416;padding:10px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:1";
+    var back=null;
+    if(!p.standalone){ back=el("button","ghost","← Back to portal"); back.type="button"; back.style.cssText+=";background:transparent;color:#fff;border:1px solid #2c2c32"; top.appendChild(back); }
+    else top.appendChild(el("div","kick","ALANA PRO · CONTENT PLAN"));
+    var acts=el("div"); acts.style.cssText="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end";
+    if(p.share){ var shb=el("button","btn","SHARE PLAN"); shb.type="button"; shb.style.cssText+=";border:none;cursor:pointer;font-size:14px;padding:11px 16px;min-height:44px";
+      shb.addEventListener("click",function(){ sharePlan(p.share); }); acts.appendChild(shb); }
+    top.appendChild(acts);
+    if(ADMIN && p.edit){ var ed=el("a","btn","Open planner"); ed.href=p.edit; ed.target="_blank"; ed.rel="noopener"; ed.style.cssText="font-size:14px;padding:11px 16px;min-height:44px;background:transparent;color:#fff;border:1px solid #2c2c32"; acts.appendChild(ed); }
+    w.appendChild(top);
+    add(w,el("div","kick",(P.eyebrow||"").toUpperCase()),el("h1",null,(P.title||"").replace(/ Plan$/,"")+" plan"));
+    w.appendChild(el("p","help","Each post has a few versions. Tap A, B or C to see them, then tap Pick this version. Your pick goes straight to Malia's planner. Changed your mind? Tap Change version anytime before film day."));
+    (P.weeks||[]).forEach(function(wk){
+      var sec=el("section","sec"); add(sec,el("h2","label","WEEK "+wk.n+" · "+(wk.name||"").toUpperCase()));
+      if(wk.note) sec.appendChild(el("p","help",wk.note));
+      (wk.slots||[]).forEach(function(sl){ sec.appendChild(slotCard(p,P,sl)); });
+      w.appendChild(sec);
+    });
+    if(P.extras && P.extras.length){
+      var xs=el("section","sec"); add(xs,el("h2","label","EXTRA IDEAS · NOT ON THE CALENDAR"));
+      xs.appendChild(el("p","help","Like one of these? Tap Add to film day and Malia will plan to shoot it for a future Reel."));
+      P.extras.forEach(function(x){ xs.appendChild(extraCard(p,x)); });
+      w.appendChild(xs);
+    }
+    function lab(t){ var e=el("div",null,t); e.style.cssText="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8d8d96;margin-bottom:-6px"; return e; }
+    function txt(t){ var e=el("p",null,t); e.style.cssText="margin:0;font-size:15px;line-height:1.55;white-space:pre-line"; return e; }
+    v.appendChild(w); overlayRoot().appendChild(v);
+    var y=window.scrollY; document.documentElement.style.overflow="hidden";
+    function close(){ if(v.parentNode) v.parentNode.removeChild(v); document.documentElement.style.overflow=""; document.removeEventListener("keydown",esc); window.scrollTo(0,y); }
+    function esc(e){ if(e.key==="Escape") close(); }
+    if(back){ back.addEventListener("click",close); document.addEventListener("keydown",esc); back.focus(); }
+  }
+  // Plan-only link: copies a link that opens just this plan (no invoices, contracts or other months).
+  // Small "Link copied to clipboard" notice at the bottom of the screen.
+  function toast(text){
+    var old=document.getElementById("app-portal-toast"); if(old&&old.parentNode) old.parentNode.removeChild(old);
+    var t=el("div",null,"✓ "+text); t.id="app-portal-toast"; t.setAttribute("role","status"); t.setAttribute("aria-live","polite");
+    t.style.cssText="position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:2147483646;background:#1f1f23;color:#fff;border:1px solid #fd0182;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap;pointer-events:none";
+    overlayRoot().appendChild(t);
+    requestAnimationFrame(function(){ t.style.opacity="1"; t.style.transform="translate(-50%,0)"; });
+    setTimeout(function(){ t.style.opacity="0"; t.style.transform="translate(-50%,12px)"; setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },250); },2200);
+  }
+  function sharePlan(link){
+    function done(ok){
+      if(ok){ toast("Link copied to clipboard"); return; }
+      var v=el("div","veil"); var pp=el("div","pop"); pp.setAttribute("role","dialog"); pp.setAttribute("aria-modal","true"); pp.setAttribute("aria-labelledby","app-portal-sp-t");
+      var h=el("h2",null,ok?"Plan link copied":"Copy this plan link"); h.id="app-portal-sp-t"; pp.appendChild(h);
+      if(!ok){ var lt=el("p",null,link); lt.style.cssText="word-break:break-all;background:#f4f4f7;padding:10px 12px;border-radius:10px;font-size:13px;user-select:all"; pp.appendChild(lt); }
+      pp.appendChild(el("p",null,"Share it with anyone on your team. It opens just this month's plan, where they can see every version, pick favorites and add extra ideas to film day. It doesn't show invoices, contracts or anything else in your portal."));
+      var okb=el("button","btn","Got it"); okb.type="button"; pp.appendChild(okb);
+      function close(){ if(v.parentNode) v.parentNode.removeChild(v); document.removeEventListener("keydown",esc); }
+      function esc(e){ if(e.key==="Escape") close(); }
+      okb.addEventListener("click",close); v.addEventListener("click",function(e){ if(e.target===v) close(); }); document.addEventListener("keydown",esc);
+      v.style.zIndex="2147483600"; v.appendChild(pp); overlayRoot().appendChild(v); okb.focus();
+    }
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(link).then(function(){done(true);},function(){done(fallback(link));}); }
+    else done(fallback(link));
+  }
+  var PEND="alanapro-plan-picks";
+  function pend(){ try{ return JSON.parse(localStorage.getItem(PEND)||"{}"); }catch(e){ return {}; } }
+  function setPend(k,v){ try{ var m=pend(); m[k]={v:v,t:Date.now()}; localStorage.setItem(PEND,JSON.stringify(m)); }catch(e){} }
+  function currentPick(p,sl){ var qd=queued(p.aid+":"+sl.id); if(qd) return qd.v; var m=pend()[p.aid+":"+sl.id]; if(m && Date.now()-m.t<2*36e5) return m.v; return sl.pick; }
+  function slotCard(p,P,sl){
+    var c=el("div"); c.style.cssText="background:#1f1f23;border:1px solid #2c2c32;border-radius:18px;padding:18px;margin-top:12px;display:flex;flex-direction:column;gap:10px;color:#e3e3e8";
+    var view=currentPick(p,sl)||sl.versions[0].k;
+    function draw(){
+      c.innerHTML="";
+      var picked=currentPick(p,sl), v=sl.versions.filter(function(x){return x.k===view;})[0]||sl.versions[0];
+      var hd=el("div"); hd.style.cssText="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center";
+      var dt=el("b",null,sl.date); dt.style.cssText="color:#fff;font-size:15px";
+      var lb=el("span",null,v.label); lb.style.cssText="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b4b4bc;border:1px solid #2c2c32;border-radius:6px;padding:3px 8px";
+      var rt=el("div"); rt.style.cssText="display:flex;gap:8px;align-items:center;flex-wrap:wrap";
+      rt.appendChild(lb);
+      var inUseV=sl.versions.filter(function(x){return x.k===(picked||sl.versions[0].k);})[0]||sl.versions[0];
+      if(ADMIN && p.aid && inUseV.shots>0){
+        var inUse=inUseV.k, fm=currentFilmed(p,sl,inUse);
+        var fl=el("label"); fl.style.cssText="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#fff;border:1px solid "+(fm?"#fd0182":"#2c2c32")+";background:"+(fm?"#3a0a24":"transparent")+";border-radius:999px;padding:5px 12px;min-height:32px;cursor:pointer";
+        var fc=el("input"); fc.type="checkbox"; fc.checked=fm; fc.style.cssText="width:18px;height:18px;margin:0;accent-color:#fd0182"; fc.setAttribute("aria-label","Filmed: "+sl.date);
+        fc.addEventListener("change",function(){ sendFilmed(p,sl,inUse,fc.checked,function(){ draw(); toast(fc.checked?"Marked filmed":"Unmarked"); }); });
+        add(fl,fc,document.createTextNode("Filmed")); rt.appendChild(fl);
+      }
+      if(p.aid){ var nb=el("button",null,editingNote?"Close notes":"✎ Notes"); nb.type="button"; nb.setAttribute("aria-expanded",editingNote?"true":"false");
+        nb.setAttribute("aria-label",(editingNote?"Close":"Edit")+" notes for "+sl.date);
+        nb.style.cssText="font-size:12px;font-weight:700;color:#fff;background:transparent;border:1px solid #2c2c32;border-radius:8px;padding:6px 10px;min-height:32px;cursor:pointer";
+        nb.addEventListener("click",function(){ editingNote=!editingNote; draw(); if(editingNote){ var ta=c.querySelector("textarea"); if(ta) ta.focus(); } }); rt.appendChild(nb); }
+      add(hd,dt,rt); c.appendChild(hd);
+      var note=currentNote(p,sl);
+      if(editingNote){
+        var box=el("div"); box.style.cssText="display:flex;flex-direction:column;gap:8px;background:#141416;border:1px solid #2c2c32;border-radius:12px;padding:12px";
+        var nl=el("label",null,"Notes for Malia"); nl.setAttribute("for","note-"+sl.id); nl.style.cssText="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b4b4bc";
+        var ta=el("textarea"); ta.id="note-"+sl.id; ta.value=note; ta.maxLength=1000; ta.rows=3; ta.placeholder="Who's on camera, changes, anything Malia should know…";
+        ta.style.cssText="width:100%;font-size:16px;line-height:1.45;padding:10px 12px;border-radius:10px;border:1px solid #2c2c32;background:#fff;color:#1a1a1a;resize:vertical";
+        var row2=el("div"); row2.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
+        var sv=el("button","btn","Save notes"); sv.type="button"; sv.style.cssText+=";border:none;cursor:pointer;font-size:15px;padding:10px 16px";
+        sv.addEventListener("click",function(){ var t=ta.value.trim(); sendNote(p,sl,t,sv,function(){ editingNote=false; draw(); toast("Notes saved"); }); });
+        var cx=el("button","ghost","Cancel"); cx.type="button"; cx.style.cssText+=";cursor:pointer;font-size:15px;padding:10px 16px;background:transparent;color:#fff;border:1px solid #2c2c32";
+        cx.addEventListener("click",function(){ editingNote=false; draw(); });
+        add(row2,sv,cx); add(box,nl,ta,row2); c.appendChild(box);
+      } else if(note){
+        var nv=el("div"); nv.style.cssText="background:#141416;border:1px solid #2c2c32;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;color:#e3e3e8;white-space:pre-line";
+        add(nv,el("b",null,"Your notes: "),document.createTextNode(note)); c.appendChild(nv);
+      }
+      var th=el("div",null,sl.theme); th.style.cssText="font-size:18px;font-weight:800;color:#fff"; c.appendChild(th);
+      if(sl.versions.length>1){
+        var bar=el("div"); bar.setAttribute("role","group"); bar.setAttribute("aria-label","Versions"); bar.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
+        sl.versions.forEach(function(x){
+          var on=x.k===view, isPick=x.k===picked;
+          var pb=el("button",null,x.k+(isPick?" ✓":"")); pb.type="button"; pb.setAttribute("aria-pressed",on?"true":"false");
+          pb.setAttribute("aria-label","Version "+x.k+": "+x.name+(isPick?" (picked)":""));
+          pb.style.cssText="min-width:48px;min-height:44px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;border:1px solid "+(on?"#fd0182":"#2c2c32")+";background:"+(on?"#3a0a24":"transparent")+";color:#fff";
+          pb.addEventListener("click",function(){ view=x.k; draw(); }); bar.appendChild(pb);
+        });
+        c.appendChild(bar);
+      }
+      var nm=el("div",null,"Version "+v.k+": "+v.name); nm.style.cssText="font-weight:700;color:#fff"; c.appendChild(nm);
+      if(v.isStatic){ add(c,lab("Photo"),txt(v.photo)); }
+      else {
+        var tc=el("div"); tc.style.cssText="background:linear-gradient(180deg,#3a3a40,#2b2b30);border-radius:12px;padding:16px 12px;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)";
+        var k=el("div",null,v.kicker); k.style.cssText="font-size:11px;letter-spacing:3px;font-weight:600";
+        var t2=el("div",null,v.title); t2.style.cssText=titleCss(P.titleStyle);
+        add(tc,k,t2); c.appendChild(tc);
+        add(c,lab("Hook"),txt(v.hook),lab(v.talk?"Script":"What happens"),txt(v.say));
+        if(v.end) add(c,lab("End card"),txt(v.end+" · "+(P.endName||"")));
+      }
+      var st=el("div"); st.style.cssText="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px";
+      var canPick=sl.versions.length>1 && p.aid;
+      if(view===picked){
+        var ok=el("span","pill p-paid","✓ Version "+picked+" picked"); st.appendChild(ok);
+        if(canPick){
+          // Change version: jump to the next version so they can compare and pick another.
+          var ch=el("button","ghost","Change version"); ch.type="button";
+          ch.style.cssText+=";cursor:pointer;font-size:15px;padding:12px 18px;background:transparent;color:#fff;border:1px solid #2c2c32";
+          ch.addEventListener("click",function(){ var ks=sl.versions.map(function(x){return x.k;}); view=ks[(ks.indexOf(picked)+1)%ks.length]; changing=true; draw(); var b=c.querySelector('[role="group"]'); if(b) b.scrollIntoView({block:"center",behavior:"smooth"}); });
+          st.appendChild(ch);
+        }
+      }
+      else if(canPick){
+        var go=el("button","btn",picked?"Switch to version "+view:"Pick version "+view); go.type="button"; go.style.cssText+=";border:none;cursor:pointer;font-size:15px;padding:12px 18px";
+        go.addEventListener("click",function(){ changing=false; sendPick(p,sl,view,go,draw); }); st.appendChild(go);
+        if(picked){
+          var keep=el("button","ghost","Keep version "+picked); keep.type="button";
+          keep.style.cssText+=";cursor:pointer;font-size:15px;padding:12px 18px;background:transparent;color:#fff;border:1px solid #2c2c32";
+          keep.addEventListener("click",function(){ changing=false; view=picked; draw(); }); st.appendChild(keep);
+        }
+        else st.appendChild(el("span","help","Not picked yet"));
+      }
+      c.appendChild(st);
+      if(changing && picked && canPick && view!==picked){
+        var hint=el("p","help","You picked version "+picked+". Tap A, B or C above to compare, then tap Switch to change your pick.");
+        hint.style.marginTop="0"; c.appendChild(hint);
+      }
+    }
+    var changing=false, editingNote=false;
+    function lab(t){ var e=el("div",null,t); e.style.cssText="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8d8d96;margin-bottom:-6px"; return e; }
+    function txt(t){ var e=el("p",null,t); e.style.cssText="margin:0;font-size:15px;line-height:1.55;white-space:pre-line"; return e; }
+    draw(); return c;
+  }
+  // Outbox: if the form service is down, picks are saved on this device and retried automatically.
+  var QKEY="alanapro-portal-outbox", FORM_URL="https://formsubmit.co/ajax/"+["malia","alanapro.com"].join("@");
+  function outbox(){ try{ return JSON.parse(localStorage.getItem(QKEY)||"[]").filter(function(q){ return Date.now()-q.t<7*864e5; }); }catch(e){ return []; } }
+  function setOutbox(a){ try{ localStorage.setItem(QKEY,JSON.stringify(a)); }catch(e){} }
+  function queued(key){ var q=outbox().filter(function(x){ return x.key===key; })[0]; return q?{v:q.v}:null; }
+  function postEntries(entries){
+    var fd=new FormData(); entries.forEach(function(e){ fd.set(e[0],e[1]); });
+    return fetch(FORM_URL,{method:"POST",headers:{"Accept":"application/json"},body:fd})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||String(j.success)!=="true") throw 0; }); });
+  }
+  function enqueue(key,v,entries){ var a=outbox().filter(function(q){ return q.key!==key; }); a.push({key:key,v:v,entries:entries,t:Date.now()}); setOutbox(a); }
+  var flushing=false;
+  function flushOutbox(){
+    if(flushing) return; var a=outbox(); if(!a.length) return; flushing=true; var q=a[0];
+    postEntries(q.entries).then(function(){ setPend(q.key,q.v); setOutbox(outbox().filter(function(x){ return !(x.key===q.key&&x.t===q.t); })); flushing=false; flushOutbox(); })
+      .catch(function(){ flushing=false; });
+  }
+  setInterval(flushOutbox,60000); setTimeout(flushOutbox,3000);
+  function send(key,v,entries,btn,redraw){
+    if(/squarespace\.com$/i.test(location.hostname)||window.top!==window){ btn.textContent="Preview only: sends from alanapro.com"; return; }
+    btn.disabled=true; btn.textContent="Saving…";
+    postEntries(entries).then(function(){ setPend(key,v); redraw(); })
+      .catch(function(){ enqueue(key,v,entries); setPend(key,v); redraw(); toast("Saved. It'll reach Malia automatically"); });
+  }
+  function currentFilmed(p,sl,k){ var key=p.aid+":f"+sl.id+":"+k, qd=queued(key); if(qd) return !!qd.v; var m=pend()[key]; if(m && Date.now()-m.t<2*36e5) return !!m.v; return !!sl.filmed && (sl.pick||sl.versions[0].k)===k; }
+  function sendFilmed(p,sl,k,on,done){
+    var v=sl.versions.filter(function(x){return x.k===k;})[0]||{}, keys=[];
+    for(var i=0;i<(v.shots||0);i++) keys.push(sl.id+"-"+k+"-"+i);
+    var key=p.aid+":f"+sl.id+":"+k;
+    if(/squarespace\.com$/i.test(location.hostname)||window.top!==window){ toast("Preview only: sends from alanapro.com"); return; }
+    setPend(key,on); done();
+    sha("alanapro-portal-file:"+KEY).then(function(h){
+      var who=LAST&&(LAST.business||LAST.name)||"";
+      var entries=[["_subject","Plan filmed: "+who+" "+sl.date],["_captcha","false"],["_template","table"],["_cc",["alana.productions.co","gmail.com"].join("@")],
+        ["Business",who],["Portal_ID",hex(h).slice(0,32)],["Plan",p.aid],["Slot",sl.id],["Date",sl.date],["Version",k],["Filmed",on?"yes":"no"],["Shot_Keys",keys.join(",")]];
+      postEntries(entries).catch(function(){ enqueue(key,on,entries); });
+    });
+  }
+  function currentNote(p,sl){ var key=p.aid+":n"+sl.id, qd=queued(key); if(qd) return qd.v||""; var m=pend()[key]; if(m && Date.now()-m.t<2*36e5) return m.v||""; return sl.note||""; }
+  function sendNote(p,sl,text,btn,done){
+    sha("alanapro-portal-file:"+KEY).then(function(h){
+      var who=LAST&&(LAST.business||LAST.name)||"";
+      send(p.aid+":n"+sl.id,text,[["_subject","Plan note: "+who+" "+sl.date],["_captcha","false"],["_template","table"],["_cc",["alana.productions.co","gmail.com"].join("@")],
+        ["Business",who],["Portal_ID",hex(h).slice(0,32)],["Plan",p.aid],["Slot",sl.id],["Date",sl.date],["Note",text||"(cleared)"]],btn,done);
+    });
+  }
+  function sendPick(p,sl,k,btn,redraw){
+    sha("alanapro-portal-file:"+KEY).then(function(h){
+      var v=sl.versions.filter(function(x){return x.k===k;})[0], who=LAST&&(LAST.business||LAST.name)||"";
+      send(p.aid+":"+sl.id,k,[["_subject","Plan pick: "+who+" "+sl.date],["_captcha","false"],["_template","table"],["_cc",["alana.productions.co","gmail.com"].join("@")],
+        ["Business",who],["Portal_ID",hex(h).slice(0,32)],["Plan",p.aid],["Slot",sl.id],["Date",sl.date],["Version",k],["Version_Name",v?v.name:""]],btn,redraw);
+    });
+  }
+  // Main-title look per client (exported from their planner's CSS). Pragmatica is the site font, so use it when the plan asks for it.
+  function titleCss(ts){
+    ts=ts||{}; var fam=ts["font-family"]||"Georgia,'Times New Roman',serif";
+    if(/pragmatica/i.test(fam)) fam="pragmatica,"+fam;
+    var css="font-family:"+fam+" !important;font-size:"+(ts["font-size"]||"22px")+";font-weight:"+(ts["font-weight"]||"700")+";letter-spacing:"+(ts["letter-spacing"]||"1px")+";line-height:"+(ts["line-height"]||"1.1")+";margin-top:"+(ts["text-shadow"]?"1px":"4px");
+    if(ts.color) css+=";color:"+ts.color; if(ts["text-shadow"]) css+=";text-shadow:"+ts["text-shadow"];
+    return css;
+  }
+  function currentExtra(p,x){ var qd=queued(p.aid+":x"+x.i); if(qd) return !!qd.v; var m=pend()[p.aid+":x"+x.i]; if(m && Date.now()-m.t<2*36e5) return !!m.v; return !!x.added; }
+  function extraCard(p,x){
+    var c=el("div"); c.style.cssText="background:#1f1f23;border:1px solid #2c2c32;border-radius:18px;padding:18px;margin-top:12px;display:flex;flex-direction:column;gap:10px;color:#e3e3e8";
+    function draw(){
+      c.innerHTML=""; var on=currentExtra(p,x);
+      var th=el("div",null,x.title); th.style.cssText="font-size:18px;font-weight:800;color:#fff"; c.appendChild(th);
+      if(x.desc){ var d=el("p",null,x.desc); d.style.cssText="margin:0;font-size:15px;line-height:1.55"; c.appendChild(d); }
+      var st=el("div"); st.style.cssText="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px";
+      if(x.link){ var a=el("a","ghost","See example ↗"); a.href=x.link; a.target="_blank"; a.rel="noopener"; a.style.cssText+=";background:transparent;color:#fff;border:1px solid #2c2c32"; st.appendChild(a); }
+      if(p.aid){
+        var go=el("button",on?"ghost":"btn",on?"✓ Added to film day · tap to remove":"Add to film day"); go.type="button";
+        go.setAttribute("aria-pressed",on?"true":"false");
+        go.style.cssText+=";cursor:pointer;font-size:15px;padding:12px 18px"+(on?";background:#3a0a24;color:#fff;border:1px solid #fd0182":";border:none");
+        go.addEventListener("click",function(){ sendExtra(p,x,!on,go,draw); }); st.appendChild(go);
+      }
+      c.appendChild(st);
+    }
+    draw(); return c;
+  }
+  function sendExtra(p,x,addIt,btn,redraw){
+    sha("alanapro-portal-file:"+KEY).then(function(h){
+      var who=LAST&&(LAST.business||LAST.name)||"";
+      send(p.aid+":x"+x.i,addIt,[["_subject","Plan extra: "+who+" "+(addIt?"added":"removed")+" "+x.title],["_captcha","false"],["_template","table"],["_cc",["alana.productions.co","gmail.com"].join("@")],
+        ["Business",who],["Portal_ID",hex(h).slice(0,32)],["Plan",p.aid],["Idea",String(x.i)],["Idea_Title",x.title||""],["Action",addIt?"add":"remove"]],btn,redraw);
+    });
+  }
+  function linkRow(href,title,sub,right){ var a=el("a","row"); a.href=href; a.target="_blank"; a.rel="noopener";
+    var l=el("div"); add(l,el("div","t",title),sub?el("div","s",sub):null); add(a,l,right); return a; }
+  function row(title,sub,right){ var r=el("div","row"); var l=el("div"); add(l,el("div","t",title),sub?el("div","s",sub):null); add(r,l,right); return r; }
+
+  function copyLink(){
+    var link="https://alanapro.com/portal#"+KEY;
+    function done(ok){ if(ok) toast("Link copied to clipboard"); else popup("Copy your link",link); }
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(link).then(function(){done(true);},function(){done(fallback(link));}); }
+    else done(fallback(link));
+  }
+  function fallback(t){ try{ var ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); var ok=document.execCommand("copy"); document.body.removeChild(ta); return ok; }catch(e){ return false; } }
+  function pendKey(i){ return "alanapro-pay-"+(i.num||"")+"-"+(i.status||""); }
+  function pending(i){ try{ var t=+localStorage.getItem(pendKey(i)); return t && Date.now()-t < 3*864e5; }catch(e){ return false; } }
+  function markPending(i){ try{ localStorage.setItem(pendKey(i),String(Date.now())); }catch(e){} }
+
+  function paySheet(i,link){
+    var total=Number(i.amount)||0, half=Math.round(total*50)/100, partDone=i.status==="50% deposit";
+    var opts=partDone?[["Remaining 50%",half,"Remaining 50%"]]:[["Full payment",total,"Full"],["50% now, 50% later",half,"50% deposit"]];
+    var v=el("div","veil"); var p=el("div","pop"); p.setAttribute("role","dialog"); p.setAttribute("aria-modal","true"); p.setAttribute("aria-labelledby","app-portal-pay-t");
+    var h=el("h2",null,"Pay invoice #"+(i.num||"")); h.id="app-portal-pay-t"; p.appendChild(h);
+    var fs=el("fieldset"); fs.style.cssText="border:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px";
+    var lg=el("legend",null,"How much are you paying?"); lg.style.cssText="font-size:14px;font-weight:700;color:#33333a;margin-bottom:6px"; fs.appendChild(lg);
+    var pick=0, steps=el("div");
+    function drawSteps(){ steps.innerHTML=""; var o=opts[pick];
+      steps.style.cssText="background:#f4f4f7;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.7;color:#1a1a1a";
+      add(steps,el("div",null,"At checkout:"));
+      var fee=Math.round((withFee(o[1])-o[1])*100)/100;
+      var r0=el("div"); r0.textContent=money(o[1])+" + "+money(fee)+" card fee (3%)";
+      var r1=el("div"); add(r1,el("b",null,"Enter amount  "),document.createTextNode(money(withFee(o[1]))));
+      steps.appendChild(r0);
+      var r2=null; if(EMAIL_ON_FILE){ r2=el("div"); add(r2,el("b",null,"Use email  "),document.createTextNode(EMAIL_ON_FILE)); }
+      var r3=el("div"); r3.style.cssText="font-size:13px;color:#6b6b76;margin-top:4px"; r3.textContent="Using this exact amount and email lets your invoice update to "+(o[2]==="Full"||o[2]==="Remaining 50%"?"Paid":"50% paid")+" on its own.";
+      add(steps,r1,r2,r3);
+    }
+    opts.forEach(function(o,n){
+      var lab=el("label"); lab.style.cssText="display:flex;align-items:center;gap:10px;border:1px solid #d9d9df;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;color:#1a1a1a";
+      var r=el("input"); r.type="radio"; r.name="app-portal-amt"; r.checked=n===0; r.style.cssText="width:20px;height:20px;accent-color:#fd0182";
+      r.addEventListener("change",function(){ pick=n; drawSteps(); });
+      var tx=el("span"); add(tx,el("b",null,o[0]),document.createTextNode(" · "+money(o[1])+" + 3% card fee"));
+      add(lab,r,tx); fs.appendChild(lab);
+    });
+    p.appendChild(fs); drawSteps(); p.appendChild(steps);
+    var go=el("a","btn","Continue to secure checkout →"); go.href=link; go.target="_blank"; go.rel="noopener"; go.style.cssText="display:block;text-align:center;margin-top:18px";
+    go.addEventListener("click",function(){ markPending(i); setTimeout(function(){ close(); if(LAST) render(LAST), signOut(); },300); });
+    p.appendChild(go);
+    p.appendChild(el("p",null,"Card payments include a 3% card fee. Zelle, check and direct deposit have no fee. Already paid another way? You don't need to do anything here."));
+    var cx=el("button",null,"Cancel"); cx.type="button"; cx.style.cssText="display:block;margin:12px auto 0;background:none;border:none;color:#6b6b76;font-size:15px;cursor:pointer;padding:8px"; p.appendChild(cx);
+    function close(){ if(v.parentNode) v.parentNode.removeChild(v); document.removeEventListener("keydown",esc); }
+    function esc(e){ if(e.key==="Escape") close(); }
+    cx.addEventListener("click",close); v.addEventListener("click",function(e){ if(e.target===v) close(); }); document.addEventListener("keydown",esc);
+    v.appendChild(p); overlayRoot().appendChild(v); p.querySelector("input").focus();
+  }
+
+  function resetSheet(d){
+    var v=el("div","veil"); var p=el("div","pop"); p.setAttribute("role","dialog"); p.setAttribute("aria-modal","true"); p.setAttribute("aria-labelledby","app-portal-rs-t");
+    var h=el("h2",null,"Reset your portal link?"); h.id="app-portal-rs-t"; p.appendChild(h);
+    p.appendChild(el("p",null,"Your current link will stop working on every device, including anyone you shared it with."));
+    p.appendChild(el("p",null,"A new link will be emailed to you"+(d.email?" at "+d.email:"")+" and to Malia within the hour."));
+    var go=el("button","btn","Yes, reset my link"); go.type="button"; p.appendChild(go);
+    var cx=el("button",null,"Cancel"); cx.type="button"; cx.style.cssText="display:block;margin:12px auto 0;background:none;border:none;color:#6b6b76;font-size:15px;cursor:pointer;padding:8px"; p.appendChild(cx);
+    function close(){ if(v.parentNode) v.parentNode.removeChild(v); document.removeEventListener("keydown",esc); }
+    function esc(e){ if(e.key==="Escape") close(); }
+    cx.addEventListener("click",close); v.addEventListener("click",function(e){ if(e.target===v) close(); }); document.addEventListener("keydown",esc);
+    go.addEventListener("click",function(){
+      if(/squarespace\.com$/i.test(location.hostname)||window.top!==window){ go.textContent="Preview only: resets send from alanapro.com"; return; }
+      go.disabled=true; go.textContent="Sending…";
+      sha("alanapro-portal-file:"+KEY).then(function(h){
+        var fd=new FormData();
+        fd.set("_subject","Portal reset request");
+        fd.set("_captcha","false"); fd.set("_template","table");
+        fd.set("_cc",["alana.productions.co","gmail.com"].join("@"));
+        fd.set("Business",d.business||d.name||"");
+        fd.set("Portal_ID",hex(h).slice(0,32));
+        return fetch("https://formsubmit.co/ajax/"+["malia","alanapro.com"].join("@"),{method:"POST",headers:{"Accept":"application/json"},body:fd});
+      }).then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||String(j.success)!=="true") throw 0; }); })
+      .then(function(){ close(); forget(); ask("Reset requested. Your old link is turned off within the hour, and your new link will be emailed to you."); })
+      .catch(function(){ go.disabled=false; go.textContent="Didn't send. Try again"; });
+    });
+    v.appendChild(p); overlayRoot().appendChild(v); go.focus();
+  }
+
+  var RELLA_OFF=false;
+  function popup(title,showLink){
+    var v=el("div","veil"); var p=el("div","pop"); p.setAttribute("role","dialog"); p.setAttribute("aria-modal","true"); p.setAttribute("aria-labelledby","app-portal-pop-t");
+    var h=el("h2",null,title); h.id="app-portal-pop-t"; p.appendChild(h);
+    if(showLink){ var lt=el("p",null,showLink); lt.style.cssText="word-break:break-all;background:#f4f4f7;padding:10px 12px;border-radius:10px;font-size:13px;user-select:all"; p.appendChild(lt); }
+    p.appendChild(el("p",null,"Only share this link with people you trust. Anyone who has it can see your invoices, payment details, contracts and content plans"+(RELLA_OFF?".":", and can approve posts in Rella.")));
+    p.appendChild(el("p",null,"If it ends up with the wrong person, text Malia at "+PHONE+" and she'll turn off the old link and send you a new one."));
+    var ok=el("button","btn","Got it"); ok.type="button"; p.appendChild(ok);
+    function close(){ if(v.parentNode) v.parentNode.removeChild(v); document.removeEventListener("keydown",esc); }
+    function esc(e){ if(e.key==="Escape") close(); }
+    ok.addEventListener("click",close); v.addEventListener("click",function(e){ if(e.target===v) close(); }); document.addEventListener("keydown",esc);
+    v.appendChild(p); overlayRoot().appendChild(v); ok.focus();
+  }
+
+  // ---------- Ad results reports ----------
+  // Malia creates them from her own link. Each one is encrypted with her key before it is sent, and the hourly sync
+  // only accepts reports made with that key (scripts/portal_sync.py --apply-report). Clients get their own, read-only.
+  // The math, wording and look come from her Ad results report page. Keep them the same.
+  var AR=(function(){
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+    const F=['camp','from','to','goal','spend','imp','reach','clicks','res','rev','p3','thru','cust','aov','margin','bench','fee','next','cmp'];
+    const NUM=['spend','imp','reach','clicks','res','rev','p3','thru','cust','aov','margin','bench','fee'];
+    const BM={leads:{v:27.39,t:'typical US Facebook lead ad'},traffic:{v:.60,t:'typical US Facebook traffic ad'}},CTRB={leads:2.70,traffic:1.93};
+    const n=(o,k)=>{const v=String(o[k]??'').replace(/[$,%\s]/g,'');if(v==='')return null;const x=Number(v);return isFinite(x)&&x>=0?x:null};
+    const div=(a,b)=>a==null||!b?null:a/b;
+const usd=v=>(v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',Math.abs(v)<100&&v%1||Math.abs(v)<1&&v?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:Math.abs(v)<1000&&v%1?2:0,minimumFractionDigits:Math.abs(v)<1000&&v%1?2:0});
+const int=v=>v.toLocaleString('en-US',{maximumFractionDigits:0}),pc=v=>(v*100).toFixed(v<.1?2:1)+'%',x2=v=>v.toFixed(2);
+function calc(o){
+ const g=o.goal,d={g};for(const k of NUM)d[k]=n(o,k);
+ if(g==='sales')d.money=d.rev;else if(g==='leads')d.money=d.cust!=null&&d.aov!=null?d.cust*d.aov:null;else d.money=null;
+ if(!['leads','sales'].includes(g))d.res=null;
+ if(g!=='leads')d.cust=null;
+ d.m=d.margin!=null&&d.margin>0&&d.margin<=100?d.margin/100:null;
+ d.cpm=d.imp?d.spend==null?null:d.spend/d.imp*1000:null;d.freq=div(d.imp,d.reach);d.ctr=div(d.clicks,d.imp);d.cpc=div(d.spend,d.clicks);
+ d.cpr=div(d.spend,d.res);d.cvr=div(d.res,d.clicks);d.close=div(d.cust,d.res);d.cac=div(d.spend,d.cust);
+ d.roas=div(d.money,d.spend);d.be=d.m?1/d.m:null;d.kept=d.money!=null&&d.m?d.money*d.m:null;d.profit=d.kept!=null&&d.spend!=null?d.kept-d.spend:null;
+ d.hook=div(d.p3,d.imp);d.hold=div(d.thru,d.p3);d.cpt=div(d.spend,d.thru);
+ d.sale=g==='sales'?div(d.rev,d.res):d.aov;
+ d.maxc=d.sale!=null&&d.m?d.sale*d.m:null;d.maxl=d.maxc!=null&&d.close!=null?d.maxc*d.close:null;
+ const b=BM[g];d.b=d.bench??(b?b.v:null);d.bt=d.bench!=null?'comparison figure':b?b.t:'';d.wsb=d.bench==null&&!!b;
+ return d}
+const word=g=>g==='sales'?'sale':'lead';
+function verdict(d){
+ if(d.spend==null||!d.spend)return{t:0,h:'Add the amount spent to start',p:'Every result is measured against what the ads cost.'};
+ if(d.roas!=null){
+  const eq=[[usd(d.money),d.g==='sales'?'sales from the ads':'sales from ad leads'],'÷',[usd(d.spend),'spent on ads'],'=',[x2(d.roas),'ROAS']];
+  const per='Every $1 spent brought back '+usd(Math.round(d.roas*100)/100)+' in sales.';
+  const cnt=d.g==='sales'?d.res:d.cust,few=cnt!=null&&cnt<5?' That is only '+int(cnt)+' '+(cnt===1?'sale':'sales')+', so treat it as an early read.':'';
+  if(!d.money)return{t:0,h:'No sales from these ads yet',p:usd(d.spend)+' was spent and no sales have been counted so far.',eq};
+  if(d.profit==null)return{t:d.roas>=1?1:0,h:d.roas>=1?'The ads brought in more than they cost':'The ads have not paid for themselves yet',p:per+(d.roas>=1?' That is before the cost of what was sold.':'')+few,eq};
+  if(Math.abs(d.profit)<.005)return{t:0,h:'The ads broke even',p:per+' After product costs, that covers the ad spend exactly.'+few,eq};
+  return d.profit>0?{t:1,h:'The ads made '+usd(Math.round(d.profit))+' in profit',p:per+' After product costs and ad spend, '+usd(Math.round(d.profit))+' was left.'+few,eq}
+  :{t:0,h:'The ads have not paid for themselves yet',p:per+' At a '+d.margin+'% margin they need to bring back '+usd(Math.round(d.be*100)/100)+' to break even.'+few,eq}}
+ if(d.g==='sales'||d.g==='leads'){
+  if(d.res===0)return{t:0,h:'No '+word(d.g)+'s from these ads yet',p:usd(d.spend)+' was spent and none have been counted so far.'};
+  if(d.cpr==null)return{t:0,h:'Add the number of '+word(d.g)+'s',p:'That is what shows whether the ad is doing its job.'};
+  const eq=[[usd(d.spend),'spent on ads'],'÷',[int(d.res),word(d.g)+'s'],'=',[usd(d.cpr),'per '+word(d.g)]];
+  let p=int(d.res)+' '+word(d.g)+(d.res===1?'':'s')+' came in at '+usd(d.cpr)+' each.',t=0;
+  if(d.b!=null){t=d.cpr<=d.b?1:0;p+=' The '+d.bt+' is '+usd(d.b)+'.'}
+  if(d.res<10){p+=' With under 10 so far, this can still change a lot.';t=0}
+  return{t,h:d.b!=null&&d.res>=10?(d.cpr<=d.b?'Leads cost less than usual':'Leads cost more than usual'):int(d.res)+' '+word(d.g)+(d.res===1?'':'s')+' so far',p,eq}}
+ if(d.g==='traffic'&&d.cpc!=null){const ok=d.cpc<=d.b;return{t:ok?1:0,h:ok?'Clicks cost less than usual':'Clicks cost more than usual',p:int(d.clicks)+' link clicks at '+usd(d.cpc)+' each. The '+d.bt+' is '+usd(d.b)+'.',eq:[[usd(d.spend),'spent on ads'],'÷',[int(d.clicks),'link clicks'],'=',[usd(d.cpc),'per click']]}}
+ if(d.g==='video'&&d.cpt!=null)return{t:1,h:int(d.thru)+' full watches',p:'A full watch means the video played to the end, or for at least 15 seconds.',eq:[[usd(d.spend),'spent on ads'],'÷',[int(d.thru),'ThruPlays'],'=',[usd(d.cpt),'per full watch']]};
+ if(d.g==='aware'&&d.cpm!=null)return{t:1,h:d.reach?'The ads reached '+int(d.reach)+' accounts':'The ads were shown '+int(d.imp)+' times',p:d.freq?'Each account saw them about '+d.freq.toFixed(1)+' times.':'',eq:[[usd(d.spend),'spent on ads'],'÷',[int(d.imp),'times shown'],'× 1,000 =',[usd(d.cpm),'per 1,000 views']]};
+ return{t:0,h:'Add a few more numbers',p:'The result for this goal needs '+(d.g==='traffic'?'link clicks.':d.g==='video'?'ThruPlays.':'impressions.')}}
+function metrics(d){const M=[],a=(k,l,why,eq,v,c)=>{if(d[k]!=null)M.push({k,l,why,eq:eq(),v:v(d[k]),c})};const w=word(d.g),R=int;
+ a('roas','Return on ad spend (ROAS)','Sales for every $1 of ads',()=>usd(d.money)+' ÷ '+usd(d.spend),x2,d.be?'Break-even is '+x2(d.be):'');
+ a('cpr','Cost per '+w,'What each '+w+' cost',()=>usd(d.spend)+' ÷ '+R(d.res),usd,d.g==='leads'?cap(d.bt)+': '+usd(d.b):'');
+ a('cac','Cost per customer','Ad cost to win one customer',()=>usd(d.spend)+' ÷ '+R(d.cust),usd,d.maxc!=null?'Profit per sale before ads: '+usd(d.maxc):'');
+ a('close','Close rate','Leads that became customers',()=>R(d.cust)+' ÷ '+R(d.res),pc);
+ a('cvr','Conversion rate','Clicks that turned into '+w+'s',()=>R(d.res)+' ÷ '+R(d.clicks),pc);
+ a('ctr','Click-through rate','Views that led to a click',()=>R(d.clicks)+' ÷ '+R(d.imp),pc,CTRB[d.g]?'Typical US Facebook ad: '+CTRB[d.g].toFixed(2)+'%':'');
+ a('cpc','Cost per click','What each link click cost',()=>usd(d.spend)+' ÷ '+R(d.clicks),usd,d.g==='traffic'?cap(d.bt)+': '+usd(d.b):'');
+ a('cpm','Cost per 1,000 views','What it costs to be seen',()=>usd(d.spend)+' ÷ '+R(d.imp)+' × 1,000',usd);
+ a('freq','Frequency','Times each account saw the ad',()=>R(d.imp)+' ÷ '+R(d.reach),x2);
+ a('hook','Hook rate','Views that stayed past 3 seconds',()=>R(d.p3)+' ÷ '+R(d.imp),pc);
+ a('hold','Hold rate','Of those, watched to the end or 15 seconds',()=>R(d.thru)+' ÷ '+R(d.p3),pc);
+ a('cpt','Cost per full watch','Spend for each ThruPlay',()=>usd(d.spend)+' ÷ '+R(d.thru),usd);
+ return M}
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const day=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''};
+const span=o=>[day(o.from),day(o.to)].filter(Boolean).join(' to ');
+const LOW=['cpr','cac','cpc','cpm','cpt'],HIGH=['roas','close','cvr','ctr','hook','hold'];
+function delta(k,a,b){if(a==null||!b)return'';const p=(a-b)/b;if(Math.abs(p)<.005)return'Same as last time';const good=LOW.includes(k)?p<0:HIGH.includes(k)?p>0:null;return(p>0?'Up ':'Down ')+Math.abs(p*100).toFixed(0)+'% from '+(k==='roas'||k==='freq'?x2(b):LOW.includes(k)?usd(b):pc(b))+(good==null?'':good?', better':', worse')}
+function problems(d,S){const w=[],gt=(a,b,s)=>{if(d[a]!=null&&d[b]!=null&&d[a]>d[b])w.push(s)};
+ gt('reach','imp','Reach is higher than impressions. Check for swapped numbers.');gt('clicks','imp','Link clicks are higher than impressions. Check those two.');gt('p3','imp','3-second plays are higher than impressions. Check those two.');gt('thru','p3','ThruPlays are higher than 3-second plays. Very short videos can do this; otherwise check them.');gt('cust','res','More customers than leads. Check those two.');
+ for(const k of NUM)if(String(S[k]||'').trim()&&n(S,k)==null)w.push('"'+S[k]+'" is not a number I can use, so it was skipped.');
+ if(d.margin!=null&&d.m==null)w.push('Profit margin should be between 1 and 100.');if(S.from&&S.to&&S.from>S.to)w.push('The end date is before the start date.');return w}
+function advice(d){const A=[];
+ if(d.roas!=null&&d.roas<(d.be||1))A.push('Not at break-even yet. Change one thing at a time: the offer, the first 3 seconds, or the page people land on.');
+ if(d.ctr!=null&&CTRB[d.g]&&d.ctr*100<CTRB[d.g]*.8)A.push('Click-through is well under the typical '+CTRB[d.g].toFixed(2)+'%. Test a new hook or opening shot.');
+ else if(d.cvr!=null&&d.cvr<.02)A.push('People click but few follow through. Look at the landing page, form or offer before changing the ad.');
+ if(d.freq!=null&&d.freq>3)A.push('Accounts have seen this '+d.freq.toFixed(1)+' times on average. Bring in fresh videos if the click rate is dropping.');
+ if(d.profit>0&&(d.res==null||d.res>=10))A.push('It is profitable. Raise the budget about 20% every few days and watch the cost.');
+ if(d.g==='leads'&&d.cust==null)A.push('Ask the client how many leads became customers. That turns this into a sales result.');
+ if(d.money!=null&&!d.m)A.push('Ask the client for their profit margin, so you can say whether the ads made money.');
+ return A}
+function foot(d,M,prev,S){const s=[];if(S.goal==='leads'&&d.money!=null)s.push('Sales are leads that became customers × the average sale, as given by the business.');
+ s.push('Spend, views, clicks and '+(S.goal==='sales'?'sales':'other ad results')+' are the ones Meta counts for these ads. Calls and walk-ins that nobody tracked are not included.');
+ if((CTRB[S.goal]&&d.ctr!=null)||d.wsb&&(d.cpr!=null||d.cpc!=null))s.push('Typical figures: WordStream 2026 US Facebook medians.');
+ if(prev)s.push('Changes compare with '+esc(prev.camp||'the last report')+(span(prev)?', '+esc(span(prev)):'')+'.');return s.join(' ')}
+
+    const blank=()=>Object.assign(Object.fromEntries(F.map(k=>[k,''])),{goal:'leads'});
+    const full=r=>Object.assign(blank(),r);
+    const title=r=>r.camp||'Ad results';
+    // the report itself. all = that client's other reports, for "compare with"
+    function html(r,business,all){
+      const S=full(r),d=calc(S),v=verdict(d),M=metrics(d),prev=S.cmp?(all||[]).find(x=>x.id===S.cmp&&x.id!==S.id):null,pd=prev?calc(full(prev)):null;
+      const steps=[['reach','accounts reached'],['clicks','link clicks'],['res',S.goal==='sales'?'sales':'leads'],['cust','customers']].filter(s=>d[s[0]]!=null);
+      const pct={clicks:d.ctr!=null?pc(d.ctr)+' of views':'',res:d.cvr!=null?pc(d.cvr)+' of clicks':'',cust:d.close!=null?pc(d.close)+' of leads':''};
+      const mx=Math.max(d.money||0,d.spend||0);
+      const bar=(l,x,c)=>`<div class="ar-bar"><span>${l}</span><div><u style="width:calc(${(x/mx).toFixed(4)} * var(--arw));background:${c}"></u><b>${usd(x)}</b></div></div>`;
+      return `<div class="ar-rh"><div><b>${esc(business||'')}</b><span>${esc(title(S))}</span></div><span>${esc(span(S))}</span></div>
+ <div class="ar-hero${v.t?'':' plain'}"><h2>${esc(v.h)}</h2><p>${esc(v.p)}</p>${v.eq?'<div class="ar-eq">'+v.eq.map(e=>Array.isArray(e)?`<div><b>${e[0]}</b><small>${e[1]}</small></div>`:`<i>${e}</i>`).join('')+'</div>':''}</div>
+ ${d.money!=null&&d.spend?`<div class="ar-sec"><h2>Money in, money out</h2>${bar('Ad spend',d.spend,'#fff')}${bar('Sales',d.money,'#FD0182')}${d.kept!=null?bar('Left after product costs',d.kept,'#ff7fbf'):''}</div>`:''}
+ ${steps.length>1?`<div class="ar-sec"><h2>From seeing it to acting on it</h2><div class="ar-steps">${steps.map(s=>`<div><b>${int(d[s[0]])}</b><span>${s[1]}</span><em>${pct[s[0]]||''}</em></div>`).join('')}</div></div>`:''}
+ ${M.length?`<div class="ar-sec"><h2>The math</h2>${M.map(m=>`<div class="ar-m"><div><strong>${m.l}</strong><span>${m.why}</span></div><div class="x">${m.eq}${m.c?`<div class="c">${esc(m.c)}</div>`:''}${pd?`<div class="c">${delta(m.k,d[m.k],pd[m.k])}</div>`:''}</div><b>${m.v}</b></div>`).join('')}</div>`:''}
+ ${S.next.trim()?`<div class="ar-sec"><h2>What happens next</h2><p class="ar-next">${esc(S.next)}</p></div>`:''}
+ <p class="ar-foot">${foot(d,M,prev,S)}</p>`;
+    }
+    function privateNotes(r){
+      const S=full(r),d=calc(S),Y=[];
+      if(d.be&&d.money!=null)Y.push('Break-even ROAS is 1 ÷ '+(d.m).toFixed(2)+' = '+x2(d.be)+'.');
+      if(d.maxl!=null)Y.push('The most a lead can cost before the ads lose money is '+usd(d.sale)+' × '+d.margin+'% × '+pc(d.close)+' = '+usd(d.maxl)+'.');
+      if(d.profit!=null&&d.fee!=null)Y.push('After your '+usd(d.fee)+' fee too, the client is '+(d.profit-d.fee>=0?'ahead by ':'behind by ')+usd(Math.abs(d.profit-d.fee))+'. Be ready for that question.');
+      const L=Y.concat(advice(d));
+      return '<h2>Only you see this</h2>'+(L.length?'<ul>'+L.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':'<p>Nothing to flag from these numbers.</p>');
+    }
+
+    // Reports Malia just made, kept on this device until the hourly sync has them.
+    const LOCAL='alanapro-ad-reports',DRAFT='alanapro-ad-report-draft';
+    const get=(k,z)=>{try{return JSON.parse(localStorage.getItem(k))||z}catch(e){return z}};
+    const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+    function list(d){
+      let out=(d.reports||[]).slice();
+      if(ADMIN&&d.cid){
+        const L=get(LOCAL,{});let ch=false;
+        for(const id in L){const r=L[id],i=out.findIndex(x=>x.id===id);if(r.cid!==d.cid)continue;
+          if(i>=0&&out[i].ts>=r.ts||r.deleted&&i<0){delete L[id];ch=true;continue}
+          if(i>=0)out.splice(i,1);
+          if(!r.deleted)out.push(Object.assign({},r,{waiting:1}))}
+        if(ch)put(LOCAL,L);
+      }
+      return out.sort((a,b)=>String(b.to||b.from||'').localeCompare(String(a.to||a.from||''))||b.ts-a.ts);
+    }
+    const isPreview=()=>/squarespace\.com$/i.test(location.hostname)||window.top!==window;
+    async function sendReport(r,client){
+      const iv=crypto.getRandomValues(new Uint8Array(12)),enc=new TextEncoder();
+      const key=await crypto.subtle.importKey('raw',await sha('alanapro-portal-enc:'+KEY),'AES-GCM',false,['encrypt']);
+      const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('alanapro-ad-report-v1')},key,enc.encode(JSON.stringify(r))));
+      const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);
+      const who=client.business||client.name||'';
+      const entries=[['_subject','Ad report: '+who+(r.deleted?' (delete)':'')],['_captcha','false'],['_template','table'],['_cc',['alana.productions.co','gmail.com'].join('@')],
+        ['Business',who],['Report_ID',r.id],['Report',btoa(String.fromCharCode(...all))]];
+      const L=get(LOCAL,{});L[r.id]=r;put(LOCAL,L);
+      try{await postEntries(entries);return true}catch(e){enqueue('ar:'+r.id,1,entries);return false}
+    }
+
+    function sheet(label,wide,onClose){
+      if(!document.getElementById('ar-font')){const l=document.createElement('link');l.id='ar-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap';document.head.appendChild(l)}
+      const v=el('div','ar-full'),w=el('div','ar-in'+(wide?' ar-wide':'')),top=el('div','ar-top'),acts=el('div'),y=window.scrollY,from=document.activeElement;
+      v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',label);
+      const back=btn('← Back to portal');add(top,back,acts);w.appendChild(top);v.appendChild(w);overlayRoot().appendChild(v);document.documentElement.style.overflow='hidden';
+      const onKey=e=>{if(e.key==='Escape')close()};
+      function close(){if(!v.isConnected)return;v.remove();document.documentElement.style.overflow='';document.removeEventListener('keydown',onKey);window.scrollTo(0,y);if(from&&from.isConnected)from.focus();if(onClose)onClose()}
+      back.addEventListener('click',close);document.addEventListener('keydown',onKey);back.focus();
+      return {w,acts,close};
+    }
+    function btn(t,pink){const b=el('button','ar-b'+(pink?' p':''),t);b.type='button';return b}
+    const LIBS=[['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H'],['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk']];
+    let libs=null;
+    const loadLibs=()=>libs||(libs=Promise.all(LIBS.map(([u,i])=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.integrity=i;s.crossOrigin='anonymous';s.onload=ok;s.onerror=no;document.head.appendChild(s)}))).catch(e=>{libs=null;throw e}));
+    function pdfButton(node,r,who){
+      const b=btn('Save PDF');
+      b.addEventListener('click',async()=>{b.disabled=true;b.textContent='Preparing…';
+        try{await loadLibs();await document.fonts.ready;
+          const k=await html2canvas(node,{backgroundColor:'#000000',scale:2,windowWidth:1240,onclone:(doc,c)=>{c.classList.add('shot');c.style.width='860px';c.style.border='0'}});
+          const w=612,h=k.height/k.width*w,p=new jspdf.jsPDF({unit:'pt',format:[w,h],orientation:h>=w?'p':'l'});p.addImage(k.toDataURL('image/jpeg',.93),'JPEG',0,0,w,h);
+          p.save((who+' ad results '+(r.to||'')).replace(/[^\w -]/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'.pdf');b.textContent='Save PDF';
+        }catch(e){b.textContent="Didn't save. Try again"}
+        b.disabled=false});
+      return b;
+    }
+    function open(r,d){
+      const who=d.business||d.name||'',s=sheet('Ad results: '+title(r));
+      const node=el('article','ar');node.innerHTML=html(r,who,list(d));
+      s.acts.appendChild(pdfButton(node,r,who));
+      if(ADMIN&&d.cid){
+        const ed=btn('Edit');ed.addEventListener('click',()=>{s.close();edit(d,r)});
+        const del=btn('Delete');let sure=false;
+        del.addEventListener('click',async()=>{
+          if(isPreview()){del.textContent='Preview only';return}
+          if(!sure){sure=true;del.textContent='Delete for good?';return}
+          del.disabled=true;await sendReport({id:r.id,cid:d.cid,ts:Date.now(),deleted:true},d);s.close();redraw();toast('Deleted. Gone from their portal within about an hour')});
+        add(s.acts,ed,del);
+      }
+      s.w.appendChild(node);
+      if(ADMIN&&d.cid){const y=el('aside','ar-you');y.innerHTML=privateNotes(r);s.w.appendChild(y)}
+    }
+    function redraw(){renderAdmin();signOut()}
+
+    const FORM=`<fieldset><legend>The ad</legend>
+<label class="w">Client<select name="cid"></select></label>
+<label class="w">Campaign name<input name="camp" maxlength="100"></label>
+<label>From<input name="from" type="date"></label><label>To<input name="to" type="date"></label>
+<label class="w">What was the ad for?<select name="goal"><option value="leads">Calls, DMs or leads</option><option value="sales">Online sales or bookings</option><option value="traffic">Website visits</option><option value="aware">Being seen locally</option><option value="video">Video views</option></select></label></fieldset>
+<fieldset><legend>From Ads Manager</legend>
+<label>Amount spent ($)<input name="spend" inputmode="decimal"></label><label>Impressions<input name="imp" inputmode="numeric"></label>
+<label>Reach<input name="reach" inputmode="numeric"></label><label>Link clicks<input name="clicks" inputmode="numeric"></label>
+<label data-g="leads sales"><span class="resl">Leads</span><input name="res" inputmode="numeric"></label>
+<label data-g="sales">Purchase conversion value ($)<input name="rev" inputmode="decimal"></label>
+<label>3-second video plays<input name="p3" inputmode="numeric"></label><label>ThruPlays<input name="thru" inputmode="numeric"></label></fieldset>
+<fieldset data-g="leads sales"><legend>From the client</legend>
+<label data-g="leads">Leads that became customers<input name="cust" inputmode="numeric"></label><label data-g="leads">Average sale ($)<input name="aov" inputmode="decimal"></label>
+<label class="w">Profit margin before ad costs (%)<input name="margin" inputmode="decimal"></label></fieldset>
+<fieldset><legend>Optional</legend>
+<label class="w" data-g="leads traffic">Typical cost to compare with ($)<input name="bench" inputmode="decimal"></label>
+<label class="w">Your monthly fee ($), never shown to the client<input name="fee" inputmode="decimal"></label>
+<label class="w">What happens next (shown to the client)<textarea name="next" rows="3" maxlength="600"></textarea></label>
+<label class="w cmpw">Compare with an earlier report<select name="cmp"></select></label></fieldset>
+<p class="ar-hint">Leave anything blank that you don't have. The report skips it.</p>`;
+    // r = the report being changed, or null for a new one
+    function edit(d,r){
+      const clients=ADMIN.clients.filter(c=>c.cid&&c.portal),s=sheet(r?'Edit ad report':'Create ad report',true);
+      const draft=r?null:get(DRAFT,null);
+      let S=full(r||draft||{}),cid=r?d.cid:(draft&&clients.some(c=>c.cid===draft.cid)?draft.cid:d.portal?d.cid:'');
+      if(draft&&draft.cid&&d.portal&&draft.cid!==d.cid){ // she switched client since: the numbers belong to the old one
+        S=blank();cid=d.cid;put(DRAFT,null)}
+      const client=()=>clients.find(c=>c.cid===cid);
+      const h=el('h1',null,r?'Edit ad report':'Create ad report');s.w.appendChild(h);
+      const g=el('div','ar-grid'),f=el('form','ar-form'),right=el('div'),warn=el('div'),node=el('article','ar'),you=el('aside','ar-you');
+      f.autocomplete='off';f.innerHTML=FORM;add(right,warn,node,you);add(g,f,right);s.w.appendChild(g);
+      const q=k=>f.elements[k];
+      if(!cid){const o=el('option',null,'Choose a client');o.value='';q('cid').appendChild(o)}
+      clients.forEach(c=>{const o=el('option',null,c.business||c.name);o.value=c.cid;q('cid').appendChild(o)});
+      if(r)q('cid').disabled=true;
+      const save=btn(r?'Save changes':"Add to client's portal",true),msg=el('span','ar-hint');msg.setAttribute('role','status');
+      if(!r){const over=btn('Start over');over.addEventListener('click',()=>{S=blank();put(DRAFT,null);fill();draw();q('camp').focus()});s.acts.appendChild(over)}
+      s.acts.prepend(msg);msg.style.alignSelf='center';s.acts.appendChild(save);
+      function cmpOptions(){const L=(cid?list(client()):[]).filter(x=>!r||x.id!==r.id);f.querySelector('.cmpw').hidden=!L.length;
+        q('cmp').innerHTML='<option value="">None</option>'+L.map(x=>`<option value="${esc(x.id)}">${esc([title(x),span(x)].filter(Boolean).join(', '))}</option>`).join('');
+        if(!L.some(x=>x.id===S.cmp))S.cmp=''}
+      function fill(){q('cid').value=cid;cmpOptions();for(const k of F)q(k).value=S[k]??''}
+      function draw(){
+        for(const e of f.querySelectorAll('[data-g]'))e.hidden=!e.dataset.g.split(' ').includes(S.goal);
+        f.querySelector('.resl').textContent=S.goal==='sales'?'Purchases or bookings':'Leads';
+        q('bench').placeholder=BM[S.goal]?BM[S.goal].v.toFixed(2)+' (US median)':'';
+        const c=client();node.innerHTML=html(S,c?c.business||c.name:'Choose a client',c?list(c):[]);
+        warn.innerHTML=problems(calc(S),S).map(t=>`<p class="ar-warn">${esc(t)}</p>`).join('');you.innerHTML=privateNotes(S);
+      }
+      f.addEventListener('submit',e=>e.preventDefault());
+      f.addEventListener('input',e=>{const k=e.target.name;if(k==='cid'){cid=e.target.value;S.cmp='';cmpOptions()}else if(F.includes(k))S[k]=e.target.value;
+        msg.textContent='';if(!r)put(DRAFT,Object.assign({cid},S));draw()});
+      save.addEventListener('click',async()=>{
+        if(isPreview()){msg.textContent='Preview only: this works on alanapro.com';return}
+        if(!cid){msg.textContent='Choose a client first';q('cid').focus();return}
+        const v=verdict(calc(S));
+        if(/^Add /.test(v.h)){msg.textContent=v.h+' first';return}
+        if(!S.from||!S.to){msg.textContent='Add the dates first';q(S.from?'to':'from').focus();return}
+        save.disabled=true;save.textContent='Saving…';
+        const keep={};for(const k of F)if(String(S[k]).trim()&&!(f.elements[k].closest('[data-g][hidden]')))keep[k]=String(S[k]).trim();
+        const c=client(),out=Object.assign({id:r?r.id:hex(crypto.getRandomValues(new Uint8Array(8))),cid,ts:Date.now()},keep);
+        const sent=await sendReport(out,c);
+        if(!r)put(DRAFT,null);
+        try{localStorage.setItem(PICK,c.business||c.name)}catch(e){}
+        s.close();redraw();
+        const at=document.getElementById('app-portal-ads');if(at)at.scrollIntoView({block:'center'});
+        toast(sent?'Report saved for '+(c.business||c.name):'Saved here. It will send on its own');
+      });
+      fill();draw();
+    }
+    // the section on the portal page
+    function section(sec,d,reps){
+      const c=el('div','card');c.id='app-portal-ads';
+      if(!reps.length)c.appendChild(el('div','empty',ADMIN?'No ad reports yet. They see “Your first ad report will show up here.”':'Your first ad report will show up here.'));
+      const line=r=>{const b=el('button','row'),l=el('div');b.type='button';b.style.cssText='width:100%;border-width:1px 0 0;border-style:solid;border-color:#e6e6ea;background:#fff;text-align:left;cursor:pointer;font:inherit';
+        const right=el('div');right.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end';
+        if(ADMIN)right.appendChild(!r.waiting?el('span','pill p-paid','In their portal'):Date.now()-r.ts<3*36e5?el('span','pill p-part','Shows for them within the hour'):el('span','pill p-due','Not in their portal yet. Open, Edit, Save'));
+        right.appendChild(el('span','go','Open →'));
+        add(l,el('div','t',title(r)),el('div','s',[span(r),verdict(calc(full(r))).h].filter(Boolean).join(' · ')));add(b,l,right);b.addEventListener('click',()=>open(r,d));return b};
+      reps.slice(0,3).forEach(r=>c.appendChild(line(r)));
+      if(reps.length>3){const dt=el('details'),sm=el('summary');sm.appendChild(el('span','t','Earlier reports ('+(reps.length-3)+')'));dt.appendChild(sm);reps.slice(3).forEach(r=>dt.appendChild(line(r)));c.appendChild(dt)}
+      sec.appendChild(c);
+    }
+    // Clients Malia doesn't run ads for ("Runs Meta Ads" off in Notion) get this instead of results
+    const SPEND=[300,1000]; // suggested monthly ad spend, paid to Meta
+    const PORTFOLIO='1575675523743186'; // Alana Pro LLC's Meta business portfolio: clients give access to this ID
+    function promo(sec,d){
+      const c=el('div','approve'),l=el('div'),b=el('button','btn','Learn more about Meta ads →');c.id='app-portal-ads';
+      add(l,el('h2',null,'Want more people to find you?'),el('p',null,'Malia can run your Facebook and Instagram ads. See how it works, what it costs and how to get set up.'));
+      b.type='button';b.style.cssText='border:none;cursor:pointer;font-family:inherit';b.addEventListener('click',()=>learn(d));add(c,l,b);sec.appendChild(c);
+      if(ADMIN){const n=el('p',null,'This is what they see. When they sign up, check “Runs Meta Ads” on their row in your Notion Clients list and it switches to ad results.');n.style.cssText='color:#b4b4bc;font-size:15px;margin-top:10px';sec.appendChild(n)}
+    }
+    function learn(d){
+      let popped=false;const onPop=()=>{popped=true;s.close()};
+      const s=sheet('Learn more about Meta ads',false,()=>{window.removeEventListener('popstate',onPop);if(!popped)history.back()});
+      history.pushState({ar:'learn'},'');window.addEventListener('popstate',onPop); // the phone's back button returns to the portal
+      const fee=+d.adsPrice||0,n=el('article','ar ar-learn'),say=encodeURIComponent('Hi Malia, I want to start Meta ads for '+(d.business||d.name||'my business')+'.');
+      const go=`<div class="ar-go"><a class="ar-b p" href="sms:+1${PHONE.replace(/\D/g,'')}?&body=${say}">Text Malia to start</a><a class="ar-b" href="mailto:${EMAIL}?subject=${encodeURIComponent('Start Meta ads')}&body=${say}">Email Malia</a></div>`;
+      n.innerHTML=`<div class="ar-hero"><h2>Reach people who are ready to book, buy or ask</h2><p>Meta ads are paid posts on Facebook and Instagram. Your regular posts mostly reach people who already follow you. Ads put your best content in front of people who don't know you yet.</p></div>
+<div class="ar-sec"><h2>What Malia does for you</h2><ul><li>Sets up your campaign in Meta Ads Manager</li><li>Researches the people you want to reach</li><li>Writes the ads and tests different versions</li><li>Watches the results and makes changes as they run</li><li>Puts your ad results in this portal, with the math shown</li></ul></div>
+<div class="ar-sec"><h2>What it costs</h2><p>There are two separate costs.</p><div class="ar-cost" style="margin-top:18px">
+<div><span>1. Malia's management, each month</span><b>${fee?usd(fee):'Ask Malia'}</b><p>For running your ads. It's added to your Alana Pro invoice.</p></div>
+<div><span>2. Your ad spend, each month</span><b>${usd(SPEND[0])} to ${usd(SPEND[1])}</b><p>What we recommend. You pay it straight to Meta with your own card. None of it goes to Alana Pro, and you decide the amount.</p></div></div>
+<p style="margin-top:20px">${usd(SPEND[0])} a month is about $10 a day, a good place to start and see what works. Spending more gives Meta more results to learn from, so you find out what works sooner.${fee?` Starting at ${usd(SPEND[0])}, your total would be ${usd(fee+SPEND[0])} a month.`:''}</p></div>
+<div class="ar-sec"><h2>How to get started</h2><ol><li><strong>Tell Malia you want ads</strong>You'll agree on a goal and a budget, and Malia will update your contract.</li><li><strong>Get your accounts ready</strong>You need a Facebook Page you manage, a Meta business portfolio and an ad account with your card on it. An Instagram business account is recommended.</li><li><strong>Give Malia access</strong>Follow the steps below. You keep ownership of everything, and you never have to share your password.</li><li><strong>Your ads go live</strong>Your results will show up here in your portal.</li></ol></div>
+<div class="ar-sec"><h2>How to give Malia access</h2><p style="margin-bottom:16px">This is easiest on a computer. Stuck, or don't have one of these accounts? Text Malia and you can do it together.</p><ol>
+<li><strong>Open your Meta business settings</strong>Log into Facebook, then go to <a href="https://business.facebook.com/settings" target="_blank" rel="noopener">business.facebook.com/settings</a>. If it asks, choose your business.</li>
+<li><strong>Go to Partners</strong>Click Partners, then Add, then “Give a partner access to your assets”.</li>
+<li><strong>Enter Alana Pro's business ID</strong><span class="ar-id">${PORTFOLIO}</span></li>
+<li><strong>Share your ad account</strong>Select Ad accounts, choose the one for these ads, turn on admin access and save.</li>
+<li><strong>Share your Facebook Page</strong>Select Pages, choose your business Page, turn on Page admin and Create ads, and save.</li>
+<li><strong>Share your Instagram (recommended)</strong>Select Instagram accounts, choose yours, turn on ad access and save.</li>
+<li><strong>Tell Malia it's done</strong>Text “Access granted” to ${PHONE}.</li></ol><p>Meta changes its buttons now and then, so yours may look a little different.</p></div>
+<div class="ar-sec"><h2>Ready to start?</h2><p>Send Malia a message. Nothing starts and nothing is charged until you've agreed on the plan together.</p>${go}</div>`;
+      s.w.appendChild(n);
+    }
+    return {list,section,edit,promo};
+  })();
+
+  function render(d){
+    if(d.admin){ ADMIN=d; return renderAdmin(); }
+    ADMIN=null; renderClient(d);
+  }
+  function renderClient(d){
+    RELLA_OFF=(d.rellaOn===false);
+    LAST=d; EMAIL_ON_FILE=d.email||""; root.innerHTML="";
+    var head=el("header");
+    add(head,el("div","kick","ALANA PRO · CLIENT PORTAL"),el("h1",null,d.business||d.name||"Your portal"));
+    var first=(d.name||"").split(" ")[0];
+    add(head,el("p","hi",(first?"Hi "+first+"! ":"")+"Everything for your account is on this page, and it updates on its own. Bookmark it."));
+    var help=el("p","help"); help.appendChild(document.createTextNode("Questions? Text Malia at "+PHONE+" or email "));
+    var em=el("a",null,EMAIL); em.href="mailto:"+EMAIL; help.appendChild(em); head.appendChild(help);
+    root.appendChild(head);
+
+    // 1. Approvals
+    // RELLA Active off in Notion -> no approvals; a note about full management instead
+    if(d.rellaOn===false){
+      var s1=section("1 · FULL MANAGEMENT");
+      var ap=el("div","approve"); var apl=el("div");
+      add(apl,el("h2",null,"Interested in full management?"),el("p",null,"Contact Malia for more information on Rella: we plan, schedule and post your content for you, and you approve each post in one tap."));
+      ap.appendChild(apl);
+      var fb=el("a","btn","Contact Malia →"); fb.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Full management with Rella"); ap.appendChild(fb);
+      s1.appendChild(ap);
+    } else {
+    var s1=section("1 · APPROVE YOUR CONTENT");
+    var ap=el("div","approve"); var apl=el("div");
+    add(apl,el("h2",null,"Your posts are waiting for a thumbs up"),el("p",null,"Open Rella, tap a post, then tap Approve or leave a comment."));
+    ap.appendChild(apl);
+    if(d.rella){ var b=el("a","btn","Open Rella to approve →"); b.href=d.rella; b.target="_blank"; b.rel="noopener"; ap.appendChild(b); }
+    else ap.appendChild(el("p",null,"Your Rella link is on its way. Malia will text it to you."));
+    s1.appendChild(ap);
+    }
+
+    // 2. Files: finished videos (Shade link to 06 COMPLETED MEDIA) + upload link (Shade link to 04 CLIENT UPLOADS)
+    if(d.assets||d.uploads){
+      var sa=section("2 · YOUR FILES"); var ca=el("div","card");
+      if(d.assets){ var ab=el("a","btn","View Assets →"); ab.href=d.assets; ab.target="_blank"; ab.rel="noopener"; ab.style.whiteSpace="nowrap";
+        ca.appendChild(row("Your finished videos, sorted by month","Watch or download anytime. No sign-in needed.",ab)); }
+      if(d.uploads){ var ub=el("a","btn","Upload →"); ub.href=d.uploads; ub.target="_blank"; ub.rel="noopener"; ub.style.whiteSpace="nowrap";
+        ca.appendChild(row("Send us your photos and videos","Drop in your own clips, photos or logos for us to use. No sign-in needed.",ub)); }
+      sa.appendChild(ca);
+    }
+    var N=(d.assets||d.uploads)?1:0;
+
+    // 3. Content plans
+    var s2=section((2+N)+" · CONTENT PLANS"); var c2=el("div","card");
+    var plans=d.plans||[];
+    if(!plans.length) c2.appendChild(el("div","empty","Your first plan will show up here."));
+    plans.slice(0,2).forEach(function(p,i){ c2.appendChild(planRow(p,i===0)); });
+    if(plans.length>2){ var dt=el("details"); var sm=el("summary"); add(sm,el("span","t","Past months ("+(plans.length-2)+")")); dt.appendChild(sm);
+      plans.slice(2).forEach(function(p){ dt.appendChild(planRow(p,false)); }); c2.appendChild(dt); }
+    s2.appendChild(c2);
+
+    // Ads: results if Malia runs their ads (or they have a report), otherwise the "Learn more" button
+    var reps=AR.list(d);
+    if(!ADMIN||d.portal){
+      if(d.adsOn||reps.length){ var sr=section((3+N)+" · AD RESULTS"); AR.section(sr,d,reps); N++; }
+      else if(d.adsOn===false){ var sm2=section((3+N)+" · META ADS"); AR.promo(sm2,d); N++; }
+    }
+
+    // 3. Invoices
+    var s3=section((3+N)+" · INVOICES"); var c3=el("div","card");
+    var inv=d.invoices||[];
+    if(!inv.length) c3.appendChild(el("div","empty","No invoices yet."));
+    // newest invoice up top (plus anything still unpaid); everything else under "Past invoices"
+    var curInv=inv.filter(function(i,n){ return n===0 || UNPAID[i.status]; }), pastInv=inv.filter(function(i){ return curInv.indexOf(i)<0; });
+    function invRow(i){
+      var right=el("div"); right.style.cssText="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end";
+      right.appendChild(pill(i.status,"invoice"));
+      var link=i.pay||CARD_LINK;
+      if(d.card && link && UNPAID[i.status]){
+        if(pending(i)) right.appendChild(el("span","pill p-part","Payment started"));
+        else { var pb=el("button","paybtn","Pay now"); pb.type="button"; pb.style.border="none"; pb.style.cursor="pointer";
+          pb.setAttribute("aria-label","Pay invoice "+(i.num||"")+" by card"); pb.addEventListener("click",function(){ paySheet(i,link); }); right.appendChild(pb); }
+      }
+      return row("#"+(i.num||"")+" · "+money(i.amount),"Issued "+date(i.issued,true)+(i.due?" · Due "+date(i.due,true):""),right); }
+    curInv.forEach(function(i){ c3.appendChild(invRow(i)); });
+    if(pastInv.length){ var pd=el("details"); var ps=el("summary"); add(ps,el("span","t","Past invoices ("+pastInv.length+")")); pd.appendChild(ps);
+      pastInv.forEach(function(i){ pd.appendChild(invRow(i)); }); c3.appendChild(pd); }
+    s3.appendChild(c3);
+    var pay=el("div","pay");
+    var z=el("div"); add(z,el("b",null,"Zelle"),document.createTextNode(" · Alana.productions.co@gmail.com"));
+    var ca=el("div"); add(ca,el("b",null,"Cash App"),document.createTextNode(" · $alanaprollc"));
+    var ck=el("div"); add(ck,el("b",null,"Check or direct deposit"),document.createTextNode(" · text Malia for details"));
+    var cd=el("div"); add(cd,el("b",null,"Card"),document.createTextNode(d.card&&CARD_LINK?" · tap Pay now next to an unpaid invoice (3% card fee)":" · text Malia (3% card fee)"));
+    add(pay,z,ca,ck,cd); s3.appendChild(pay);
+    s3.appendChild(el("p","note","Whenever possible, Zelle should be used as the primary method."));
+
+    // 4. Contract & proposal
+    var s4=section((4+N)+" · CONTRACT & PROPOSAL"); var c4=el("div","card");
+    var cons=d.contracts||[], pros=d.proposals||[];
+    if(!cons.length&&!pros.length) c4.appendChild(el("div","empty","Your contract and proposal will show up here."));
+    cons.forEach(function(k){
+      var sub=k.signed?"Signed "+date(k.signed,true):(k.start?"Starts "+date(k.start,true):"");
+      var right=el("div"); right.style.cssText="display:flex;gap:10px;align-items:center"; right.appendChild(pill(k.status,"contract")); var nm=(k.title||"Contract").replace(/_+/g," ").replace(/\s+/g," ").trim();
+      if(k.link) c4.appendChild(linkRow(k.link,"🔒 "+nm,sub?sub+" · Tap to open":"Tap to open",right));
+      else c4.appendChild(row("🔒 "+nm,(sub?sub+" · ":"")+"Ask Malia for a copy",right));
+    });
+    pros.forEach(function(p){
+      var dt=el("details"); var sm=el("summary"); add(sm,el("span","t","📄 "+(p.title||"Proposal")),pill(p.status)); dt.appendChild(sm);
+      var body=el("div","body");
+      (p.sections||[]).forEach(function(s){ add(body,el("h3",null,s[0]),el("p",null,s[1])); });
+      dt.appendChild(body); c4.appendChild(dt);
+    });
+    s4.appendChild(c4);
+
+    var terms=el("div","card"); terms.style.marginTop="12px";
+    var td=el("details"); var ts=el("summary"); add(ts,el("span","t","Payment terms")); td.appendChild(ts);
+    var tb=el("div","body");
+    [["Monthly retainers","Clients may choose one of two billing structures:\n1. Full monthly payment due at the beginning of each month, OR\n2. Split payment option: 50% due on the 1st and 50% due on the 15th.\nServices begin once the first payment is received. Ongoing work continues as long as payments remain current."],
+     ["One-time projects","50% deposit is required upfront to secure the project start date.\nRemaining 50% is due before final delivery.\nFinal invoices must be paid within 30 days of issuance.\nFinal deliverables will not be released until payment is completed."],
+     ["Late payments","Payments are due according to the agreed schedule. If payment is not received on time:\nServices may be temporarily paused until balance is paid.\nWork timelines may shift accordingly."],
+     ["Cancellation policy","Monthly retainers may be canceled with 30 days written notice. Work completed during the 30-day notice period remains billable."]
+    ].forEach(function(t){ add(tb,el("h3",null,t[0]),el("p",null,t[1])); });
+    td.appendChild(tb); terms.appendChild(td); s4.appendChild(terms);
+
+    if(ADMIN) return;
+    var s5=section("SHARE ACCESS"); var sh=el("div","share"); var shl=el("div");
+    add(shl,el("b",null,"Want to share access?"),el("p",null,"Send your portal link to a business partner or manager. It shows your invoices and contracts, so only share it with people you trust. To share just a content plan, use Share plan inside the plan."));
+    var cp=el("button","ghost","COPY LINK"); cp.type="button"; cp.addEventListener("click",copyLink);
+    var rs=el("button","ghost","RESET LINK"); rs.type="button"; rs.style.background="transparent"; rs.style.color="#fff"; rs.style.border="1px solid #2c2c32";
+    rs.addEventListener("click",function(){ resetSheet(d); });
+    var btns=el("div"); btns.style.cssText="display:flex;gap:10px;flex-wrap:wrap"; add(btns,cp,rs);
+    add(sh,shl,btns); s5.appendChild(sh);
+    s5.appendChild(el("p","note","Reset link signs out every phone and computer that has your portal, including anyone you shared it with. Your new link is emailed to you."));
+
+    if(d.updated) root.appendChild(el("p","note","Last updated "+new Date(d.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})));
+  }
+
+  var PICK="alanapro-portal-admin-pick";
+  function renderAdmin(){
+    var list=ADMIN.clients||[];
+    if(!list.length){ root.innerHTML=""; root.appendChild(el("div","msg","No active clients yet.")); return; }
+    var want=""; try{ want=localStorage.getItem(PICK)||""; }catch(e){}
+    var cur=list.filter(function(c){ return (c.business||c.name)===want; })[0]||list[0];
+    var view=JSON.parse(JSON.stringify(cur)); view.card=false;
+    LAST=view; EMAIL_ON_FILE=""; root.innerHTML="";
+    // reuse the client layout, then put Malia's bar on top and plans first
+    renderClient(view);
+    var secs=root.querySelectorAll("section.sec"); if(secs.length>1) root.insertBefore(secs[1],secs[0]);
+    root.querySelectorAll("section.sec h2.label").forEach(function(h){ h.textContent=h.textContent.replace(/^\d+\s·\s/,""); });
+    var hd=root.querySelector("header"); if(hd){ var hi=hd.querySelector(".hi"), hp=hd.querySelector(".help"); if(hi) hd.removeChild(hi); if(hp) hd.removeChild(hp); hd.querySelector(".kick").textContent="MALIA · VIEWING CLIENT"; }
+    var bar=el("div"); bar.style.cssText="background:#1f1f23;border:1px solid #2c2c32;border-radius:16px;padding:14px 16px;margin-bottom:26px;display:flex;flex-direction:column;gap:8px";
+    var lb=el("label",null,"Viewing client"); lb.setAttribute("for","app-portal-pick"); lb.style.cssText="font-size:12px;font-weight:700;letter-spacing:2px;color:#b4b4bc;text-transform:uppercase";
+    var sel=el("select"); sel.id="app-portal-pick"; sel.style.cssText="font-size:17px;padding:13px 14px;border-radius:12px;border:none;background:#fff;color:#1a1a1a;min-height:48px";
+    list.forEach(function(c){ var o=el("option",null,c.business||c.name); o.value=c.business||c.name; if(c===cur) o.selected=true; sel.appendChild(o); });
+    sel.addEventListener("change",function(){ try{ localStorage.setItem(PICK,sel.value); }catch(e){} renderAdmin(); signOut(); window.scrollTo(0,0); });
+    add(bar,lb,sel);
+    if(list.some(function(c){ return c.portal; })){ var mk=el("button","btn","+ Create ad report"); mk.type="button"; mk.style.cssText="border:none;cursor:pointer;margin-top:4px"; mk.addEventListener("click",function(){ AR.edit(cur,null); }); bar.appendChild(mk); }
+    root.insertBefore(bar,root.firstChild);
+  }
+
+  var SAVE="alanapro-portal-key";
+  function saved(){ try{ return localStorage.getItem(SAVE)||""; }catch(e){ return ""; } }
+  function remember(k){ try{ localStorage.setItem(SAVE,k); }catch(e){} }
+  function forget(){ try{ localStorage.removeItem(SAVE); }catch(e){} }
+  function grab(text){ var m=String(text||"").match(/(?:#|k=)?([A-Za-z0-9_-]{16,})\s*$/); return m?m[1]:""; }
+
+  function ask(note){
+    root.innerHTML="";
+    var box=el("div","msg"); box.style.maxWidth="520px"; box.style.margin="0 auto";
+    add(box,el("b",null,"Already a client?"),el("p",null,note||"Open the portal link Malia texted you. Once you've opened it on this phone or computer, this page will remember you."));
+    var f=el("form"); f.style.cssText="margin-top:24px;display:flex;flex-direction:column;gap:10px;text-align:left";
+    var lb=el("label",null,"Or paste your portal link here"); lb.setAttribute("for","app-portal-in"); lb.style.cssText="font-size:14px;color:#b4b4bc";
+    var inp=el("input"); inp.id="app-portal-in"; inp.type="text"; inp.autocomplete="off"; inp.placeholder="alanapro.com/portal#YOURBUSINESS-…";
+    inp.style.cssText="font-size:16px;padding:14px 16px;border-radius:12px;border:1px solid #2c2c32;background:#fff;color:#1a1a1a";
+    var go=el("button","btn","Open my portal"); go.type="submit"; go.style.border="none"; go.style.cursor="pointer";
+    add(f,lb,inp,go);
+    f.addEventListener("submit",function(e){ e.preventDefault(); var k=grab(inp.value); if(k) start(k,true); else inp.focus(); });
+    box.appendChild(f);
+    box.appendChild(el("p","note","Can't find your link? Text Malia at "+PHONE+"."));
+    root.appendChild(box);
+  }
+
+  function signOut(){
+    var p=el("p","note"); var a=el("a",null,"Not you? Sign out on this device"); a.href="#"; a.style.color="#ff7fbf";
+    a.addEventListener("click",function(e){ e.preventDefault(); forget(); ask("You're signed out on this device."); }); p.appendChild(a); root.appendChild(p);
+  }
+
+  function startPlan(key){
+    root.innerHTML='<div class="msg">Loading the plan…</div>';
+    Promise.all([sha("alanapro-portal-file:"+key),sha("alanapro-portal-enc:"+key)]).then(function(h){
+      var file=hex(h[0]).slice(0,32)+".json";
+      function tryBase(i){ if(i>=BASES.length) return Promise.reject("missing");
+        return fetch(BASES[i].replace(/\/portal\/$/,"/planshare/")+file+(i===0?"?t="+Date.now():"")).then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ return tryBase(i+1); }); }
+      return tryBase(0).then(function(f){
+        return crypto.subtle.importKey("raw",h[1],"AES-GCM",false,["decrypt"]).then(function(k){
+          return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(f.iv)},k,unb64(f.ct)); });
+      }).then(function(buf){
+        var d=JSON.parse(new TextDecoder().decode(buf)); KEY=key;
+        LAST={business:((d.plan&&d.plan.eyebrow)||"").split("·")[0].trim()};
+        root.innerHTML="";
+        openPlan({aid:d.aid,plan:d.plan,standalone:true,share:"https://alanapro.com/portal#"+key});
+      });
+    }).catch(function(){ msg("This plan link isn't working","Text Malia at "+PHONE+" for a fresh link."); });
+  }
+
+  function start(key,fromInput){
+    if(/^PLAN-/.test(key)) return startPlan(key);
+    if(!window.crypto||!crypto.subtle){ msg("Please update your browser","Your browser can't open the portal. Try Safari or Chrome, or text Malia at "+PHONE+"."); return; }
+    root.innerHTML='<div class="msg">Loading your portal…</div>';
+    Promise.all([sha("alanapro-portal-file:"+key),sha("alanapro-portal-enc:"+key)]).then(function(h){
+      var file=hex(h[0]).slice(0,32)+".json";
+      function tryBase(i){ if(i>=BASES.length) return Promise.reject("missing");
+        // a 404 from the main source means the link was reset: don't fall back to the backup, which can hold an old copy
+        return fetch(BASES[i]+file+(i===0?"?t="+Date.now():"")).then(function(r){ if(!r.ok) throw r.status; return r.json(); }).catch(function(e){ return i===0&&e===404?Promise.reject("reset"):tryBase(i+1); }); }
+      return tryBase(0).then(function(f){
+        return crypto.subtle.importKey("raw",h[1],"AES-GCM",false,["decrypt"]).then(function(k){
+          return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(f.iv)},k,unb64(f.ct)); });
+      }).then(function(buf){ remember(key); KEY=key; render(JSON.parse(new TextDecoder().decode(buf))); signOut(); });
+    }).catch(function(){
+      if(saved()===key) forget();
+      ask(fromInput?"That link didn't work. Check it and try again, or text Malia at "+PHONE+".":"This link isn't working anymore. Text Malia at "+PHONE+" and she'll send you a fresh one.");
+    });
+  }
+
+  var fromHash=grab(decodeURIComponent((location.hash||"").replace(/^#/,"").replace(/^k=/,"")));
+  if(fromHash && /^PLAN-/.test(fromHash)){ if(!window.crypto||!crypto.subtle) msg("Please update your browser","Try Safari or Chrome to open this plan."); else startPlan(fromHash); }
+  else if(fromHash){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} start(fromHash); }
+  else if(saved()) start(saved());
+  else ask();
+})();
+</script>
+</div>
+<div data-ap-include="partials/footer.html"></div>
