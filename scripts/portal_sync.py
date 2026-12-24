@@ -29,6 +29,8 @@ Plans Key), stored in planshare/.
 Ad reports: Malia's portal view encrypts each report with her Admin Key, so only her link can create, change or
 delete one. They are kept in adreports/, encrypted with the Plans Key (don't change that key, or saved reports can't
 be read). Each client's portal file only ever gets that client's own reports, without Malia's fee.
+Meta ads: the "Runs Meta Ads" checkbox in Notion decides what a client sees. On -> their Ad Results. Off -> a
+"Learn more about Meta ads" button and page. The page's monthly price is the client's "Ads Fee", else ADS_PRICE.
 raw.json may also carry "plans_key" (from Malia's Portal Link page in Notion) to include those plans.
 Portal links look like https://alanapro.com/portal#SHELLWORLD-7PgdIl8NIu8l
 """
@@ -38,6 +40,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "portal")
+ADS_PRICE = None  # Malia's standard monthly price for running Meta ads. None -> the page says to ask her.
 PLANDATA = os.path.join(REPO, "plandata")  # read-only plan copies, encrypted with the Plans Key
 PLANSHARE = os.path.join(REPO, "planshare")  # plan-only copies, one key per plan (share links)
 ADREPORTS = os.path.join(REPO, "adreports")  # ad results reports, encrypted with the Plans Key
@@ -201,6 +204,8 @@ def build(raw, plans_key=None):
 
     out = {}
     reports = load_reports(plans_key)
+    # if the Notion query didn't include the checkbox, show neither ads view rather than the wrong one
+    ads_known = any("Runs Meta Ads" in c for c in raw.get("clients", []))
     for cid, info in by_client.items():
         c = info["row"]
         inv = [i for i in raw.get("invoices", []) if pid(i.get("Client")) == cid and i.get("Status") not in HIDE_INVOICE]
@@ -223,6 +228,8 @@ def build(raw, plans_key=None):
             "uploads": clean(c.get("Client Uploads (Shade)")),
             "email": clean(c.get("Email")),
             "card": c.get("Card Payments") == "__YES__",
+            "adsOn": (c.get("Runs Meta Ads") == "__YES__") if ads_known else None,
+            "adsPrice": c.get("Ads Fee") or ADS_PRICE,
             "plans": [{"title": clean(p.get("Plan")), "month": p.get("date:Month:start"), "edit": clean(p.get("Link")),
                        "aid": artifact_id(clean(p.get("Link"))),
                        "share": (SITE + share_key(artifact_id(clean(p.get("Link"))), plans_key)) if (plans_key and artifact_id(clean(p.get("Link")))) else None,
