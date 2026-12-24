@@ -13,7 +13,7 @@ Files whose content has not changed are left alone, so git only sees real update
 Files for clients whose key was removed are deleted.
 
 Usage: python3 scripts/portal_sync.py raw.json
-       python3 scripts/portal_sync.py --new-key "Business Name"   -> prints e.g. SHELLWORLD-7PgdIl8NIu8l
+       python3 scripts/portal_sync.py --new-key "Business Name"   -> prints e.g. EXAMPLECLIENT-xxxxxxxxxxxx
        python3 scripts/portal_sync.py --portal-id KEY              -> prints the Portal_ID a reset request carries
        python3 scripts/portal_sync.py --store-plan <planner artifact URL> plan.json <Plans Key>
            -> saves the read-only plan (from scripts/plan_export.mjs) so portals show it, plus a plan-only copy
@@ -24,8 +24,15 @@ Usage: python3 scripts/portal_sync.py raw.json
 Plan-only links (https://alanapro.com/portal#PLAN-…) open just one month's plan, with no invoices, contracts or
 other months, so Malia can share a plan with a client's whole team. Each plan gets its own key (derived from the
 Plans Key), stored in planshare/.
+       python3 scripts/portal_sync.py --apply-report <file with the Report text> <Admin Key> <Plans Key>
+           -> saves, updates or deletes one ad results report that Malia sent from her own portal view
+Ad reports: Malia's portal view encrypts each report with her Admin Key, so only her link can create, change or
+delete one. They are kept in adreports/, encrypted with the Plans Key (don't change that key, or saved reports can't
+be read). Each client's portal file only ever gets that client's own reports, without Malia's fee.
+Meta ads: the "Runs Meta Ads" checkbox in Notion decides what a client sees. On -> their Ad Results. Off -> a
+"Learn more about Meta ads" button and page. The page's monthly price is the client's "Ads Fee", else ADS_PRICE.
 raw.json may also carry "plans_key" (from Malia's Portal Link page in Notion) to include those plans.
-Portal links look like https://alanapro.com/portal#SHELLWORLD-7PgdIl8NIu8l
+Portal links look like https://alanapro.com/portal#EXAMPLECLIENT-xxxxxxxxxxxx
 """
 import base64, hashlib, hmac, json, os, re, sys
 from datetime import datetime, timezone
@@ -33,8 +40,14 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "portal")
+ADS_PRICE = 450  # Malia's standard monthly price for running Meta ads (set by Malia, 2026-12-24)
 PLANDATA = os.path.join(REPO, "plandata")  # read-only plan copies, encrypted with the Plans Key
 PLANSHARE = os.path.join(REPO, "planshare")  # plan-only copies, one key per plan (share links)
+ADREPORTS = os.path.join(REPO, "adreports")  # ad results reports, encrypted with the Plans Key
+REPORT_AAD = b"alanapro-ad-report-v1"
+REPORT_FIELDS = ["camp", "from", "to", "goal", "spend", "imp", "reach", "clicks", "res", "rev", "p3", "thru", "cust",
+                 "aov", "margin", "bench", "fee", "next", "cmp"]
+REPORT_PRIVATE = ["fee"]  # only in Malia's own view
 SITE = "https://alanapro.com/portal#"
 
 
@@ -85,6 +98,63 @@ def store_plan(url, plan_path, plans_key):
     json.dump({"v": 1, "iv": b64(iv2), "ct": b64(ct2)}, open(os.path.join(PLANSHARE, file_id(sk) + ".json"), "w"))
     print("stored plan for", aid, "· plan-only link:", SITE + sk)
 
+
+def report_file(rid):
+    return os.path.join(ADREPORTS, hashlib.sha256(("alanapro-adreport:" + rid).encode()).hexdigest()[:32] + ".json")
+
+
+def read_report(path, plans_key):
+    d = json.load(open(path))
+    return json.loads(AESGCM(enc_key(plans_key)).decrypt(base64.b64decode(d["iv"]), base64.b64decode(d["ct"]), REPORT_AAD))
+
+
+def apply_report(blob_path, admin_key, plans_key):
+    """One report sent from Malia's portal view. Text = base64(12-byte iv + AES-GCM ciphertext) made with the Admin Key."""
+    try:
+        raw = base64.b64decode(re.sub(r"\s+", "", open(blob_path).read()), validate=True)
+        r = json.loads(AESGCM(enc_key(admin_key)).decrypt(raw[:12], raw[12:], REPORT_AAD))
+    except Exception:
+        sys.exit("REJECTED: not made with Malia's link, or not copied exactly")
+    rid, cid, ts = r.get("id"), pid(r.get("cid")), r.get("ts")
+    if not (isinstance(rid, str) and re.fullmatch(r"[0-9a-f]{16,32}", rid) and cid and isinstance(ts, int)):
+        sys.exit("REJECTED: incomplete report")
+    os.makedirs(ADREPORTS, exist_ok=True)
+    dest = report_file(rid)
+    if os.path.exists(dest):
+        old = read_report(dest, plans_key)
+        if old["cid"] != cid:
+            sys.exit("REJECTED: this report belongs to another client")
+        if old["ts"] >= ts:  # late or repeated email
+            print("already up to date", cid)
+            return
+    keep = {"id": rid, "cid": cid, "ts": ts}
+    if r.get("deleted"):
+        keep["deleted"] = True  # stays as a marker, so a late email can't bring it back
+    else:
+        keep.update({k: str(r[k])[:1000] for k in REPORT_FIELDS if r.get(k) not in (None, "")})
+    iv = os.urandom(12)
+    ct = AESGCM(enc_key(plans_key)).encrypt(iv, json.dumps(keep, ensure_ascii=False).encode(), REPORT_AAD)
+    json.dump({"v": 1, "iv": b64(iv), "ct": b64(ct)}, open(dest, "w"))
+    print("deleted" if r.get("deleted") else "saved", cid)
+
+
+def load_reports(plans_key):
+    """{client id: [report, ...]} newest first."""
+    out = {}
+    if not (plans_key and os.path.isdir(ADREPORTS)):
+        return out
+    for f in sorted(os.listdir(ADREPORTS)):
+        if not f.endswith(".json"):
+            continue
+        # A report that can't be read stops the build, so it can't silently vanish from a client's portal.
+        r = read_report(os.path.join(ADREPORTS, f), plans_key)
+        if not r.get("deleted"):
+            out.setdefault(r.pop("cid"), []).append(r)
+    for v in out.values():
+        v.sort(key=lambda r: (r.get("to") or r.get("from") or "", r["ts"]), reverse=True)
+    return out
+
+
 HIDE_INVOICE = {"Draft", "Send", "VOID"}
 HIDE_CONTRACT = {"Draft"}
 
@@ -133,6 +203,9 @@ def build(raw, plans_key=None):
             by_client[cid] = {"key": key if on else None, "row": c}
 
     out = {}
+    reports = load_reports(plans_key)
+    # if the Notion query didn't include the checkbox, show neither ads view rather than the wrong one
+    ads_known = any("Runs Meta Ads" in c for c in raw.get("clients", []))
     for cid, info in by_client.items():
         c = info["row"]
         inv = [i for i in raw.get("invoices", []) if pid(i.get("Client")) == cid and i.get("Status") not in HIDE_INVOICE]
@@ -155,6 +228,8 @@ def build(raw, plans_key=None):
             "uploads": clean(c.get("Client Uploads (Shade)")),
             "email": clean(c.get("Email")),
             "card": c.get("Card Payments") == "__YES__",
+            "adsOn": (c.get("Runs Meta Ads") == "__YES__") if ads_known else None,
+            "adsPrice": ADS_PRICE if c.get("Ads Fee") is None else c["Ads Fee"],
             "plans": [{"title": clean(p.get("Plan")), "month": p.get("date:Month:start"), "edit": clean(p.get("Link")),
                        "aid": artifact_id(clean(p.get("Link"))),
                        "share": (SITE + share_key(artifact_id(clean(p.get("Link"))), plans_key)) if (plans_key and artifact_id(clean(p.get("Link")))) else None,
@@ -188,10 +263,19 @@ def build(raw, plans_key=None):
                 ] if val],
             } for p in pro],
         })
+        out[cid][1]["cid"] = cid  # cid and portal are for Malia's view only (removed from client files below)
+        out[cid][1]["portal"] = bool(info["key"])
+        if reports.get(cid):
+            out[cid][1]["reports"] = reports[cid]
     admin = sorted((json.loads(json.dumps(v[1])) for v in out.values()), key=lambda p: (p.get("business") or p.get("name") or "").lower())
     for key, payload in out.values():
         for pl in payload["plans"]:
             pl.pop("edit", None)  # clients never get the planner link, only the read-only plan
+        payload.pop("cid")
+        payload.pop("portal")
+        for r in payload.get("reports", []):
+            for k in REPORT_PRIVATE:
+                r.pop(k, None)
     portals = {cid: v for cid, v in out.items() if v[0]}
     return portals, admin
 
@@ -241,6 +325,8 @@ if __name__ == "__main__":
         print(new_key(" ".join(sys.argv[2:])))
     elif sys.argv[1] == "--store-plan":
         store_plan(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif sys.argv[1] == "--apply-report":
+        apply_report(*sys.argv[2:5])
     elif sys.argv[1] == "--share-link":
         print(SITE + share_key(artifact_id(sys.argv[2]) or sys.argv[2], sys.argv[3]))
     elif sys.argv[1] == "--share-id":
