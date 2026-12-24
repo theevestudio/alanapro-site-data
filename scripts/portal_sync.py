@@ -40,7 +40,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "portal")
-ADS_PRICE = None  # Malia's standard monthly price for running Meta ads. None -> the page says to ask her.
+ADS_PRICE = 450  # Malia's standard monthly price for running Meta ads (set by Malia, 2026-12-24)
 PLANDATA = os.path.join(REPO, "plandata")  # read-only plan copies, encrypted with the Plans Key
 PLANSHARE = os.path.join(REPO, "planshare")  # plan-only copies, one key per plan (share links)
 ADREPORTS = os.path.join(REPO, "adreports")  # ad results reports, encrypted with the Plans Key
@@ -229,7 +229,7 @@ def build(raw, plans_key=None):
             "email": clean(c.get("Email")),
             "card": c.get("Card Payments") == "__YES__",
             "adsOn": (c.get("Runs Meta Ads") == "__YES__") if ads_known else None,
-            "adsPrice": c.get("Ads Fee") or ADS_PRICE,
+            "adsPrice": ADS_PRICE if c.get("Ads Fee") is None else c["Ads Fee"],
             "plans": [{"title": clean(p.get("Plan")), "month": p.get("date:Month:start"), "edit": clean(p.get("Link")),
                        "aid": artifact_id(clean(p.get("Link"))),
                        "share": (SITE + share_key(artifact_id(clean(p.get("Link"))), plans_key)) if (plans_key and artifact_id(clean(p.get("Link")))) else None,
