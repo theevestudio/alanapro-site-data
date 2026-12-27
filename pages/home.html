@@ -100,6 +100,9 @@
   #aph .r-name{font-size:clamp(30px,3vw,40px); font-weight:900; margin-top:6px; line-height:1.05}
   #aph .r-price{font-size:52px; font-weight:900; color:var(--pink); margin-top:14px; line-height:1}
   #aph .r-price span{font-size:18px; color:var(--mist)}
+  #aph .r-break{font-size:14px; color:var(--mist); margin-top:10px; line-height:1.5}
+  #aph .r-drone{font-size:14px; color:#e6e6ea; margin-top:6px}
+  #aph .r-drone b{color:var(--pink)}
   #aph .r-list{list-style:none; padding:0; margin:22px 0 0}
   #aph .r-list li{position:relative; padding:9px 0 9px 28px; border-top:1px solid rgba(255,255,255,.1); font-size:15px; color:#e6e6ea}
   #aph .r-list li::before{content:""; position:absolute; left:4px; top:16px; width:10px; height:10px; border-radius:50%; background:var(--pink)}
@@ -276,7 +279,7 @@
     <div class="finder-box">
       <div>
         <h2 class="sec-title">Find your package in 30 seconds.</h2>
-        <p class="sec-sub">Answer three quick questions and see exactly what fits, and what it costs, before you apply.</p>
+        <p class="sec-sub">Answer five quick questions and see exactly what fits, and what it costs, before you apply.</p>
 
         <div class="q" data-q="type">
           <div class="q-label">What kind of business are you?</div>
@@ -307,6 +310,24 @@
             <button class="opt" type="button" data-v="me">Post them for me<small>I handle scheduling and posting too</small></button>
           </div>
         </div>
+
+        <div class="q" data-q="statics">
+          <div class="q-label">Want photo posts too?</div>
+          <div class="q-opts">
+            <button class="opt" type="button" data-v="0">No thanks<small>Videos only</small></button>
+            <button class="opt" type="button" data-v="4">4 photo posts<small>+$240 a month</small></button>
+            <button class="opt" type="button" data-v="8">8 photo posts<small>+$440 a month</small></button>
+            <button class="opt" type="button" data-v="12">12 photo posts<small>+$600 a month</small></button>
+          </div>
+        </div>
+
+        <div class="q" data-q="drone">
+          <div class="q-label">Want drone footage?</div>
+          <div class="q-opts">
+            <button class="opt" type="button" data-v="no">No thanks</button>
+            <button class="opt" type="button" data-v="yes">Yes, add drone<small>Starts at $175 an hour</small></button>
+          </div>
+        </div>
       </div>
 
       <div class="result" id="aph-result" aria-live="polite">
@@ -323,7 +344,7 @@
             <tr><td>12 (3 times a week)</td><td><b>$2,700</b>/mo</td><td><b>$3,200</b>/mo</td></tr>
           </tbody>
         </table>
-        <p class="all-extra">Every plan includes the Rella client membership ($45/mo) so you can see your calendar and approve videos from your phone. Filmed something yourself? I'll edit it for $50 a reel. One-time projects: a single filmed and edited reel is $250, event coverage starts at $650.</p>
+        <p class="all-extra">Every plan includes the Rella client membership ($45/mo) so you can see your calendar and approve videos from your phone. Add photo posts: 4 for $240/mo, 8 for $440/mo, 12 for $600/mo. Drone footage starts at $175/hr. Filmed something yourself? I'll edit it for $50 a reel. One-time projects: a single filmed and edited reel is $250, event coverage starts at $650.</p>
       </div>
     </div>
   </div>
@@ -466,6 +487,7 @@
     self: ["I script, film and edit every video", "Captions and hashtags written for you", "Finished videos delivered for you to post", "Approve everything from your phone in Rella"],
     me:   ["I script, film and edit every video", "Captions, hashtags and posting handled for you", "Scheduling across your platforms", "Monthly performance recap", "Approve everything from your phone in Rella"]
   };
+  var STATIC = { 0:0, 4:240, 8:440, 12:600 };
   var TYPE = { "Real Estate":"agents", "Small Business":"local businesses", "Restaurant":"restaurants", "Marine":"charters and marine businesses", "Wellness":"wellness and beauty brands", "Creator":"creators", "Other":"businesses like yours" };
   var ans = {};
   root.querySelectorAll(".q").forEach(function(q){
@@ -482,8 +504,8 @@
   function money(n){ return "$" + n.toLocaleString("en-US"); }
   function showResult(){
     var box = document.getElementById("aph-result");
-    if (!ans.type || !ans.freq || !ans.post) {
-      var left = ["type","freq","post"].filter(function(k){ return !ans[k]; }).length;
+    if (!ans.type || !ans.freq || !ans.post || !ans.statics || !ans.drone) {
+      var left = ["type","freq","post","statics","drone"].filter(function(k){ return !ans[k]; }).length;
       box.innerHTML = '<div class="result-empty"><b>' + (left === 1 ? "One more answer." : left + " more answers.") + '</b>Your package shows up here as soon as you finish.</div>';
       return;
     }
@@ -491,14 +513,22 @@
     var list = (ans.freq === "12" && ans.post === "me") ? INCL.me.concat(["Stories and full account management", "Monthly strategy call"]) : INCL[ans.post];
     if (ans.freq === "12" && ans.post === "self") list = list.concat(["Monthly content calendar and strategy call"]);
     if (ans.freq === "8") list = list.concat(["Monthly content calendar"]);
-    try { localStorage.setItem("ap_pkg", p[0]); } catch(e){}
+    var st = +ans.statics, stPrice = STATIC[st] || 0, total = p[1] + stPrice, drone = ans.drone === "yes";
+    if (st) list = list.concat([st + " photo posts a month, designed for you"]);
+    if (drone) list = list.concat(["Drone footage on your film days"]);
+    var addons = [];
+    if (st) addons.push(st + " photo posts/mo (+" + money(stPrice) + "/mo)");
+    if (drone) addons.push("Drone footage (from $175/hr)");
+    try { localStorage.setItem("ap_pkg", p[0]); localStorage.setItem("ap_addons", addons.join("; ")); } catch(e){}
     box.innerHTML =
       '<div class="r-for">Recommended for ' + TYPE[ans.type] + '</div>' +
       '<div class="r-name">' + p[0] + '</div>' +
-      '<div class="r-price">' + money(p[1]) + '<span>/month</span></div>' +
+      '<div class="r-price">' + money(total) + '<span>/month</span></div>' +
+      (st ? '<div class="r-break">' + ans.freq + ' videos ' + money(p[1]) + ' + ' + st + ' photo posts ' + money(stPrice) + '</div>' : '') +
+      (drone ? '<div class="r-drone">Drone footage: <b>starts at $175/hr</b>, billed separately</div>' : '') +
       '<ul class="r-list">' + list.map(function(i){ return "<li>" + i + "</li>"; }).join("") + '</ul>' +
       '<div class="r-note">Plus the Rella client membership, $45/month. Month to month, cancel with 30 days’ notice.</div>' +
-      '<div class="r-cta"><a class="btn btn-pink" href="/work-with-me?package=' + encodeURIComponent(p[0]) + '">Apply for ' + p[0] + '</a></div>' +
+      '<div class="r-cta"><a class="btn btn-pink" href="/work-with-me?package=' + encodeURIComponent(p[0]) + (addons.length ? '&addons=' + encodeURIComponent(addons.join("; ")) : '') + '">Apply for ' + p[0] + '</a></div>' +
       '<div class="r-help">Your package will already be selected on the application.</div>';
   }
   var tg = document.getElementById("aph-all-toggle"), all = document.getElementById("aph-all");

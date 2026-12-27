@@ -290,6 +290,7 @@
               </optgroup>
             </select>
             <div class="pkg-note" id="apw-pkg-note"></div>
+            <input type="hidden" name="Add-ons" id="f-addons" value="">
             <p class="pkg-help">Need help choosing? <a href="/#aph-finder">Use the 30-second package finder</a>. Every monthly plan includes the Rella client membership ($45/mo).</p>
           </div>
         </div>
@@ -384,6 +385,14 @@
       }
     }
   }
+  var addons = "";
+  try { addons = new URLSearchParams(location.search).get("addons") || localStorage.getItem("ap_addons") || ""; } catch(e){}
+  if (addons) {
+    document.getElementById("f-addons").value = addons;
+    var an = document.getElementById("apw-pkg-note");
+    an.textContent = (an.textContent ? an.textContent + " " : "") + "Add-ons: " + addons + ".";
+    an.classList.add("on");
+  }
 
   /* validation per step */
   function val(n){ var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; }
@@ -457,7 +466,7 @@
       });
   }
   function finish(){
-    try { localStorage.removeItem("ap_pkg"); } catch(e){}
+    try { localStorage.removeItem("ap_pkg"); localStorage.removeItem("ap_addons"); } catch(e){}
     var first = val("Full Name").split(" ")[0];
     if (first) document.getElementById("apw-thanks").textContent = "Thanks, " + first + ". You're in.";
     document.getElementById("apw-main").style.display = "none";
