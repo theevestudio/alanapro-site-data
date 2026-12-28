@@ -1,0 +1,225 @@
+<!-- ALANA PRO — "Find your package in 30 seconds" (shared by the homepage and Work With Me) -->
+<div id="apf2">
+<style>
+  #apf2{
+    --pink:#fd0182; --blush:#ffe3f0; --night:#141416; --ink:#1a1a1a; --paper:#fff;
+    --mist:#b4b4bc; --muted:#6b6b76;
+    --display:"pragmatica","Pragmatica","Pragmatica Black","Helvetica Neue",Arial,sans-serif;
+    position:relative; width:100vw; margin-left:calc(50% - 50vw); background:var(--night); color:#fff;
+    font-family:var(--display) !important; -webkit-font-smoothing:antialiased;
+  }
+  #apf2 *{box-sizing:border-box; font-family:var(--display) !important}
+  #apf2 h2,#apf2 p{margin:0; text-transform:none !important; letter-spacing:normal}
+  #apf2 h2{font-weight:900 !important; line-height:1.02; color:var(--ink) !important}
+  #apf2 p{font-weight:400; line-height:1.6}
+  #apf2 a{text-decoration:none}
+  #apf2 .wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+  #apf2 .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:10px 30px; text-align:center;
+    border-radius:999px; font-weight:900 !important; font-size:17px; cursor:pointer; border:2px solid transparent;
+    transition:transform .15s ease, background .15s ease, color .15s ease}
+  #apf2 .btn-pink{background:var(--pink); color:#fff !important}
+  #apf2 .btn-pink:hover{background:#ff2a98; transform:translateY(-1px)}
+  #apf2 a:focus-visible,#apf2 button:focus-visible{outline:3px solid #fff; outline-offset:3px}
+  #apf2 .sec-title{font-size:clamp(34px,5.2vw,64px)}
+  #apf2 .sec-sub{font-size:18px; color:var(--mist); max-width:56ch; margin-top:16px}
+  #apf2 .finder{padding:90px 0}
+  #apf2 .finder-box{background:var(--paper); color:var(--ink); border-radius:32px; padding:clamp(28px,4vw,56px); display:grid; grid-template-columns:1fr 1fr; gap:48px}
+  #apf2 .finder-box .sec-title{color:var(--ink); font-size:clamp(32px,4.2vw,52px)}
+  #apf2 .finder-box .sec-sub{color:var(--muted)}
+  #apf2 .q{margin-top:30px}
+  #apf2 .q-label{font-weight:900; font-size:17px}
+  #apf2 .q-opts{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+  #apf2 .opt{border:2px solid #e3e3e8; background:#fff; color:var(--ink); border-radius:16px; padding:13px 16px; font-size:15px; font-weight:900 !important;
+    cursor:pointer; text-align:left; transition:border-color .15s ease, background .15s ease}
+  #apf2 .opt small{display:block; font-weight:400 !important; color:var(--muted); font-size:13px; margin-top:3px}
+  #apf2 .opt:hover{border-color:#ffb3d7}
+  #apf2 .opt[aria-pressed="true"]{border-color:var(--pink); background:var(--blush)}
+  #apf2 .result{background:var(--ink); color:#fff; border-radius:26px; padding:34px; display:flex; flex-direction:column; min-height:100%}
+  #apf2 .result-empty{margin:auto 0; color:var(--mist); font-size:17px}
+  #apf2 .result-empty b{display:block; color:#fff; font-size:26px; font-weight:900; margin-bottom:10px; line-height:1.15}
+  #apf2 .r-for{font-size:14px; color:var(--mist)}
+  #apf2 .r-name{font-size:clamp(30px,3vw,40px); font-weight:900; margin-top:6px; line-height:1.05}
+  #apf2 .r-price{font-size:52px; font-weight:900; color:var(--pink); margin-top:14px; line-height:1}
+  #apf2 .r-price span{font-size:18px; color:var(--mist)}
+  #apf2 .r-break{font-size:14px; color:var(--mist); margin-top:10px; line-height:1.5}
+  #apf2 .r-drone{font-size:14px; color:#e6e6ea; margin-top:6px}
+  #apf2 .r-drone b{color:var(--pink)}
+  #apf2 .r-list{list-style:none; padding:0; margin:22px 0 0}
+  #apf2 .r-list li{position:relative; padding:9px 0 9px 28px; border-top:1px solid rgba(255,255,255,.1); font-size:15px; color:#e6e6ea}
+  #apf2 .r-list li::before{content:""; position:absolute; left:4px; top:16px; width:10px; height:10px; border-radius:50%; background:var(--pink)}
+  #apf2 .r-note{font-size:13px; color:var(--mist); margin-top:16px}
+  #apf2 .r-cta{margin-top:24px}
+  #apf2 .r-cta .btn{width:100%}
+  #apf2 .r-help{font-size:13px; color:var(--mist); margin-top:12px; text-align:center}
+  #apf2 .all-toggle{margin-top:34px; background:none; border:none; color:var(--pink); font-weight:900 !important; font-size:16px; cursor:pointer; padding:0}
+  #apf2 .all{display:none; margin-top:24px; grid-column:1/-1}
+  #apf2 .all.open{display:block}
+  #apf2 .all table{width:100%; border-collapse:collapse; font-size:15px}
+  #apf2 .all th,#apf2 .all td{text-align:left; padding:14px 12px; border-bottom:1px solid #ececf0}
+  #apf2 .all th{font-weight:900; color:var(--ink)}
+  #apf2 .all td{color:#444}
+  #apf2 .all td b{color:var(--pink)}
+  #apf2 .all-extra{margin-top:16px; font-size:14px; color:var(--muted)}
+  @media (max-width:900px){
+    #apf2 .finder-box{grid-template-columns:1fr; gap:28px}
+    #apf2 .all table{font-size:13px}
+    #apf2 .all th,#apf2 .all td{padding:10px 6px}
+  }
+  @media (max-width:520px){
+    #apf2 .wrap{padding:0 16px}
+    #apf2 .finder{padding-top:70px; padding-bottom:70px}
+  }
+</style>
+<section class="finder" id="aph-finder" aria-label="Find your package">
+  <div class="wrap">
+    <div class="finder-box">
+      <div>
+        <h2 class="sec-title">Find your package in 30 seconds.</h2>
+        <p class="sec-sub">Answer five quick questions and see exactly what fits, and what it costs, before you apply.</p>
+
+        <div class="q" data-q="type">
+          <div class="q-label">What kind of business are you?</div>
+          <div class="q-opts">
+            <button class="opt" type="button" data-v="Real Estate">Real estate</button>
+            <button class="opt" type="button" data-v="Small Business">Local business or shop</button>
+            <button class="opt" type="button" data-v="Restaurant">Restaurant or food</button>
+            <button class="opt" type="button" data-v="Marine">Charter or marine</button>
+            <button class="opt" type="button" data-v="Wellness">Wellness or beauty</button>
+            <button class="opt" type="button" data-v="Creator">Creator or personal brand</button>
+            <button class="opt" type="button" data-v="Other">Something else</button>
+          </div>
+        </div>
+
+        <div class="q" data-q="freq">
+          <div class="q-label">How often do you want to post?</div>
+          <div class="q-opts">
+            <button class="opt" type="button" data-v="4">Once a week<small>4 videos a month</small></button>
+            <button class="opt" type="button" data-v="8">Twice a week<small>8 videos a month</small></button>
+            <button class="opt" type="button" data-v="12">3 times a week<small>12 videos a month</small></button>
+          </div>
+        </div>
+
+        <div class="q" data-q="post">
+          <div class="q-label">Who posts the videos?</div>
+          <div class="q-opts">
+            <button class="opt" type="button" data-v="self">I'll post them myself<small>You get finished videos and captions</small></button>
+            <button class="opt" type="button" data-v="me">Post them for me<small>I handle scheduling and posting too</small></button>
+          </div>
+        </div>
+
+        <div class="q" data-q="statics">
+          <div class="q-label">Want photo posts too?</div>
+          <div class="q-opts">
+            <button class="opt" type="button" data-v="0">No thanks<small>Videos only</small></button>
+            <button class="opt" type="button" data-v="4">4 photo posts<small>+$240 a month</small></button>
+            <button class="opt" type="button" data-v="8">8 photo posts<small>+$440 a month</small></button>
+            <button class="opt" type="button" data-v="12">12 photo posts<small>+$600 a month</small></button>
+          </div>
+        </div>
+
+        <div class="q" data-q="drone">
+          <div class="q-label">Want drone footage?</div>
+          <div class="q-opts">
+            <button class="opt" type="button" data-v="no">No thanks</button>
+            <button class="opt" type="button" data-v="yes">Yes, add drone<small>Starts at $175 an hour</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result" id="apf2-result" aria-live="polite">
+        <div class="result-empty"><b>Your match shows up here.</b>Pick an answer for each question and I'll show you the package that fits.</div>
+      </div>
+
+      <button class="all-toggle" type="button" id="apf2-all-toggle" aria-expanded="false" aria-controls="apf2-all">See all packages and prices</button>
+      <div class="all" id="apf2-all">
+        <table>
+          <thead><tr><th>Videos a month</th><th>Content only<br><small style="font-weight:400;color:#6b6b76">I film and edit, you post</small></th><th>Full management<br><small style="font-weight:400;color:#6b6b76">I film, edit and post</small></th></tr></thead>
+          <tbody>
+            <tr><td>4 (once a week)</td><td><b>$1,100</b>/mo</td><td><b>$1,550</b>/mo</td></tr>
+            <tr><td>8 (twice a week)</td><td><b>$1,950</b>/mo</td><td><b>$2,400</b>/mo</td></tr>
+            <tr><td>12 (3 times a week)</td><td><b>$2,700</b>/mo</td><td><b>$3,200</b>/mo</td></tr>
+          </tbody>
+        </table>
+        <p class="all-extra">Every plan includes the Rella client membership ($45/mo) so you can see your calendar and approve videos from your phone. Add photo posts: 4 for $240/mo, 8 for $440/mo, 12 for $600/mo. Drone footage starts at $175/hr. Filmed something yourself? I'll edit it for $50 a reel. One-time projects: a single filmed and edited reel is $250, event coverage starts at $650.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root = document.getElementById("apf2");
+  /* package finder */
+  var PKG = {
+    self: { 4:["Content Starter",1100], 8:["Content Growth",1950], 12:["Content Premium",2700] },
+    me:   { 4:["Management Starter",1550], 8:["Management Growth",2400], 12:["Management Premium",3200] }
+  };
+  var INCL = {
+    self: ["I script, film and edit every video", "Captions and hashtags written for you", "Finished videos delivered for you to post", "Approve everything from your phone in Rella"],
+    me:   ["I script, film and edit every video", "Captions, hashtags and posting handled for you", "Scheduling across your platforms", "Monthly performance recap", "Approve everything from your phone in Rella"]
+  };
+  var STATIC = { 0:0, 4:240, 8:440, 12:600 };
+  var TYPE = { "Real Estate":"agents", "Small Business":"local businesses", "Restaurant":"restaurants", "Marine":"charters and marine businesses", "Wellness":"wellness and beauty brands", "Creator":"creators", "Other":"businesses like yours" };
+  var ans = {};
+  root.querySelectorAll(".q").forEach(function(q){
+    q.querySelectorAll(".opt").forEach(function(b){
+      b.setAttribute("aria-pressed","false");
+      b.addEventListener("click", function(){
+        q.querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        ans[q.getAttribute("data-q")] = b.getAttribute("data-v");
+        showResult();
+      });
+    });
+  });
+  function money(n){ return "$" + n.toLocaleString("en-US"); }
+  function showResult(){
+    var box = document.getElementById("apf2-result");
+    if (!ans.type || !ans.freq || !ans.post || !ans.statics || !ans.drone) {
+      var left = ["type","freq","post","statics","drone"].filter(function(k){ return !ans[k]; }).length;
+      box.innerHTML = '<div class="result-empty"><b>' + (left === 1 ? "One more answer." : left + " more answers.") + '</b>Your package shows up here as soon as you finish.</div>';
+      return;
+    }
+    var p = PKG[ans.post][ans.freq];
+    var list = (ans.freq === "12" && ans.post === "me") ? INCL.me.concat(["Stories and full account management", "Monthly strategy call"]) : INCL[ans.post];
+    if (ans.freq === "12" && ans.post === "self") list = list.concat(["Monthly content calendar and strategy call"]);
+    if (ans.freq === "8") list = list.concat(["Monthly content calendar"]);
+    var st = +ans.statics, stPrice = STATIC[st] || 0, total = p[1] + stPrice, drone = ans.drone === "yes";
+    if (st) list = list.concat([st + " photo posts a month, designed for you"]);
+    if (drone) list = list.concat(["Drone footage on your film days"]);
+    var addons = [];
+    if (st) addons.push(st + " photo posts/mo (+" + money(stPrice) + "/mo)");
+    if (drone) addons.push("Drone footage (from $175/hr)");
+    try { localStorage.setItem("ap_pkg", p[0]); localStorage.setItem("ap_addons", addons.join("; ")); } catch(e){}
+    box.innerHTML =
+      '<div class="r-for">Recommended for ' + TYPE[ans.type] + '</div>' +
+      '<div class="r-name">' + p[0] + '</div>' +
+      '<div class="r-price">' + money(total) + '<span>/month</span></div>' +
+      (st ? '<div class="r-break">' + ans.freq + ' videos ' + money(p[1]) + ' + ' + st + ' photo posts ' + money(stPrice) + '</div>' : '') +
+      (drone ? '<div class="r-drone">Drone footage: <b>starts at $175/hr</b>, billed separately</div>' : '') +
+      '<ul class="r-list">' + list.map(function(i){ return "<li>" + i + "</li>"; }).join("") + '</ul>' +
+      '<div class="r-note">Plus the Rella client membership, $45/month. Month to month, cancel with 30 days’ notice.</div>' +
+      '<div class="r-cta"><a class="btn btn-pink" href="/work-with-me?package=' + encodeURIComponent(p[0]) + (addons.length ? '&addons=' + encodeURIComponent(addons.join("; ")) : '') + '">Apply for ' + p[0] + '</a></div>' +
+      '<div class="r-help">Your package will already be selected on the application.</div>';
+    var a = box.querySelector(".r-cta a");
+    if (document.getElementById("f-pkg")) a.addEventListener("click", function(ev){
+      var sel = document.getElementById("f-pkg"), i, hit = -1;
+      for (i = 0; i < sel.options.length; i++) if (sel.options[i].text.indexOf(p[0]) === 0) { hit = i; break; }
+      if (hit < 0) return;
+      ev.preventDefault();
+      sel.selectedIndex = hit; sel.dispatchEvent(new Event("change", {bubbles:true}));
+      var ad = document.getElementById("f-addons"); if (ad) ad.value = addons.join("; ");
+      var note = document.getElementById("apw-pkg-note");
+      if (note) { note.textContent = "Selected from the package finder: " + p[0] + "." + (addons.length ? " Add-ons: " + addons.join("; ") + "." : "") + " You can change it anytime."; note.classList.add("on"); }
+      var f = document.getElementById("apw-main") || sel; f.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  }
+  var tg = document.getElementById("apf2-all-toggle"), all = document.getElementById("apf2-all");
+  tg.addEventListener("click", function(){
+    var open = all.classList.toggle("open");
+    tg.setAttribute("aria-expanded", open ? "true" : "false");
+    tg.textContent = open ? "Hide the price table" : "See all packages and prices";
+  });
+
+})();
+</script>
+</div>
