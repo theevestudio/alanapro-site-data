@@ -999,6 +999,11 @@ function foot(d,M,prev,S){const s=[];if(S.goal==='leads'&&d.money!=null)s.push('
     sel.addEventListener("change",function(){ try{ localStorage.setItem(PICK,sel.value); }catch(e){} renderAdmin(); signOut(); window.scrollTo(0,0); });
     add(bar,lb,sel);
     if(list.some(function(c){ return c.portal; })){ var mk=el("button","btn","+ Create ad report"); mk.type="button"; mk.style.cssText="border:none;cursor:pointer;margin-top:4px"; mk.addEventListener("click",function(){ AR.edit(cur,null); }); bar.appendChild(mk); }
+    // package finder usage on alanapro.com (anonymous counts)
+    var fs=el("div",null,"Package finder: loading…"); fs.style.cssText="font-size:13px;color:#b4b4bc;margin-top:2px"; bar.appendChild(fs);
+    var FK=["finder-started","finder-finished","finder-apply"];
+    Promise.all(FK.map(function(k){ return fetch("https://abacus.jasoncameron.dev/get/alanapro-site/"+k).then(function(r){ return r.json(); }).then(function(j){ return +j.value||0; }).catch(function(){ return 0; }); }))
+      .then(function(v){ fs.textContent="Package finder: "+v[0]+" started · "+v[1]+" finished · "+v[2]+" clicked Apply"; });
     root.insertBefore(bar,root.firstChild);
   }
 

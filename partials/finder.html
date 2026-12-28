@@ -81,7 +81,7 @@
       <div>
         <h2 class="sec-title">Find your package in 30 seconds.</h2>
         <p class="sec-sub">Answer five quick questions and see exactly what fits, and what it costs, before you apply.</p>
-        <p class="privacy">🔒 Your answers stay private. Nothing is sent to me unless you apply.</p>
+        <p class="privacy">🔒 Your answers are anonymous. I only see who you are if you apply.</p>
 
         <div class="q" data-q="type">
           <div class="q-label">What kind of business are you?</div>
@@ -165,6 +165,9 @@
   };
   var STATIC = { 0:0, 4:240, 8:440, 12:600 };
   var TYPE = { "Real Estate":"agents", "Small Business":"local businesses", "Restaurant":"restaurants", "Marine":"charters and marine businesses", "Wellness":"wellness and beauty brands", "Creator":"creators", "Other":"businesses like yours" };
+  // anonymous usage counts (just numbers, no answers or personal info) for Malia's portal
+  var COUNT = "https://abacus.jasoncameron.dev/hit/alanapro-site/", sent = {};
+  function count(k){ if (sent[k]) return; sent[k] = 1; try { fetch(COUNT + k, {mode:"cors", keepalive:true}).catch(function(){}); } catch(e){} }
   var ans = {};
   root.querySelectorAll(".q").forEach(function(q){
     q.querySelectorAll(".opt").forEach(function(b){
@@ -173,6 +176,7 @@
         q.querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed","false"); });
         b.setAttribute("aria-pressed","true");
         ans[q.getAttribute("data-q")] = b.getAttribute("data-v");
+        count("finder-started");
         showResult();
       });
     });
@@ -189,6 +193,7 @@
     var list = (ans.freq === "12" && ans.post === "me") ? INCL.me.concat(["Stories and full account management", "Monthly strategy call"]) : INCL[ans.post];
     if (ans.freq === "12" && ans.post === "self") list = list.concat(["Monthly content calendar and strategy call"]);
     if (ans.freq === "8") list = list.concat(["Monthly content calendar"]);
+    count("finder-finished");
     var st = +ans.statics, stPrice = STATIC[st] || 0, total = p[1] + stPrice, drone = ans.drone === "yes";
     if (st) list = list.concat([st + " <b>Statics</b> a month, designed for you"]);
     if (drone) list = list.concat(["Drone footage on your film days"]);
@@ -207,6 +212,7 @@
       '<div class="r-cta"><a class="btn btn-pink" href="/work-with-me?package=' + encodeURIComponent(p[0]) + (addons.length ? '&addons=' + encodeURIComponent(addons.join("; ")) : '') + '">Apply for ' + p[0] + '</a></div>' +
       '<div class="r-help">Your package will already be selected on the application.</div>';
     var a = box.querySelector(".r-cta a");
+    a.addEventListener("click", function(){ count("finder-apply"); });
     if (document.getElementById("f-pkg")) a.addEventListener("click", function(ev){
       var sel = document.getElementById("f-pkg"), i, hit = -1;
       for (i = 0; i < sel.options.length; i++) if (sel.options[i].text.indexOf(p[0]) === 0) { hit = i; break; }
