@@ -64,6 +64,9 @@
   #apf2 .all th{font-weight:900; color:var(--ink)}
   #apf2 .all td{color:#444}
   #apf2 .all td b{color:var(--pink)}
+  #apf2 .all-h{margin:38px 0 6px; font-size:19px; font-weight:900 !important; color:var(--ink)}
+  #apf2 .all td small{display:block; font-size:13px; color:#6b6b76; margin-top:2px}
+  #apf2 .all-h + table th:last-child,#apf2 .all-h + table td:last-child{width:34%}
   #apf2 .all-extra{margin-top:16px; font-size:14px; color:var(--muted)}
   @media (max-width:900px){
     #apf2 .finder-box{grid-template-columns:1fr; gap:28px}
@@ -146,7 +149,36 @@
             <tr><td>12 (3 times a week)</td><td><b>$2,700</b>/mo</td><td><b>$3,200</b>/mo</td></tr>
           </tbody>
         </table>
-        <p class="all-extra">Every plan includes the Rella client membership ($45/mo) so you can see your calendar and approve your Reels from your phone. Add <b>Statics</b>: 4 for $240/mo, 8 for $440/mo, 12 for $600/mo. Drone footage starts at $175/hr. Filmed something yourself? I'll edit it for $50 a reel. One-time projects: a single filmed and edited reel is $250, event coverage starts at $650.</p>
+        <p class="all-extra">Every monthly package includes the Rella client membership ($45/mo) so you can see your calendar and approve your Reels from your phone.</p>
+
+        <h3 class="all-h">Add statics to your package</h3>
+        <table>
+          <thead><tr><th>Statics a month</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>4 (once a week)</td><td><b>$240</b>/mo</td></tr>
+            <tr><td>8 (twice a week)</td><td><b>$440</b>/mo</td></tr>
+            <tr><td>12 (3 times a week)</td><td><b>$600</b>/mo</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="all-h">Other add-ons for your package</h3>
+        <table>
+          <thead><tr><th>Add-on</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Drone footage<small>On your film days</small></td><td>From <b>$175</b>/hr</td></tr>
+            <tr><td>Editing a Reel you filmed<small>You send the footage, I edit it</small></td><td><b>$50</b> a Reel</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="all-h">One-time projects</h3>
+        <table>
+          <thead><tr><th>Project</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Single Reel<small>Filmed and edited, no monthly package needed</small></td><td><b>$250</b></td></tr>
+            <tr><td>Event coverage, half day<small>Up to 4 hours of filming and 1 highlight Reel</small></td><td><b>$650</b></td></tr>
+            <tr><td>Event coverage, full day<small>Up to 8 hours of filming and 2 highlight Reels</small></td><td><b>$1,200</b></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -229,7 +261,7 @@
   tg.addEventListener("click", function(){
     var open = all.classList.toggle("open");
     tg.setAttribute("aria-expanded", open ? "true" : "false");
-    tg.textContent = open ? "Hide the price table" : "See all packages and prices";
+    tg.textContent = open ? "Hide the price tables" : "See all packages and prices";
   });
 
 })();
