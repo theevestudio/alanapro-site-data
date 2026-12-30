@@ -2,7 +2,8 @@
 """Build the encrypted client-portal files for alanapro.com/portal.
 
 Input: one JSON file holding the raw Notion query rows:
-  {"admin_key": "MALIA-…", "clients": [...], "invoices": [...], "contracts": [...], "proposals": [...], "plans": [...]}
+  {"admin_key": "MALIA-…", "clients": [...], "invoices": [...], "contracts": [...], "proposals": [...], "plans": [...],
+   "campaigns": [...]}
 admin_key (optional) builds Malia's own link, which can switch between every Active client's portal.
 (column names exactly as the Notion SQL queries return them).
 
@@ -30,7 +31,10 @@ Ad reports: Malia's portal view encrypts each report with her Admin Key, so only
 delete one. They are kept in adreports/, encrypted with the Plans Key (don't change that key, or saved reports can't
 be read). Each client's portal file only ever gets that client's own reports, without Malia's fee.
 Meta ads: the "Runs Meta Ads" checkbox in Notion decides what a client sees. On -> their Ad Results. Off -> a
-"Learn more about Meta ads" button and page. The page's monthly price is the client's "Ads Fee", else ADS_PRICE.
+"Learn more about Meta ads" button and page with the standard prices. A client running ads also sees each campaign,
+its dates, Malia's fee and the ad spend that goes to Meta. That comes from "Ads Package", "Ads Start" (first paid day;
+free before it) and "Ads Fee" (only if different from the package price) on the client's row, and from the Ad Campaigns
+rows in raw["campaigns"]. Campaigns with Status "Draft" stay hidden.
 raw.json may also carry "plans_key" (from Malia's Portal Link page in Notion) to include those plans.
 Portal links look like https://alanapro.com/portal#EXAMPLECLIENT-xxxxxxxxxxxx
 """
@@ -40,7 +44,8 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "portal")
-ADS_PRICE = 450  # Malia's standard monthly price for running Meta ads (set by Malia, 2026-12-24)
+# Malia's monthly Meta ads packages (set by Malia, 2026-12-30). Same prices as pages/meta-ads.html and ADS in pages/portal.html.
+ADS_PACKAGES = {"Ads Starter": 500, "Ads Growth": 900, "Ads Premium": 1300}
 PLANDATA = os.path.join(REPO, "plandata")  # read-only plan copies, encrypted with the Plans Key
 PLANSHARE = os.path.join(REPO, "planshare")  # plan-only copies, one key per plan (share links)
 ADREPORTS = os.path.join(REPO, "adreports")  # ad results reports, encrypted with the Plans Key
@@ -190,6 +195,30 @@ def clean(s):
     return (s or "").strip() or None
 
 
+def ads_for(c, rows):
+    """What the portal shows about a client's ads: Malia's fee, and each campaign with its own ad spend."""
+    pack = clean(c.get("Ads Package"))
+    rows = [a for a in rows if a.get("Status") != "Draft"]
+    if c.get("Runs Meta Ads") != "__YES__" and not rows:
+        return None
+    rows.sort(key=lambda a: (a.get("date:Dates:start") or "9999", a.get("Campaign") or ""))
+    return {
+        "package": pack,
+        "fee": c["Ads Fee"] if c.get("Ads Fee") is not None else ADS_PACKAGES.get(pack),
+        "start": (clean(c.get("date:Ads Start:start")) or "")[:10] or None,
+        "campaigns": [{
+            "name": clean(a.get("Campaign")),
+            "goal": clean(a.get("Goal")),
+            "status": a.get("Status"),
+            "start": (a.get("date:Dates:start") or "")[:10] or None,
+            "end": (a.get("date:Dates:end") or a.get("date:Dates:start") or "")[:10] or None,
+            "budget": a.get("Ad Budget"),
+            "spent": a.get("Spent"),
+            "fee": a.get("Management Fee"),
+        } for a in rows],
+    }
+
+
 def build(raw, plans_key=None):
     """Returns (client_portals, admin_clients).
     client_portals: {cid: (key, payload)} for clients with Website Portal on and a Portal Key.
@@ -229,7 +258,7 @@ def build(raw, plans_key=None):
             "email": clean(c.get("Email")),
             "card": c.get("Card Payments") == "__YES__",
             "adsOn": (c.get("Runs Meta Ads") == "__YES__") if ads_known else None,
-            "adsPrice": ADS_PRICE if c.get("Ads Fee") is None else c["Ads Fee"],
+            "ads": ads_for(c, [a for a in raw.get("campaigns", []) if pid(a.get("Client")) == cid]),
             "plans": [{"title": clean(p.get("Plan")), "month": p.get("date:Month:start"), "edit": clean(p.get("Link")),
                        "aid": artifact_id(clean(p.get("Link"))),
                        "share": (SITE + share_key(artifact_id(clean(p.get("Link"))), plans_key)) if (plans_key and artifact_id(clean(p.get("Link")))) else None,

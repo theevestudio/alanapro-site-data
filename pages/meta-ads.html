@@ -1,0 +1,412 @@
+<!-- ALANA PRO — META ADS. Loaded automatically by the snippet in the Squarespace Code Block on /meta-ads.
+     Ads prices live in the P object in the script below, and in ADS in pages/portal.html. Change both together. -->
+<div id="apm">
+<style>
+  #apm{
+    --pink:#fd0182; --blush:#ffe3f0; --night:#141416; --ink:#1a1a1a; --paper:#fff;
+    --mist:#b4b4bc; --muted:#6b6b76; --line:rgba(255,255,255,.12); --field:#f4f4f7; --edge:#e3e3e8;
+    --display:"pragmatica","Pragmatica","Pragmatica Black","Helvetica Neue",Arial,sans-serif;
+    position:relative; width:100vw; margin-left:calc(50% - 50vw); background:var(--night); color:#fff;
+    font-family:var(--display) !important; -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+  #apm *{box-sizing:border-box; font-family:var(--display) !important}
+  #apm h1,#apm h2,#apm h3,#apm p{margin:0; text-transform:none !important; letter-spacing:normal}
+  #apm h1,#apm h2,#apm h3{font-weight:900 !important; line-height:1.04; color:#fff !important}
+  #apm p{font-weight:400; line-height:1.6; color:inherit}
+  #apm a{text-decoration:none}
+  #apm .wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+  #apm .title{font-size:clamp(34px,4.8vw,60px)}
+  #apm .sub{font-size:18px; color:var(--mist); max-width:56ch; margin-top:16px}
+  #apm .btn{display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:10px 30px; border-radius:999px;
+    font-weight:900 !important; font-size:17px; cursor:pointer; border:2px solid transparent; text-align:center; transition:background .15s ease}
+  #apm .btn-pink{background:var(--pink); color:#fff !important}
+  #apm .btn-pink:hover{background:#ff2a98}
+  #apm .btn-pink:disabled{opacity:.6; cursor:wait}
+  #apm :is(a,button,input,textarea,summary):focus-visible{outline:3px solid var(--pink); outline-offset:3px}
+  #apm .btn-pink:focus-visible{outline-color:#fff}
+  #apm .form .btn-pink:focus-visible{outline-color:var(--ink)}
+  #apm [hidden]{display:none !important}
+
+  /* top */
+  #apm .hero{padding:70px 0 90px}
+  #apm .hero .wrap{display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:center}
+  #apm .hero h1{font-size:clamp(42px,6vw,84px); line-height:.98; max-width:12ch}
+  #apm .hero h1 span{color:var(--pink) !important}
+  #apm .hero .sub{font-size:19px; color:#e3e3e8; max-width:46ch; margin-top:22px}
+  #apm .hero .btn{margin-top:32px}
+  #apm .phone{justify-self:center; width:280px; border-radius:42px; background:#0b0b0d; padding:10px; box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 2px #2c2c31 inset,0 0 90px rgba(253,1,130,.25)}
+  #apm .screen{position:relative; aspect-ratio:9/17.06; border-radius:33px; overflow:hidden; background:#000}
+  #apm .screen video{width:100%; height:100%; object-fit:cover; display:block}
+  #apm .ad-foot{position:absolute; left:0; right:0; bottom:0; padding:70px 14px 16px; background:linear-gradient(transparent,rgba(0,0,0,.85))}
+  #apm .ad-who{display:flex; align-items:center; gap:9px; font-size:13px; line-height:1.25; color:#fff}
+  #apm .ad-who i{flex:none; width:32px; height:32px; border-radius:50%; background:var(--pink); display:grid; place-items:center; font-style:normal; font-weight:900; font-size:12px}
+  #apm .ad-who b{display:block; font-weight:900}
+  #apm .ad-go{margin-top:12px; background:#fff; color:var(--ink); border-radius:9px; padding:10px 12px; font-size:13px; font-weight:900; display:flex; justify-content:space-between}
+  #apm .cap{text-align:center; margin-top:14px; color:var(--mist); font-size:14px}
+
+  /* organic and ads */
+  #apm .pair{padding:0 0 90px}
+  #apm .pair-grid{display:grid; grid-template-columns:1fr 1fr; margin-top:36px; border-radius:28px; overflow:hidden}
+  #apm .pair-grid>div{padding:clamp(24px,3.4vw,42px)}
+  #apm .pair-grid h3{font-size:clamp(24px,2.6vw,32px)}
+  #apm .pair-grid p{margin-top:12px; font-size:17px; max-width:44ch}
+  #apm .org{background:#232327; color:#dcdce2}
+  #apm .paid{background:var(--pink); color:#fff}
+  #apm .org a{display:inline-block; margin-top:18px; color:#ff7fbf !important; font-weight:900}
+
+  /* finder */
+  #apm .finder{padding:0 0 90px}
+  #apm .box{background:var(--paper); color:var(--ink); border-radius:32px; padding:clamp(24px,4vw,56px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px}
+  #apm .box h2{color:var(--ink) !important; font-size:clamp(32px,4.2vw,52px)}
+  #apm .box .sub{color:var(--muted)}
+  #apm .q{margin-top:30px}
+  #apm .q-label{font-weight:900; font-size:17px}
+  #apm .q-hint{display:block; font-weight:400; font-size:14px; color:var(--muted); margin-top:3px}
+  #apm .opts{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+  #apm .opt{border:2px solid var(--edge); background:#fff; color:var(--ink); border-radius:16px; padding:13px 16px; min-height:48px; font-size:15px; font-weight:900 !important; cursor:pointer; text-align:left; transition:border-color .15s ease,background .15s ease}
+  #apm .opt small{display:block; font-weight:400 !important; color:var(--muted); font-size:13px; margin-top:3px}
+  #apm .opt:hover{border-color:#ffb3d7}
+  #apm .opt[aria-pressed="true"]{border-color:var(--pink); background:var(--blush)}
+  #apm .count{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid #ececf0; font-size:15px}
+  #apm .count:first-child{border-top:0}
+  #apm .count b{font-weight:900; display:block}
+  #apm .count small{color:var(--muted); font-size:13px}
+  #apm .count div{display:flex; align-items:center; gap:6px}
+  #apm .count output{min-width:28px; text-align:center; font-weight:900; font-size:18px}
+  #apm .count button{width:44px; height:44px; border-radius:50%; border:2px solid var(--edge); background:#fff; color:var(--ink); font-size:20px; font-weight:900 !important; cursor:pointer; padding:0}
+  #apm .count button:hover{border-color:var(--pink)}
+  #apm .result{background:var(--ink); color:#fff; border-radius:26px; padding:clamp(24px,3vw,34px); display:flex; flex-direction:column; align-self:start; position:sticky; top:20px; min-height:340px}
+  #apm .r-empty{margin:auto 0; color:var(--mist); font-size:17px; line-height:1.5}
+  #apm .r-empty b{display:block; color:#fff; font-size:26px; font-weight:900; margin-bottom:10px; line-height:1.15}
+  #apm .r-for{font-size:14px; color:var(--mist)}
+  #apm .r-name{font-size:clamp(30px,3vw,40px); font-weight:900; margin-top:6px; line-height:1.05}
+  #apm .r-price{font-size:52px; font-weight:900; color:var(--pink); margin-top:14px; line-height:1}
+  #apm .r-price span{font-size:18px; color:var(--mist); margin-left:4px}
+  #apm .r-list{list-style:none; padding:0; margin:22px 0 0}
+  #apm .r-list li{position:relative; padding:9px 0 9px 28px; border-top:1px solid rgba(255,255,255,.1); font-size:15px; line-height:1.45; color:#e6e6ea}
+  #apm .r-list li::before{content:""; position:absolute; left:4px; top:15px; width:10px; height:10px; border-radius:50%; background:var(--pink)}
+  #apm .r-sep{margin-top:20px; border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:14px 16px; font-size:15px; line-height:1.5; color:#e6e6ea}
+  #apm .r-sep b{font-weight:900; color:#fff; display:block}
+  #apm .r-note{font-size:14px; line-height:1.5; color:var(--mist); margin-top:14px}
+  #apm .result .btn{width:100%; margin-top:22px}
+  #apm .toggle{margin-top:34px; min-height:44px; background:none; border:0; color:#d1006a; font-weight:900 !important; font-size:16px; cursor:pointer; padding:0; text-align:left}
+  #apm .all{grid-column:1/-1; margin-top:-24px}
+  #apm .all h3{color:var(--ink) !important; font-size:20px; margin-top:26px}
+  #apm .all table{width:100%; border-collapse:collapse; font-size:15px; margin-top:8px}
+  #apm .all :is(th,td){text-align:left; padding:13px 10px 13px 0; border-bottom:1px solid #ececf0; vertical-align:top; color:#444}
+  #apm .all th{font-weight:900; color:var(--ink)}
+  #apm .all td:last-child,#apm .all th:last-child{text-align:right; padding-right:0; white-space:nowrap}
+  #apm .all td b{color:#d1006a; font-weight:900}
+  #apm .all p{font-size:14px; color:var(--muted); margin-top:14px; max-width:80ch}
+
+  /* what you get + how */
+  #apm .get{padding:0 0 90px}
+  #apm .get ul{list-style:none; padding:0; margin:34px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:0 36px}
+  #apm .get li{border-top:1px solid var(--line); padding:18px 0 22px; color:var(--mist); font-size:16px; line-height:1.5}
+  #apm .get li b{display:block; color:#fff; font-weight:900; font-size:18px; margin-bottom:4px}
+  #apm .how{background:#fff; color:var(--ink); padding:84px 0}
+  #apm .how h2{color:var(--ink) !important}
+  #apm .how ol{list-style:none; counter-reset:n; padding:0; margin:36px 0 0; display:grid; grid-template-columns:repeat(5,1fr); gap:26px}
+  #apm .how li{counter-increment:n; font-size:15px; line-height:1.5; color:#4a4a52}
+  #apm .how li::before{content:counter(n); width:40px; height:40px; border-radius:50%; background:var(--pink); color:#fff; display:grid; place-items:center; font-weight:900; font-size:17px; margin-bottom:14px}
+  #apm .how li b{display:block; color:var(--ink); font-weight:900; font-size:18px; line-height:1.2; margin-bottom:6px}
+
+  /* questions */
+  #apm .faq{padding:90px 0}
+  #apm .faq .wrap{display:grid; grid-template-columns:.8fr 1.2fr; gap:48px}
+  #apm .faq details{border-top:1px solid var(--line)}
+  #apm .faq details:last-child{border-bottom:1px solid var(--line)}
+  #apm .faq summary{cursor:pointer; list-style:none; padding:20px 0; font-weight:900; font-size:18px; display:flex; justify-content:space-between; gap:16px}
+  #apm .faq summary::-webkit-details-marker{display:none}
+  #apm .faq summary::after{content:"+"; color:var(--pink); font-size:24px; line-height:1}
+  #apm .faq details[open] summary::after{content:"\2212"}
+  #apm .faq details p{color:#dcdce2; font-size:16px; padding:0 0 22px; max-width:62ch}
+
+  /* form */
+  #apm .form{padding:0 0 100px}
+  #apm .card{background:#fff; color:var(--ink); border-radius:32px; padding:clamp(24px,4vw,52px)}
+  #apm .card h2{color:var(--ink) !important; font-size:clamp(28px,3.4vw,42px)}
+  #apm .card .lead{color:var(--muted); margin-top:10px; font-size:16px; max-width:60ch}
+  #apm .pick{margin-top:22px; background:var(--blush); color:#8a0048; border-radius:14px; padding:14px 16px; font-size:15px; line-height:1.5}
+  #apm .grid{display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; margin-top:26px}
+  #apm .full{grid-column:1/-1}
+  #apm label{display:block; font-weight:900; font-size:15px; margin-bottom:8px; color:var(--ink)}
+  #apm label i{font-style:normal; color:#d1006a}
+  #apm :is(input,textarea).f{width:100%; margin:0; border:2px solid var(--edge); background:var(--field); color:var(--ink); border-radius:14px; padding:14px 16px; font-size:16px; font-weight:400 !important; appearance:none; -webkit-appearance:none}
+  #apm textarea.f{min-height:110px; resize:vertical}
+  #apm .f:focus{border-color:var(--pink); background:#fff}
+  #apm .f.bad{border-color:#e5484d; background:#fff5f5}
+  #apm .card .btn{margin-top:26px}
+  #apm .err{margin-top:18px; color:#c4161c; font-size:15px; font-weight:900}
+  #apm .err a{color:#d1006a}
+  #apm .fine{margin-top:14px; font-size:13px; color:var(--muted)}
+  #apm .hp{position:absolute !important; left:-9999px !important; width:1px; height:1px; overflow:hidden}
+
+  @media (max-width:900px){
+    #apm .hero{padding:44px 0 70px}
+    #apm .hero .wrap,#apm .faq .wrap,#apm .box{grid-template-columns:minmax(0,1fr)}
+    #apm .box{gap:28px}
+    #apm .result{position:static; min-height:220px}
+    #apm .toggle{margin-top:0}
+    #apm .all{margin-top:-16px}
+    #apm .get ul{grid-template-columns:1fr 1fr}
+    #apm .how ol{grid-template-columns:1fr; gap:22px}
+    #apm .how li{display:grid; grid-template-columns:54px 1fr}
+    #apm .how li::before{grid-row:1/3; margin:0}
+  }
+  @media (max-width:620px){
+    #apm .wrap{padding:0 14px}
+    #apm .pair-grid,#apm .get ul,#apm .grid{grid-template-columns:minmax(0,1fr)}
+    #apm .box,#apm .card{border-radius:24px}
+    #apm .hero .btn,#apm .card .btn{width:100%}
+    #apm .all table{font-size:14px}
+  }
+  @media (prefers-reduced-motion:reduce){ #apm *{transition:none !important} }
+</style>
+
+<div id="apm-main">
+<section class="hero" aria-label="Meta ads by Alana Pro">
+  <div class="wrap">
+    <div>
+      <h1>Put your best posts in front of <span>more people.</span></h1>
+      <p class="sub">I run Facebook and Instagram ads using the Reels, carousels and graphics already on your page. Run one campaign for an event or a sale, or keep ads going every month.</p>
+      <a class="btn btn-pink" href="#apm-finder" data-to="apm-finder">Find your ads package</a>
+    </div>
+    <div>
+      <div class="phone"><div class="screen">
+        <video autoplay muted loop playsinline preload="metadata" poster="MEDIA/intro-poster.jpg" aria-label="An Alana Pro Reel shown as an Instagram ad"><source src="MEDIA/intro-2.mp4" type="video/mp4"><source src="RAW/media/intro-2.mp4" type="video/mp4"></video>
+        <div class="ad-foot" aria-hidden="true"><div class="ad-who"><i>AP</i><span><b>alana_pro_</b>Sponsored</span></div><div class="ad-go"><span>Send message</span><span>&rsaquo;</span></div></div>
+      </div></div>
+      <p class="cap">A Reel from my page, shown as an ad.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pair" aria-label="Organic growth and ads">
+  <div class="wrap">
+    <h2 class="title">Organic growth or ads?</h2>
+    <p class="sub">You can have either one, or both. They're planned and priced separately.</p>
+    <div class="pair-grid">
+      <div class="org"><h3>Organic growth</h3><p>I plan, film, edit and post for your page. Your followers see it, plus the people Instagram shows it to for free.</p><a href="/work-with-me">See Work with me &rarr;</a></div>
+      <div class="paid"><h3>Meta ads</h3><p>We choose who should see your posts, by place and interest, and pay Facebook and Instagram to show them. Good for sales, bookings, messages and events.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="finder" id="apm-finder" aria-label="Find your ads package">
+  <div class="wrap"><div class="box">
+    <div>
+      <h2>Build your ads package.</h2>
+      <p class="sub">Answer a few quick questions and see what it costs.</p>
+
+      <div class="q" data-q="goal"><div class="q-label">What do you want most from ads?</div><div class="opts">
+        <button class="opt" type="button" data-v="Online sales">Online sales</button>
+        <button class="opt" type="button" data-v="Bookings">Bookings</button>
+        <button class="opt" type="button" data-v="Messages and calls">Messages and calls</button>
+        <button class="opt" type="button" data-v="People at an event">People at an event</button>
+        <button class="opt" type="button" data-v="Not sure yet">Not sure yet</button>
+      </div></div>
+
+      <div class="q" data-q="when"><div class="q-label">When do you want ads running?</div><div class="opts">
+        <button class="opt" type="button" data-v="month">Every month<small>3-month minimum</small></button>
+        <button class="opt" type="button" data-v="event">For an event<small>Up to 2 weeks</small></button>
+        <button class="opt" type="button" data-v="sale">For a sale or launch<small>Up to 2 weeks</small></button>
+        <button class="opt" type="button" data-v="once">For one month only<small>Up to 30 days, then it ends</small></button>
+      </div></div>
+
+      <div class="q" data-q="n" id="apm-n" hidden><div class="q-label">How many campaigns at once?<span class="q-hint">One campaign has one goal, such as online sales or bookings.</span></div><div class="opts">
+        <button class="opt" type="button" data-v="1">1 campaign<small>Up to 4 ads</small></button>
+        <button class="opt" type="button" data-v="2">2 campaigns<small>Up to 8 ads</small></button>
+        <button class="opt" type="button" data-v="3">3 campaigns<small>Up to 12 ads</small></button>
+      </div></div>
+
+      <div class="q" data-q="new"><div class="q-label">Do you need anything new made?<span class="q-hint">Ads use content you already have. New pieces are extra.</span></div><div class="opts">
+        <button class="opt" type="button" data-v="no">No, use my posts</button>
+        <button class="opt" type="button" data-v="yes">Yes, make some new</button>
+      </div><div id="apm-new" style="margin-top:12px" hidden></div></div>
+    </div>
+
+    <div class="result" id="apm-result" aria-live="polite"><div class="r-empty"><b>Your ads package shows up here.</b>Pick an answer for each question to see your price.</div></div>
+
+    <button class="toggle" type="button" id="apm-toggle" aria-expanded="false" aria-controls="apm-all">See all ads prices</button>
+    <div class="all" id="apm-all" hidden></div>
+  </div></div>
+</section>
+
+<section class="get" aria-label="What's included">
+  <div class="wrap">
+    <h2 class="title">Included every time.</h2>
+    <ul>
+      <li><b>Campaign plan</b>The goal, audience, budget and dates, sent to you before anything runs.</li>
+      <li><b>Setup</b>Your campaign built in Meta Ads Manager, with no separate setup fee.</li>
+      <li><b>Choosing the ads</b>I pick the posts on your page that best fit the goal.</li>
+      <li><b>Ad copy</b>The text, headline and button for each ad.</li>
+      <li><b>Tracking check</b>I check that Meta can count your sales, bookings or messages, and tell you what needs fixing.</li>
+      <li><b>Weekly check-ins</b>I review spend and results, then pause or adjust ads that aren't working.</li>
+      <li><b>Results report</b>What you spent, what you got back and what I recommend next.</li>
+      <li><b>Your approval</b>No ad or budget goes live until you say yes.</li>
+      <li><b>Your own accounts</b>You keep ownership of your ad account. I never need your password.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" aria-label="How it works">
+  <div class="wrap">
+    <h2 class="title">How it works.</h2>
+    <ol>
+      <li><b>We pick the goal</b><span>You tell me what you want more of, and we agree on a budget.</span></li>
+      <li><b>You connect your accounts</b><span>You give me access to your Meta ad account and add your own card.</span></li>
+      <li><b>You approve it</b><span>You see the ads, audience, budget and dates first.</span></li>
+      <li><b>I run it</b><span>I check it every week and adjust what isn't working.</span></li>
+      <li><b>You get your report</b><span>Every month, or when your campaign ends.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq" aria-label="Questions">
+  <div class="wrap">
+    <h2 class="title">Good questions.</h2>
+    <div>
+      <details open><summary>Is the ad budget included?</summary><p>No. My price covers planning and running your ads. Your ad budget is separate: you set it, and it goes straight from your card to Meta.</p></details>
+      <details><summary>Do I need new content?</summary><p>Usually not. Ads use posts already on your page. Some Reels can't run as ads because of their music or who appears in them, and I'll tell you before we plan around one. If you need something new, I'll quote it first.</p></details>
+      <details><summary>Can I cancel a monthly package?</summary><p>Monthly packages have a 3-month minimum. After that they go month to month, and you can cancel with 30 days' written notice. Single campaigns end on their own.</p></details>
+      <details><summary>How early should I reach out for an event?</summary><p>At least 2 weeks ahead. That leaves time to plan it, get your approval and get the ads through Meta's review.</p></details>
+      <details><summary>Do you guarantee sales?</summary><p>No. Results also depend on your offer, price, website and ad budget. You'll see exactly what was spent and what came back, and what I'd change.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="form" id="apm-form-sec" aria-label="Start your ads">
+  <div class="wrap"><div class="card">
+    <h2>Tell me about your business.</h2>
+    <p class="lead">I'll get back to you within 1&ndash;2 business days with a plan. Nothing starts and nothing is charged until we agree on it together.</p>
+    <div class="pick" id="apm-pick" hidden></div>
+    <form id="apm-form" novalidate>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="Package Interest" id="apm-pkg" value="Meta Ads: not sure, let's talk">
+      <input type="hidden" name="Add-ons" id="apm-add" value="">
+      <input type="hidden" name="Primary Goal" id="apm-goal" value="">
+      <div class="grid">
+        <div><label for="apm-name">Full name <i>*</i></label><input class="f" id="apm-name" type="text" name="Full Name" autocomplete="name"></div>
+        <div><label for="apm-biz">Business name <i>*</i></label><input class="f" id="apm-biz" type="text" name="Business Name" autocomplete="organization"></div>
+        <div><label for="apm-email">Email <i>*</i></label><input class="f" id="apm-email" type="email" name="Email" autocomplete="email"></div>
+        <div><label for="apm-phone">Phone number <i>*</i></label><input class="f" id="apm-phone" type="tel" name="Phone Number" autocomplete="tel"></div>
+        <div class="full"><label for="apm-ig">Instagram handle</label><input class="f" id="apm-ig" type="text" name="Instagram" placeholder="@handle"></div>
+        <div class="full"><label for="apm-notes">What's coming up, and when?</label><textarea class="f" id="apm-notes" name="Additional Notes" placeholder="Your event, sale or goal, and any dates"></textarea></div>
+      </div>
+      <div class="err" id="apm-err" role="alert" hidden></div>
+      <button class="btn btn-pink" type="submit" id="apm-send">Send it to Malia</button>
+      <p class="fine">Your info only goes to Malia at Alana Pro. No spam, ever.</p>
+    </form>
+  </div></div>
+</section>
+</div>
+
+<section class="hero" id="apm-done" aria-live="polite" hidden>
+  <div class="wrap" style="display:block">
+    <h1 id="apm-thanks">Got it.</h1>
+    <p class="sub">I'll look over your answers and reach out within 1&ndash;2 business days. My reply comes from malia@alanapro.com.</p>
+    <a class="btn btn-pink" href="https://www.instagram.com/alana_pro_/" target="_blank" rel="noopener">Follow @alana_pro_</a>
+  </div>
+</section>
+
+<div data-ap-include="partials/footer.html"></div>
+
+<script>
+(function(){
+  var root = document.getElementById("apm"), $ = function(id){ return document.getElementById(id); };
+  /* remove Squarespace section padding so the page sits flush under the header */
+  var cw = root.closest(".content-wrapper"); if (cw) { cw.style.paddingTop = "0"; cw.style.paddingBottom = "0"; cw.style.maxWidth = "none"; }
+  var sec = root.closest(".page-section"); if (sec) { sec.style.backgroundColor = "#141416"; var bg = sec.querySelector(".section-background"); if (bg) bg.style.background = "#141416"; }
+
+  /* ---- prices: also in ADS in pages/portal.html ---- */
+  var P = {
+    month: { 1:["Ads Starter",500,300], 2:["Ads Growth",900,600], 3:["Ads Premium",1300,1000] },            /* name, price a month, suggested budget a month */
+    once:  { event:["Event campaign",400,150,"Up to 2 weeks"], sale:["Sale or launch campaign",400,150,"Up to 2 weeks"], once:["One-time full month",600,300,"Up to 30 days"] },
+    extra: { reel:["New Reel","New Reels",250,"Filmed and edited"], car:["New carousel","New carousels",165,""], stat:["New static or story","New statics or stories",85,""] }
+  };
+  var MORE = { 1:["1 ad refresh a month (a weaker ad swapped for another post)","Monthly results report"], 2:["2 ad refreshes a month (weaker ads swapped for other posts)","Monthly results report","30-minute results call each month"], 3:["3 ad refreshes a month (weaker ads swapped for other posts)","Monthly results report, plus a mid-month update","30-minute results call each month"] };
+  var ans = {}, add = { reel:0, car:0, stat:0 };
+  function money(n){ return "$" + n.toLocaleString("en-US"); }
+  function go(id){ $(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"start" }); }
+
+  root.querySelectorAll("[data-to]").forEach(function(a){ a.addEventListener("click", function(e){ e.preventDefault(); go(a.getAttribute("data-to")); }); });
+
+  /* new pieces: one counter each */
+  $("apm-new").innerHTML = Object.keys(P.extra).map(function(k){ var x = P.extra[k];
+    return '<div class="count"><span><b>' + x[1] + '</b><small>' + money(x[2]) + ' each' + (x[3] ? ", " + x[3].toLowerCase() : "") + '</small></span><div>' +
+      '<button type="button" data-k="' + k + '" data-d="-1" aria-label="One less: ' + x[0] + '">&minus;</button><output id="apm-c-' + k + '">0</output>' +
+      '<button type="button" data-k="' + k + '" data-d="1" aria-label="One more: ' + x[0] + '">+</button></div></div>'; }).join("");
+  $("apm-new").addEventListener("click", function(e){ var b = e.target.closest("button"); if (!b) return;
+    var k = b.getAttribute("data-k"); add[k] = Math.max(0, Math.min(20, add[k] + (+b.getAttribute("data-d")))); $("apm-c-" + k).textContent = add[k]; show(); });
+
+  root.querySelectorAll(".q").forEach(function(q){
+    var bs = [].slice.call(q.querySelectorAll(".opt"));
+    bs.forEach(function(b){ b.setAttribute("aria-pressed","false");
+      b.addEventListener("click", function(){
+        bs.forEach(function(o){ o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        ans[q.getAttribute("data-q")] = b.getAttribute("data-v");
+        $("apm-n").hidden = ans.when !== "month"; $("apm-new").hidden = ans["new"] !== "yes";
+        show();
+      }); });
+  });
+
+  function show(){
+    var need = ["goal","when","new"]; if (ans.when === "month") need.push("n");
+    var left = need.filter(function(k){ return !ans[k]; }).length, box = $("apm-result");
+    if (left) { box.innerHTML = '<div class="r-empty"><b>' + (left === 1 ? "One more answer." : left + " more answers.") + '</b>Your price shows up here as soon as you finish.</div>'; return; }
+    var m = ans.when === "month", n = m ? +ans.n : 1, p = m ? P.month[n] : P.once[ans.when];
+    var xs = ans["new"] === "yes" ? Object.keys(add).filter(function(k){ return add[k]; }) : [];
+    var xsum = xs.reduce(function(t,k){ return t + add[k] * P.extra[k][2]; }, 0);
+    var xtext = xs.map(function(k){ return add[k] + " " + (add[k] === 1 ? P.extra[k][0] : P.extra[k][1]).toLowerCase().replace("reel","Reel"); }).join(", ");
+    var list = [ (n === 1 ? "1 campaign" : n + " campaigns at once") + " with up to " + n * 4 + " ads",
+      "Up to " + n * 2 + " Reels, " + n + (n === 1 ? " carousel" : " carousels") + " and " + n + (n === 1 ? " static or story" : " statics or stories") ];
+    list = list.concat(m ? MORE[n] : [p[3] + ", then it ends", "Results report when it ends"], ["Weekly check-ins and changes"]);
+    var note = m ? "3-month minimum, then month to month with 30 days' notice." + (n > 1 ? " An event or sale can take one of your campaign spots at no extra charge from me." : "")
+      : ans.when === "once" ? "This is a one-time charge. Planning to keep going? Ads Starter is " + money(P.month[1][1]) + " a month for the same number of ads, with a 3-month minimum."
+      : "One-time price. Reach out at least 2 weeks ahead so there's time to plan it and get it approved.";
+    box.innerHTML = '<div class="r-for">Your goal: ' + ans.goal + '</div><div class="r-name">' + p[0] + '</div>' +
+      '<div class="r-price">' + money(p[1]) + '<span>' + (m ? "/month" : "one time") + '</span></div>' +
+      '<ul class="r-list">' + list.map(function(i){ return "<li>" + i + "</li>"; }).join("") + '</ul>' +
+      (xsum ? '<div class="r-sep"><b>New content: ' + money(xsum) + ' one time</b>' + xtext + '</div>' : "") +
+      '<div class="r-sep"><b>Your ad budget: ' + money(p[2]) + ' or more' + (m ? " a month" : "") + '</b>Suggested. You pay it straight to Meta, separate from my price.</div>' +
+      '<div class="r-note">' + note + '</div><button class="btn btn-pink" type="button">Start with this package</button>';
+    box.querySelector("button").addEventListener("click", function(){ go("apm-form-sec"); });
+    $("apm-pkg").value = "Meta Ads: " + p[0] + ", " + money(p[1]) + (m ? "/mo" : " one time");
+    $("apm-add").value = xsum ? xtext + " (" + money(xsum) + " one time)" : "";
+    $("apm-goal").value = ans.goal;
+    $("apm-pick").hidden = false;
+    $("apm-pick").textContent = "Your pick: " + p[0] + ", " + money(p[1]) + (m ? " a month" : " one time") + (xsum ? ", plus " + xtext + " (" + money(xsum) + ")" : "") + ". You can change it above anytime.";
+  }
+
+  /* price list, closed until asked for */
+  var row = function(a){ return "<tr>" + a.map(function(c){ return "<td>" + c + "</td>"; }).join("") + "</tr>"; };
+  $("apm-all").innerHTML = '<h3>Monthly packages</h3><table><thead><tr><th>Package</th><th>What runs</th><th>Price</th></tr></thead><tbody>' +
+    [1,2,3].map(function(n){ return row([P.month[n][0], n + (n === 1 ? " campaign" : " campaigns") + ", up to " + n * 4 + " ads", "<b>" + money(P.month[n][1]) + "</b>/mo"]); }).join("") + '</tbody></table>' +
+    '<h3>Single campaigns</h3><table><thead><tr><th>Campaign</th><th>Runs for</th><th>Price</th></tr></thead><tbody>' +
+    ["event","sale","once"].map(function(k){ var c = P.once[k]; return row([c[0], c[3], "<b>" + money(c[1]) + "</b> once"]); }).join("") + '</tbody></table>' +
+    '<p>Single campaigns have up to 4 ads. Monthly packages have a 3-month minimum. New content is extra: a Reel is ' + money(P.extra.reel[2]) + ', a carousel is ' + money(P.extra.car[2]) + ' and a static or story is ' + money(P.extra.stat[2]) + '. Your ad budget is separate and goes straight to Meta.</p>';
+  $("apm-toggle").addEventListener("click", function(){ var a = $("apm-all"); a.hidden = !a.hidden; this.setAttribute("aria-expanded", String(!a.hidden)); this.textContent = a.hidden ? "See all ads prices" : "Hide the price list"; });
+
+  /* send through FormSubmit, same as Work with me; the inbox address is put together here so bots can't scrape it */
+  var form = $("apm-form"), err = $("apm-err"), send = $("apm-send"), loaded = Date.now();
+  function fail(html){ err.innerHTML = html; err.hidden = false; }
+  function done(){ var f = $("apm-name").value.trim().split(" ")[0]; if (f) $("apm-thanks").textContent = "Got it, " + f + ".";
+    $("apm-main").hidden = true; $("apm-done").hidden = false; window.scrollTo({ top:0, behavior:"smooth" }); }
+  form.addEventListener("submit", function(e){
+    e.preventDefault(); err.hidden = true;
+    var bad = ["apm-name","apm-biz","apm-email","apm-phone"].filter(function(id){ var el = $(id), ok = el.value.trim() && (id !== "apm-email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())); el.classList.toggle("bad", !ok); return !ok; });
+    if (bad.length) { $(bad[0]).focus(); return fail(bad.length === 1 && bad[0] === "apm-email" && $("apm-email").value.trim() ? "Please enter a valid email address." : "Please fill in the boxes marked in red."); }
+    if (/squarespace\.com$/i.test(location.hostname) || window.top !== window) return fail("Preview only. This form sends from alanapro.com.");
+    if (form.elements._honey.value || Date.now() - loaded < 4000) return done();   /* bots */
+    send.disabled = true; send.textContent = "Sending...";
+    var fd = new FormData(form);
+    fd.set("_subject", "AlanaPro Application"); fd.set("_captcha", "false"); fd.set("_template", "table");
+    fd.set("_replyto", $("apm-email").value.trim()); fd.set("_cc", ["alana.productions.co","gmail.com"].join("@"));
+    fetch("https://formsubmit.co/ajax/" + ["malia","alanapro.com"].join("@"), { method:"POST", headers:{ "Accept":"application/json" }, body:fd })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!(r.ok && String(j.success) === "true")) throw 0; done(); }); })
+      .catch(function(){ send.disabled = false; send.textContent = "Send it to Malia"; fail('That didn\u2019t send. Please try again, or email <a href="mailto:malia@alanapro.com">malia@alanapro.com</a>.'); });
+  });
+})();
+</script>
+</div>

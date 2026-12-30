@@ -148,6 +148,29 @@
   #app-portal-ov .ar-learn .ar-sec a{color:#ff7fbf}
   #app-portal-ov .ar-learn .ar-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   #app-portal-ov .ar-learn .ar-go a{display:inline-flex;align-items:center;text-decoration:none;color:#fff} #app-portal-ov .ar-learn .ar-go a.p{color:#000}
+  #app-portal-ov .ar-price{width:100%;border-collapse:collapse;margin:6px 0 26px}
+  #app-portal-ov .ar-price :is(td,th){border-top:1px solid #46474d;padding:13px 12px 13px 0;text-align:left;vertical-align:top;font-weight:400}
+  #app-portal-ov .ar-price th b{display:block;font-weight:800;font-size:18px}
+  #app-portal-ov .ar-price th span{color:#c4c5ca;font-size:15px}
+  #app-portal-ov .ar-price td{padding-right:0;text-align:right;white-space:nowrap;font-size:24px;font-weight:800;line-height:1.2}
+  #app-portal-ov .ar-price td small{display:block;font-size:14px;font-weight:400;color:#c4c5ca}
+  #app-portal-ov .ar .ar-sec h3{font-size:18px;font-weight:800 !important;color:#ff7fbf !important}
+  /* ad campaigns on the portal page */
+  #app-portal .ads-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #app-portal .ads-two>div{padding:22px;font-size:14px;line-height:1.5;color:#4a4a52}
+  #app-portal .ads-two>div+div{border-left:1px solid var(--line)}
+  #app-portal .ads-two b{display:block;font-size:clamp(26px,5vw,34px);font-weight:900;line-height:1.1;color:var(--ink);margin:6px 0 8px}
+  #app-portal .ads-two span{font-weight:700;color:var(--ink)}
+  #app-portal .ads-c{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.9fr) 118px;gap:8px 18px;align-items:center;padding:17px 22px;border-top:1px solid var(--line);color:var(--ink)}
+  #app-portal .ads-c .t{font-size:16px;font-weight:700} #app-portal .ads-c .s{font-size:13px;color:var(--muted);margin-top:3px}
+  #app-portal .ads-c .m{font-size:13px;color:var(--muted)} #app-portal .ads-c .m b{display:block;font-size:16px;color:var(--ink)}
+  #app-portal .ads-c .pill{justify-self:end}
+  #app-portal .ads-sub{font-size:16px;font-weight:800 !important;color:#fff !important;margin:22px 0 10px}
+  @media (max-width:640px){
+    #app-portal .ads-c{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px 16px} #app-portal .ads-c>div:first-child{grid-column:1/-1} #app-portal .ads-c .pill{justify-self:start;grid-row:2;grid-column:1/-1}
+    #app-portal .ads-two>div{padding:16px}
+  }
+  @media (max-width:420px){#app-portal .ads-two{grid-template-columns:minmax(0,1fr)} #app-portal .ads-two>div+div{border-left:0;border-top:1px solid var(--line)}}
   @media (max-width:560px){#app-portal-ov .ar-cost{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:900px){#app-portal-ov .ar-grid{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:620px){
@@ -800,8 +823,45 @@ function foot(d,M,prev,S){const s=[];if(S.goal==='leads'&&d.money!=null)s.push('
       });
       fill();draw();
     }
+    // Campaigns, dates and the two separate costs. They come from Notion (Ad Campaigns, plus Ads Package and Ads Start
+    // on the client's row), through scripts/portal_sync.py.
+    function campaigns(sec,d){
+      const A=d.ads||{},all=A.campaigns||[];
+      if(!all.length&&A.fee==null&&!A.start)return false;
+      const t=new Date(),today=[t.getFullYear(),('0'+(t.getMonth()+1)).slice(-2),('0'+t.getDate()).slice(-2)].join('-');
+      const ended=c=>c.end&&c.end<today,ok=c=>c.status==='Approved',sum=(L,k)=>L.reduce((n,c)=>n+(+c[k]||0),0);
+      const live=all.filter(c=>!ended(c)),past=all.filter(ended),free=A.start&&today<A.start;
+      const card=el('div','card'),two=el('div','ads-two'),fee=el('div'),spend=el('div');
+      // 1. Malia's fee
+      let big,small;
+      const once=live.filter(c=>c.fee!=null);
+      if(free){big='$0 for now';small='Free until '+date(A.start,true)+'. '+(A.fee!=null?'Then '+(A.package?A.package+', ':'')+money(A.fee)+' a month.':'Then the monthly package you pick.')}
+      else if(A.fee!=null){big=money(A.fee)+' a month';small=(A.package?A.package+'. ':'')+"It's on your Alana Pro invoice."}
+      else if(once.length){big=money(sum(once,'fee'));small="One time. It's on your Alana Pro invoice."}
+      else{big='Not set yet';small='Malia will confirm it with you first.'}
+      if(A.start&&A.fee!=null){const p=A.start.split('-'),e=new Date(+p[0],+p[1]+2,0);small+=' 3-month minimum, through '+e.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'.'}
+      add(fee,el('span',null,"Malia's fee"),el('b',null,big),document.createTextNode(small));
+      // 2. what goes to Meta
+      const yes=live.filter(ok),wait=live.filter(c=>!ok(c));
+      add(spend,el('span',null,'Your ad spend, paid to Meta'),el('b',null,money(sum(yes,'budget'))),
+        document.createTextNode((yes.length?'Approved for '+yes.length+(yes.length===1?' campaign':' campaigns')+'. ':'Nothing approved yet. ')+(wait.length?money(sum(wait,'budget'))+' more is waiting for your OK. ':'')+'It goes from your card straight to Meta, never through Alana Pro.'));
+      add(two,fee,spend);card.appendChild(two);
+      const line=c=>{
+        const r=el('div','ads-c'),l=el('div'),m=el('div','m'),s=el('div','m');
+        add(l,el('div','t',c.name),el('div','s',[c.start?date(c.start)+(c.end?' to '+date(c.end,true):''):'Dates to come',c.goal].filter(Boolean).join(' · ')));
+        add(m,document.createTextNode("Malia's fee"),el('b',null,c.fee!=null?(+c.fee?money(c.fee)+' once':'Free'):A.start&&c.start&&c.start<A.start?'Free':A.fee!=null?'In your package':'To confirm'));
+        add(s,document.createTextNode('Ad spend to Meta'),el('b',null,c.spent!=null?money(c.spent)+(c.budget!=null&&!ended(c)?' of '+money(c.budget):''):c.budget!=null?money(c.budget):'To confirm'));
+        const st=!ok(c)?['p-part','Needs your OK']:ended(c)?['p-new','Ended']:!c.start||today<c.start?['p-sent',c.start?'Starts '+date(c.start):'Approved']:['p-paid','Running'];
+        return add(r,l,m,s,el('span','pill '+st[0],st[1]))};
+      live.forEach(c=>card.appendChild(line(c)));
+      if(!live.length)card.appendChild(el('div','empty','No campaigns running or coming up.'));
+      if(past.length){const dt=el('details'),sm=el('summary');sm.appendChild(el('span','t','Past campaigns ('+past.length+')'));dt.appendChild(sm);past.forEach(c=>dt.appendChild(line(c)));card.appendChild(dt)}
+      sec.appendChild(card);return true;
+    }
     // the section on the portal page
     function section(sec,d,reps){
+      const has=campaigns(sec,d);
+      if(has)sec.appendChild(el('h3','ads-sub','Results'));
       const c=el('div','card');c.id='app-portal-ads';
       if(!reps.length)c.appendChild(el('div','empty',ADMIN?'No ad reports yet. They see “Your first ad report will show up here.”':'Your first ad report will show up here.'));
       const line=r=>{const b=el('button','row'),l=el('div');b.type='button';b.style.cssText='width:100%;border-width:1px 0 0;border-style:solid;border-color:#e6e6ea;background:#fff;text-align:left;cursor:pointer;font:inherit';
@@ -814,26 +874,32 @@ function foot(d,M,prev,S){const s=[];if(S.goal==='leads'&&d.money!=null)s.push('
       sec.appendChild(c);
     }
     // Clients Malia doesn't run ads for ("Runs Meta Ads" off in Notion) get this instead of results
-    const SPEND=[300,1000]; // suggested monthly ad spend, paid to Meta
+    // Ads prices, same as P in pages/meta-ads.html. Change both together (and ADS_PACKAGES in scripts/portal_sync.py).
+    const ADS={monthly:[['Ads Starter',500,'1 campaign, up to 4 ads',300],['Ads Growth',900,'2 campaigns at once, up to 8 ads',600],['Ads Premium',1300,'3 campaigns at once, up to 12 ads',1000]],
+      single:[['Event',400,'Up to 2 weeks and up to 4 ads',150],['Sale or launch',400,'Up to 2 weeks and up to 4 ads',150],['One-time full month',600,'Up to 30 days and up to 4 ads, then it ends',300]],
+      extra:'A new Reel is $250, a new carousel is $165 and a new static or story is $85.'};
     const PORTFOLIO='1575675523743186'; // Alana Pro LLC's Meta business portfolio: clients give access to this ID
     function promo(sec,d){
       const c=el('div','approve'),l=el('div'),b=el('button','btn','Learn more about Meta ads →');c.id='app-portal-ads';
-      add(l,el('h2',null,'Want more people to find you?'),el('p',null,'Malia can run your Facebook and Instagram ads. See how it works, what it costs and how to get set up.'));
+      add(l,el('h2',null,'Want more people to find you?'),el('p',null,'Malia can run Facebook and Instagram ads for you, for one event or every month. See how it works, what it costs and how to get set up.'));
       b.type='button';b.style.cssText='border:none;cursor:pointer;font-family:inherit';b.addEventListener('click',()=>learn(d));add(c,l,b);sec.appendChild(c);
-      if(ADMIN){const n=el('p',null,'This is what they see. When they sign up, check “Runs Meta Ads” on their row in your Notion Clients list and it switches to ad results.');n.style.cssText='color:#b4b4bc;font-size:15px;margin-top:10px';sec.appendChild(n)}
+      if(ADMIN){const n=el('p',null,'This is what they see. When they sign up, check “Runs Meta Ads” on their row in your Notion Clients list and it switches to their campaigns and results.');n.style.cssText='color:#b4b4bc;font-size:15px;margin-top:10px';sec.appendChild(n)}
     }
     function learn(d){
       let popped=false;const onPop=()=>{popped=true;s.close()};
       const s=sheet('Learn more about Meta ads',false,()=>{window.removeEventListener('popstate',onPop);if(!popped)history.back()});
       history.pushState({ar:'learn'},'');window.addEventListener('popstate',onPop); // the phone's back button returns to the portal
-      const fee=+d.adsPrice||0,n=el('article','ar ar-learn'),say=encodeURIComponent('Hi Malia, I want to start Meta ads for '+(d.business||d.name||'my business')+'.');
+      const prices=(L,per)=>`<table class="ar-price"><tbody>${L.map(p=>`<tr><th scope="row"><b>${p[0]}</b><span>${p[2]}. Suggested ad spend: ${usd(p[3])} or more${per?' a month':''}.</span></th><td>${usd(p[1])}<small>${per?'a month':'one time'}</small></td></tr>`).join('')}</tbody></table>`;
+      const n=el('article','ar ar-learn'),say=encodeURIComponent('Hi Malia, I want to start Meta ads for '+(d.business||d.name||'my business')+'.');
       const go=`<div class="ar-go"><a class="ar-b p" href="sms:+1${PHONE.replace(/\D/g,'')}?&body=${say}">Text Malia to start</a><a class="ar-b" href="mailto:${EMAIL}?subject=${encodeURIComponent('Start Meta ads')}&body=${say}">Email Malia</a></div>`;
       n.innerHTML=`<div class="ar-hero"><h2>Reach people who are ready to book, buy or ask</h2><p>Meta ads are paid posts on Facebook and Instagram. Your regular posts mostly reach people who already follow you. Ads put your best content in front of people who don't know you yet.</p></div>
 <div class="ar-sec"><h2>What Malia does for you</h2><ul><li>Sets up your campaign in Meta Ads Manager</li><li>Researches the people you want to reach</li><li>Writes the ads and tests different versions</li><li>Watches the results and makes changes as they run</li><li>Puts your ad results in this portal, with the math shown</li></ul></div>
-<div class="ar-sec"><h2>What it costs</h2><p>There are two separate costs.</p><div class="ar-cost" style="margin-top:18px">
-<div><span>1. Malia's management, each month</span><b>${fee?usd(fee):'Ask Malia'}</b><p>For running your ads. It's added to your Alana Pro invoice.</p></div>
-<div><span>2. Your ad spend, each month</span><b>${usd(SPEND[0])} to ${usd(SPEND[1])}</b><p>What we recommend. You pay it straight to Meta with your own card. None of it goes to Alana Pro, and you decide the amount.</p></div></div>
-<p style="margin-top:20px">${usd(SPEND[0])} a month is about $10 a day, a good place to start and see what works. Spending more gives Meta more results to learn from, so you find out what works sooner.${fee?` Starting at ${usd(SPEND[0])}, your total would be ${usd(fee+SPEND[0])} a month.`:''}</p></div>
+<div class="ar-sec"><h2>What it costs</h2><p style="margin-bottom:24px">Ads are separate from your content package. You can run one campaign when you need it, or keep ads going every month.</p>
+<h3>Every month</h3>${prices(ADS.monthly,1)}
+<h3>One campaign at a time</h3>${prices(ADS.single)}
+<div class="ar-cost"><div><h3>Your ad spend is separate</h3><p>You pay it straight to Meta with your own card, and you decide the amount. None of it goes to Alana Pro.</p></div>
+<div><h3>Ads use posts you already have</h3><p>If you want something new made for an ad, it's extra. ${ADS.extra}</p></div></div>
+<p style="margin-top:22px">Monthly packages have a 3-month minimum. After that they go month to month, with 30 days' notice to cancel. Single campaigns end on their own.</p></div>
 <div class="ar-sec"><h2>How to get started</h2><ol><li><strong>Tell Malia you want ads</strong>You'll agree on a goal and a budget, and Malia will update your contract.</li><li><strong>Get your accounts ready</strong>You need a Facebook Page you manage, a Meta business portfolio and an ad account with your card on it. An Instagram business account is recommended.</li><li><strong>Give Malia access</strong>Follow the steps below. You keep ownership of everything, and you never have to share your password.</li><li><strong>Your ads go live</strong>Your results will show up here in your portal.</li></ol></div>
 <div class="ar-sec"><h2>How to give Malia access</h2><p style="margin-bottom:16px">This is easiest on a computer. Stuck, or don't have one of these accounts? Text Malia and you can do it together.</p><ol>
 <li><strong>Open your Meta business settings</strong>Log into Facebook, then go to <a href="https://business.facebook.com/settings" target="_blank" rel="noopener">business.facebook.com/settings</a>. If it asks, choose your business.</li>
@@ -903,10 +969,10 @@ function foot(d,M,prev,S){const s=[];if(S.goal==='leads'&&d.money!=null)s.push('
       plans.slice(2).forEach(function(p){ dt.appendChild(planRow(p,false)); }); c2.appendChild(dt); }
     s2.appendChild(c2);
 
-    // Ads: results if Malia runs their ads (or they have a report), otherwise the "Learn more" button
+    // Ads: results if Malia runs their ads (or they have a report), otherwise the "Learn more" button (campaigns and costs sit above the results)
     var reps=AR.list(d);
     if(!ADMIN||d.portal){
-      if(d.adsOn||reps.length){ var sr=section((3+N)+" · AD RESULTS"); AR.section(sr,d,reps); N++; }
+      if(d.adsOn||reps.length||(d.ads&&(d.ads.campaigns||[]).length)){ var sr=section((3+N)+" · YOUR META ADS"); AR.section(sr,d,reps); N++; }
       else if(d.adsOn===false){ var sm2=section((3+N)+" · META ADS"); AR.promo(sm2,d); N++; }
     }
 
