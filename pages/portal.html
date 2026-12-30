@@ -835,11 +835,20 @@ function foot(d,M,prev,S){const s=[];if(S.goal==='leads'&&d.money!=null)s.push('
       // 1. Malia's fee
       let big,small;
       const once=live.filter(c=>c.fee!=null);
-      if(free){big='$0 for now';small='Free until '+date(A.start,true)+'. '+(A.fee!=null?'Then '+(A.package?A.package+', ':'')+money(A.fee)+' a month.':'Then the monthly package you pick.')}
+      // a trial is one paid month (the month of Ads Start) with no minimum
+      const trial=/\(trial\)/.test(A.package||'')&&A.fee!=null&&A.start,sm=trial?A.start.split('-'):null,
+        tMonth=trial?new Date(+sm[0],sm[1]-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'}):'',pack=(A.package||'').replace(/\s*\(trial\)/,'');
+      if(trial){
+        const over=today.slice(0,7)>A.start.slice(0,7);
+        if(free){big='$0 for now';small='Free until '+date(A.start,true)+'. Then a one-month trial of '+pack+' in '+tMonth+' for '+money(A.fee)+'. After that, you decide if you want to continue.'}
+        else if(!over){big=money(A.fee)+' for '+tMonth.split(' ')[0];small='A one-month trial of '+pack+". It's on your Alana Pro invoice. After that, you decide if you want to continue."}
+        else{big='Trial finished';small='Your '+tMonth+' trial is over. Nothing more is billed unless you choose to continue.'}
+      }
+      else if(free){big='$0 for now';small='Free until '+date(A.start,true)+'. '+(A.fee!=null?'Then '+(A.package?A.package+', ':'')+money(A.fee)+' a month.':'Then the monthly package you pick.')}
       else if(A.fee!=null){big=money(A.fee)+' a month';small=(A.package?A.package+'. ':'')+"It's on your Alana Pro invoice."}
       else if(once.length){big=money(sum(once,'fee'));small="One time. It's on your Alana Pro invoice."}
       else{big='Not set yet';small='Malia will confirm it with you first.'}
-      if(A.start&&A.fee!=null){const p=A.start.split('-'),e=new Date(+p[0],+p[1]+2,0);small+=' 3-month minimum, through '+e.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'.'}
+      if(!trial&&A.start&&A.fee!=null){const p=A.start.split('-'),e=new Date(+p[0],+p[1]+2,0);small+=' 3-month minimum, through '+e.toLocaleDateString('en-US',{month:'long',year:'numeric'})+'.'}
       add(fee,el('span',null,"Malia's fee"),el('b',null,big),document.createTextNode(small));
       // 2. what goes to Meta
       const yes=live.filter(ok),wait=live.filter(c=>!ok(c));
@@ -849,7 +858,7 @@ function foot(d,M,prev,S){const s=[];if(S.goal==='leads'&&d.money!=null)s.push('
       const line=c=>{
         const r=el('div','ads-c'),l=el('div'),m=el('div','m'),s=el('div','m');
         add(l,el('div','t',c.name),el('div','s',[c.start?date(c.start)+(c.end?' to '+date(c.end,true):''):'Dates to come',c.goal].filter(Boolean).join(' · ')));
-        add(m,document.createTextNode("Malia's fee"),el('b',null,c.fee!=null?(+c.fee?money(c.fee)+' once':'Free'):A.start&&c.start&&c.start<A.start?'Free':A.fee!=null?'In your package':'To confirm'));
+        add(m,document.createTextNode("Malia's fee"),el('b',null,c.fee!=null?(+c.fee?money(c.fee)+' once':'Free'):A.start&&c.start&&c.start<A.start?'Free':A.fee!=null?(trial?'In your trial':'In your package'):'To confirm'));
         add(s,document.createTextNode('Ad spend to Meta'),el('b',null,c.spent!=null?money(c.spent)+(c.budget!=null&&!ended(c)?' of '+money(c.budget):''):c.budget!=null?money(c.budget):'To confirm'));
         const st=!ok(c)?['p-part','Needs your OK']:ended(c)?['p-new','Ended']:!c.start||today<c.start?['p-sent',c.start?'Starts '+date(c.start):'Approved']:['p-paid','Running'];
         return add(r,l,m,s,el('span','pill '+st[0],st[1]))};

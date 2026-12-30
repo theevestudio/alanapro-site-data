@@ -45,7 +45,8 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "portal")
 # Malia's monthly Meta ads packages (set by Malia, 2026-12-30). Same prices as pages/meta-ads.html and ADS in pages/portal.html.
-ADS_PACKAGES = {"Ads Starter": 500, "Ads Growth": 900, "Ads Premium": 1300}
+# "(trial)" = one paid month, the month of Ads Start, with no minimum.
+ADS_PACKAGES = {"Ads Starter (trial)": 500, "Ads Starter": 500, "Ads Growth": 900, "Ads Premium": 1300}
 PLANDATA = os.path.join(REPO, "plandata")  # read-only plan copies, encrypted with the Plans Key
 PLANSHARE = os.path.join(REPO, "planshare")  # plan-only copies, one key per plan (share links)
 ADREPORTS = os.path.join(REPO, "adreports")  # ad results reports, encrypted with the Plans Key
