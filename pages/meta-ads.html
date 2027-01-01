@@ -310,6 +310,7 @@
   </div>
 </section>
 
+<div data-ap-include="partials/send.html"></div>
 <div data-ap-include="partials/footer.html"></div>
 
 <script>
@@ -388,7 +389,7 @@
     '<p>Single campaigns have up to 4 ads. Monthly packages have a 3-month minimum. New content is extra: a Reel is ' + money(P.extra.reel[2]) + ', a carousel is ' + money(P.extra.car[2]) + ' and a static or story is ' + money(P.extra.stat[2]) + '. Your ad budget is separate and goes straight to Meta.</p>';
   $("apm-toggle").addEventListener("click", function(){ var a = $("apm-all"); a.hidden = !a.hidden; this.setAttribute("aria-expanded", String(!a.hidden)); this.textContent = a.hidden ? "See all ads prices" : "Hide the price list"; });
 
-  /* send through FormSubmit, same as Work with me; the inbox address is put together here so bots can't scrape it */
+  /* sending lives in partials/send.html, shared by all the forms */
   var form = $("apm-form"), err = $("apm-err"), send = $("apm-send"), loaded = Date.now();
   function fail(html){ err.innerHTML = html; err.hidden = false; }
   function done(){ var f = $("apm-name").value.trim().split(" ")[0]; if (f) $("apm-thanks").textContent = "Got it, " + f + ".";
@@ -403,9 +404,8 @@
     var fd = new FormData(form);
     fd.set("_subject", "AlanaPro Application"); fd.set("_captcha", "false"); fd.set("_template", "table");
     fd.set("_replyto", $("apm-email").value.trim()); fd.set("_cc", ["alana.productions.co","gmail.com"].join("@"));
-    fetch("https://formsubmit.co/ajax/" + ["malia","alanapro.com"].join("@"), { method:"POST", headers:{ "Accept":"application/json" }, body:fd })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!(r.ok && String(j.success) === "true")) throw 0; done(); }); })
-      .catch(function(){ send.disabled = false; send.textContent = "Send it to Malia"; fail('That didn\u2019t send. Please try again, or email <a href="mailto:malia@alanapro.com">malia@alanapro.com</a>.'); });
+    window.apSend(fd).then(done)
+      .catch(function(){ send.disabled = false; send.textContent = "Send it to Malia"; fail(window.apSendFailed(fd)); });
   });
 })();
 </script>

@@ -184,6 +184,7 @@
   </section>
 </div>
 
+<div data-ap-include="partials/send.html"></div>
 <div data-ap-include="partials/footer.html"></div>
 
 <script>
@@ -238,12 +239,10 @@
     var fd = new FormData(form);
     fd.set("_replyto", val("Email"));
     fd.set("_cc", ["alana.productions.co", "gmail.com"].join("@"));   /* copy that gets logged into Notion */
-    fetch("https://formsubmit.co/ajax/" + ["malia", "alanapro.com"].join("@"), { method:"POST", headers:{ "Accept":"application/json" }, body: fd })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
-      .then(function(res){ if (res.ok && String(res.j.success) === "true") return finish(); throw new Error("send failed"); })
+    window.apSend(fd).then(finish)
       .catch(function(){
         btn.disabled = false; btn.textContent = "Send my application";
-        err.innerHTML = 'Your application didn’t send. Please try again, or email <a href="mailto:malia@alanapro.com" style="color:#fd0182">malia@alanapro.com</a>.';
+        err.innerHTML = window.apSendFailed(fd);
         err.classList.add("on");
       });
   });

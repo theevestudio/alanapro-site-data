@@ -24,7 +24,7 @@ var CALLS = {
 var LABEL = '97305138-f921-4e6e-bbd4-50291a4a80b6';   // the pink Cherry Blossom label on your calendar. '' for no color
 /* ---------------------------------------- */
 
-var TZ = 'America/New_York', CAL = 'primary', STEP = 30, MAX_HOLDS = 6, MAX_NEW_PER_DAY = 12;
+var TZ = 'America/New_York', CAL = 'primary', STEP = 30, MAX_HOLDS = 6, MAX_NEW_PER_DAY = 12, MAX_FORMS_PER_DAY = 40;
 
 /** Run this once from the editor. It asks for permission and lists your next open times. */
 function setup() {
@@ -48,6 +48,7 @@ function doPost(e) {
   try { b = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad' }); }
   if (!b || typeof b !== 'object') return json_({ ok: false, error: 'bad' });
   if (b.website) return json_({ ok: true, status: b.type === 'free' ? 'booked' : 'held' });   // hidden field only bots fill in
+  if (b.type === 'form') return form_(b);
   if (!own_(CALLS, b.type)) return json_({ ok: false, error: 'type' });
   var who = {
     name: clean_(b.name, 60).replace(/[^\p{L}\p{M}\p{N} .,'’&-]/gu, '').trim(),
@@ -82,6 +83,27 @@ function doPost(e) {
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'calendar' });
+  } finally { lock.releaseLock(); }
+}
+
+/** Website forms: emails you the answers. The site falls back to FormSubmit if this fails. */
+function form_(b) {
+  var email = clean_(b.email, 120);
+  if (!/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email) || !Array.isArray(b.fields) || !b.fields.length) return json_({ ok: false, error: 'details' });
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return json_({ ok: false, error: 'busy' });
+  try {
+    var store = PropertiesService.getScriptProperties(), today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+    var seen = (store.getProperty('forms') || '').split('|'), count = seen[0] === today ? +seen[1] : 0;
+    if (count >= MAX_FORMS_PER_DAY) return json_({ ok: false, error: 'full' });
+    var body = b.fields.slice(0, 60).map(function (f) { return Array.isArray(f) ? clean_(f[0], 80) + ': ' + clean_(f[1], 3000) : ''; }).join('\n');
+    MailApp.sendEmail({ to: 'malia@alanapro.com', cc: Session.getEffectiveUser().getEmail(), replyTo: email, name: 'Alana Pro website',
+      subject: clean_(b.subject, 120) || 'AlanaPro Application', body: body });
+    store.setProperty('forms', today + '|' + (count + 1));
+    return json_({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return json_({ ok: false, error: 'mail' });
   } finally { lock.releaseLock(); }
 }
 
