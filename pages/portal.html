@@ -384,14 +384,13 @@
     draw(); return c;
   }
   // Outbox: if the form service is down, picks are saved on this device and retried automatically.
-  var QKEY="alanapro-portal-outbox", FORM_URL="https://formsubmit.co/ajax/"+["malia","alanapro.com"].join("@");
-  function outbox(){ try{ return JSON.parse(localStorage.getItem(QKEY)||"[]").filter(function(q){ return Date.now()-q.t<7*864e5; }); }catch(e){ return []; } }
+  var QKEY="alanapro-portal-outbox";
+  function outbox(){ try{ return JSON.parse(localStorage.getItem(QKEY)||"[]").filter(function(q){ return Date.now()-q.t<30*864e5; }); }catch(e){ return []; } }
   function setOutbox(a){ try{ localStorage.setItem(QKEY,JSON.stringify(a)); }catch(e){} }
   function queued(key){ var q=outbox().filter(function(x){ return x.key===key; })[0]; return q?{v:q.v}:null; }
   function postEntries(entries){
     var fd=new FormData(); entries.forEach(function(e){ fd.set(e[0],e[1]); });
-    return fetch(FORM_URL,{method:"POST",headers:{"Accept":"application/json"},body:fd})
-      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||String(j.success)!=="true") throw 0; }); });
+    return window.apSend ? window.apSend(fd) : Promise.reject(new Error("not ready"));   /* partials/send.html */
   }
   function enqueue(key,v,entries){ var a=outbox().filter(function(q){ return q.key!==key; }); a.push({key:key,v:v,entries:entries,t:Date.now()}); setOutbox(a); }
   var flushing=false;
@@ -538,15 +537,9 @@
       if(/squarespace\.com$/i.test(location.hostname)||window.top!==window){ go.textContent="Preview only: resets send from alanapro.com"; return; }
       go.disabled=true; go.textContent="Sending…";
       sha("alanapro-portal-file:"+KEY).then(function(h){
-        var fd=new FormData();
-        fd.set("_subject","Portal reset request");
-        fd.set("_captcha","false"); fd.set("_template","table");
-        fd.set("_cc",["alana.productions.co","gmail.com"].join("@"));
-        fd.set("Business",d.business||d.name||"");
-        fd.set("Portal_ID",hex(h).slice(0,32));
-        return fetch("https://formsubmit.co/ajax/"+["malia","alanapro.com"].join("@"),{method:"POST",headers:{"Accept":"application/json"},body:fd});
-      }).then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok||String(j.success)!=="true") throw 0; }); })
-      .then(function(){ close(); forget(); ask("Reset requested. Your old link is turned off within the hour, and your new link will be emailed to you."); })
+        return postEntries([["_subject","Portal reset request"],["_captcha","false"],["_template","table"],["_cc",["alana.productions.co","gmail.com"].join("@")],
+          ["Business",d.business||d.name||""],["Portal_ID",hex(h).slice(0,32)]]);
+      }).then(function(){ close(); forget(); ask("Reset requested. Your old link is turned off within the hour, and your new link will be emailed to you."); })
       .catch(function(){ go.disabled=false; go.textContent="Didn't send. Try again"; });
     });
     v.appendChild(p); overlayRoot().appendChild(v); go.focus();
@@ -1154,4 +1147,5 @@ function foot(d,M,prev,S){const s=[];if(S.goal==='leads'&&d.money!=null)s.push('
 })();
 </script>
 </div>
+<div data-ap-include="partials/send.html"></div>
 <div data-ap-include="partials/footer.html"></div>
