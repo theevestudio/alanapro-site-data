@@ -324,6 +324,7 @@
 </div>
 
 <div data-ap-include="partials/finder.html"></div>
+<div data-ap-include="partials/send.html"></div>
 <div data-ap-include="partials/footer.html"></div>
 
 <script>
@@ -440,7 +441,7 @@
   });
   form.addEventListener("submit", function(e){ e.preventDefault(); next.click(); });
 
-  /* submit through FormSubmit; the inbox address is put together here instead of sitting in the page for bots to scrape */
+  /* sending lives in partials/send.html, shared by all the forms */
   function send(){
     if (/squarespace\.com$/i.test(location.hostname) || window.top !== window) {   /* editor preview: never send */
       err.innerHTML = "Preview only. This form doesn\u2019t send from the Squarespace editor. Applications send from alanapro.com.";
@@ -449,20 +450,14 @@
     if (form.querySelector('[name="_honey"]').value) return finish();       /* bot filled the hidden field */
     if (Date.now() - loadedAt < 4000) return finish();                     /* too fast to be a person */
     next.disabled = true; next.textContent = "Sending...";
-    var to = ["malia", "alanapro.com"].join("@");
     var fd = new FormData(form);
     fd.set("_subject", "AlanaPro Application");
     fd.set("_replyto", val("Email"));
     fd.set("_cc", ["alana.productions.co", "gmail.com"].join("@"));   /* copy that gets logged into Notion */
-    fetch("https://formsubmit.co/ajax/" + to, { method: "POST", headers: { "Accept": "application/json" }, body: fd })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
-      .then(function(res){
-        if (res.ok && String(res.j.success) === "true") return finish();
-        throw new Error((res.j && res.j.message) || "send failed");
-      })
+    window.apSend(fd).then(finish)
       .catch(function(){
         next.disabled = false; next.textContent = "Send my application";
-        err.innerHTML = 'Your application didn’t send. Please try again, or email <a href="mailto:malia@alanapro.com" style="color:#fd0182">malia@alanapro.com</a>.';
+        err.innerHTML = window.apSendFailed(fd);
         err.classList.add("on");
       });
   }

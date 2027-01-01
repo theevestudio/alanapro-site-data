@@ -1,0 +1,35 @@
+<script>
+/* Shared sender for every form on the site. Tries FormSubmit, then Malia's own Google script (booking/Code.gs),
+   so one service being down doesn't lose an application. Rejects only if both fail. */
+(function(){
+  var SCRIPT = "https://script.google.com/macros/s/AKfycbzTH6kwxDYjoTAliraCQ79zPv_3e1WRC4bZjlCqzc0RE3hTDRKDewL-g7I1uuJmlMo7/exec";
+  var INBOX = ["malia", "alanapro.com"].join("@");   /* put together here so bots can't scrape it */
+  function post(url, body, ms, headers){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer, late = new Promise(function(_, no){ timer = setTimeout(function(){ if (ctl) ctl.abort(); no(new Error("timeout")); }, ms); });
+    var req = fetch(url, { method: "POST", headers: headers || {}, body: body, signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error("http " + r.status); return j; }); });
+    return Promise.race([req, late]).then(function(j){ clearTimeout(timer); return j; }, function(e){ clearTimeout(timer); throw e; });
+  }
+  function answers(fd){
+    var out = [];
+    fd.forEach(function(v, k){ if (k.charAt(0) !== "_" && typeof v === "string" && v.trim()) out.push([k, v.trim()]); });
+    return out;
+  }
+  window.apSend = function(fd){
+    return post("https://formsubmit.co/ajax/" + INBOX, fd, 20000, { "Accept": "application/json" })
+      .then(function(j){ if (String(j.success) !== "true") throw new Error(j.message || "not sent"); })
+      .catch(function(e){
+        console.warn("FormSubmit failed, using the backup:", e && e.message);
+        return post(SCRIPT, JSON.stringify({ type: "form", subject: fd.get("_subject"), email: fd.get("_replyto"), fields: answers(fd) }), 25000)
+          .then(function(j){ if (!j.ok) throw new Error(j.error || "not sent"); });
+      });
+  };
+  /* last resort: an email to Malia with everything they typed already in it */
+  window.apSendFailed = function(fd){
+    var body = answers(fd).map(function(a){ return a[0] + ": " + a[1]; }).join("\n");
+    var href = "mailto:" + INBOX + "?subject=" + encodeURIComponent(fd.get("_subject") || "Application") + "&body=" + encodeURIComponent(body);
+    return 'That didn\u2019t send, but your answers are still here. <a style="color:#fd0182;text-decoration:underline" href="' + href.replace(/'/g, "%27") + '">Tap here to email them to Malia</a>, or try again in a minute.';
+  };
+})();
+</script>
