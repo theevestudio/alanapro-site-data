@@ -24,7 +24,7 @@ var CALLS = {
 var LABEL = '97305138-f921-4e6e-bbd4-50291a4a80b6';   // the pink Cherry Blossom label on your calendar. '' for no color
 /* ---------------------------------------- */
 
-var TZ = 'America/New_York', CAL = 'primary', STEP = 30, MAX_HOLDS = 6, MAX_NEW_PER_DAY = 12, MAX_FORMS_PER_DAY = 40;
+var TZ = 'America/New_York', CAL = 'primary', STEP = 30, MAX_HOLDS = 6, MAX_NEW_PER_DAY = 12, MAX_FORMS_PER_DAY = 40, KEEP_FOR_APPLICATIONS = 30;
 
 /** Run this once from the editor. It asks for permission and lists your next open times. */
 function setup() {
@@ -86,25 +86,37 @@ function doPost(e) {
   } finally { lock.releaseLock(); }
 }
 
-/** Website forms: emails you the answers. The site falls back to FormSubmit if this fails. */
+/** Website forms and the client portal: emails you the answers. The site falls back to FormSubmit if this fails. */
 function form_(b) {
-  var email = clean_(b.email, 120);
-  if (!/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email) || !Array.isArray(b.fields) || !b.fields.length) return json_({ ok: false, error: 'details' });
+  var email = clean_(b.email, 120), subject = clean_(b.subject, 150);
+  var portal = /^(Plan (pick|note|extra|filmed): |Ad report: |Portal reset request$)/.test(subject);
+  if (!Array.isArray(b.fields) || !b.fields.length) return json_({ ok: false, error: 'details' });
+  if (!portal && !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email)) return json_({ ok: false, error: 'details' });
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return json_({ ok: false, error: 'busy' });
   try {
+    if (portal) {
+      if (MailApp.getRemainingDailyQuota() <= KEEP_FOR_APPLICATIONS) return json_({ ok: false, error: 'full' });   // the portal saves it and tries again later
+      MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), name: 'Alana Pro portal', subject: subject, body: lines_(b.fields, 100000) });
+      return json_({ ok: true });
+    }
     var store = PropertiesService.getScriptProperties(), today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
     var seen = (store.getProperty('forms') || '').split('|'), count = seen[0] === today ? +seen[1] : 0;
     if (count >= MAX_FORMS_PER_DAY) return json_({ ok: false, error: 'full' });
-    var body = b.fields.slice(0, 60).map(function (f) { return Array.isArray(f) ? clean_(f[0], 80) + ': ' + clean_(f[1], 3000) : ''; }).join('\n');
     MailApp.sendEmail({ to: 'malia@alanapro.com', cc: Session.getEffectiveUser().getEmail(), replyTo: email, name: 'Alana Pro website',
-      subject: clean_(b.subject, 120) || 'AlanaPro Application', body: body });
+      subject: subject || 'AlanaPro Application', body: lines_(b.fields, 3000) });
     store.setProperty('forms', today + '|' + (count + 1));
     return json_({ ok: true });
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: 'mail' });
   } finally { lock.releaseLock(); }
+}
+/** One "Name: answer" line each. Line breaks inside an answer become \n, so an answer can't pretend to be another field. */
+function lines_(fields, max) {
+  return fields.slice(0, 60).filter(Array.isArray).map(function (f) {
+    return clean_(f[0], 80) + ': ' + clean_(String(f[1] == null ? '' : f[1]).trim().replace(/\r\n|\r|\n/g, '\\n'), max);
+  }).join('\n');
 }
 
 /** Called by the buttons on the review page. Does nothing without the private key from your email. */
