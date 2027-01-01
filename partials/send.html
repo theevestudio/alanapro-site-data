@@ -1,5 +1,5 @@
 <script>
-/* Shared sender for every form on the site. Tries FormSubmit, then Malia's own Google script (booking/Code.gs),
+/* Shared sender for every form on the site. Tries Malia's own Google script (booking/Code.gs), then FormSubmit,
    so one service being down doesn't lose an application. Rejects only if both fail. */
 (function(){
   var SCRIPT = "https://script.google.com/macros/s/AKfycbzTH6kwxDYjoTAliraCQ79zPv_3e1WRC4bZjlCqzc0RE3hTDRKDewL-g7I1uuJmlMo7/exec";
@@ -17,12 +17,12 @@
     return out;
   }
   window.apSend = function(fd){
-    return post("https://formsubmit.co/ajax/" + INBOX, fd, 20000, { "Accept": "application/json" })
-      .then(function(j){ if (String(j.success) !== "true") throw new Error(j.message || "not sent"); })
+    return post(SCRIPT, JSON.stringify({ type: "form", subject: fd.get("_subject"), email: fd.get("_replyto"), fields: answers(fd) }), 25000)
+      .then(function(j){ if (!j.ok) throw new Error(j.error || "not sent"); })
       .catch(function(e){
-        console.warn("FormSubmit failed, using the backup:", e && e.message);
-        return post(SCRIPT, JSON.stringify({ type: "form", subject: fd.get("_subject"), email: fd.get("_replyto"), fields: answers(fd) }), 25000)
-          .then(function(j){ if (!j.ok) throw new Error(j.error || "not sent"); });
+        console.warn("Google script failed, trying FormSubmit:", e && e.message);
+        return post("https://formsubmit.co/ajax/" + INBOX, fd, 20000, { "Accept": "application/json" })
+          .then(function(j){ if (String(j.success) !== "true") throw new Error(j.message || "not sent"); });
       });
   };
   /* last resort: an email to Malia with everything they typed already in it */

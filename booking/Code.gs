@@ -86,7 +86,7 @@ function doPost(e) {
   } finally { lock.releaseLock(); }
 }
 
-/** Backup for the website forms: emails you the answers when FormSubmit is down. */
+/** Website forms: emails you the answers. The site falls back to FormSubmit if this fails. */
 function form_(b) {
   var email = clean_(b.email, 120);
   if (!/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email) || !Array.isArray(b.fields) || !b.fields.length) return json_({ ok: false, error: 'details' });
@@ -98,7 +98,7 @@ function form_(b) {
     if (count >= MAX_FORMS_PER_DAY) return json_({ ok: false, error: 'full' });
     var body = b.fields.slice(0, 60).map(function (f) { return Array.isArray(f) ? clean_(f[0], 80) + ': ' + clean_(f[1], 3000) : ''; }).join('\n');
     MailApp.sendEmail({ to: 'malia@alanapro.com', cc: Session.getEffectiveUser().getEmail(), replyTo: email, name: 'Alana Pro website',
-      subject: clean_(b.subject, 120) || 'AlanaPro Application', body: body + '\n\nSent by the backup sender because FormSubmit did not answer.' });
+      subject: clean_(b.subject, 120) || 'AlanaPro Application', body: body });
     store.setProperty('forms', today + '|' + (count + 1));
     return json_({ ok: true });
   } catch (err) {
